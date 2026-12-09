@@ -1,0 +1,11 @@
+# Architecture decision records
+
+One file per decision: context, decision, consequences. Never edit an accepted ADR; supersede it with a new one.
+
+| # | Decision |
+|---|---|
+| [0001](0001-self-host-on-oracle-with-coolify.md) | Self-host on Oracle Always Free with Coolify under our own UI |
+| [0002](0002-infra-as-code-with-opentofu.md) | Infra as code with OpenTofu; the VM is never recreated implicitly |
+| [0003](0003-cloudflare-in-front-of-the-origin.md) | Cloudflare in front; origin reachable only from Cloudflare |
+| [0004](0004-one-shared-static-host.md) | One shared container for every static site |
+| [0005](0005-registry-seed-plus-overrides.md) | Project registry: git seed plus runtime overrides |
