@@ -1,0 +1,45 @@
+#cloud-config
+package_update: true
+package_upgrade: true
+packages:
+  - unattended-upgrades
+  - fail2ban
+  - iptables-persistent
+  - curl
+  - jq
+
+write_files:
+  - path: /data/coolify/proxy/certs/origin.pem
+    permissions: "0644"
+    content: |
+      ${indent(6, origin_cert)}
+  - path: /data/coolify/proxy/certs/origin.key
+    permissions: "0600"
+    content: |
+      ${indent(6, origin_key)}
+  - path: /data/coolify/proxy/dynamic/origin-cert.yaml
+    permissions: "0644"
+    content: |
+      tls:
+        stores:
+          default:
+            defaultCertificate:
+              certFile: /traefik/certs/origin.pem
+              keyFile: /traefik/certs/origin.key
+  - path: /etc/ssh/sshd_config.d/10-lab.conf
+    content: |
+      PasswordAuthentication no
+      PermitRootLogin no
+  - path: /etc/apt/apt.conf.d/20auto-upgrades
+    content: |
+      APT::Periodic::Update-Package-Lists "1";
+      APT::Periodic::Unattended-Upgrade "1";
+
+runcmd:
+  # ADR-0003: OCI security list is the firewall
+  - iptables -I INPUT 5 -p tcp --dport 80 -m state --state NEW -j ACCEPT
+  - iptables -I INPUT 5 -p tcp --dport 443 -m state --state NEW -j ACCEPT
+  - netfilter-persistent save
+  - systemctl restart ssh
+  - systemctl enable --now fail2ban
+  - curl -fsSL https://cdn.coollabs.io/coolify/install.sh | bash
