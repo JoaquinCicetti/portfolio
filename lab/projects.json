@@ -1,0 +1,25 @@
+[
+  {
+    "id": "find-joaqui",
+    "name": "Buscando al Joaqui",
+    "blurb": "A Where's-Wally game hidden inside 66 aerial 360° panoramas on a globe.",
+    "kind": "app",
+    "url": "https://find-joaqui.vercel.app",
+    "repo": "https://github.com/JoaquinCicetti/find-joaqui",
+    "coolifyUuid": "",
+    "tags": ["three.js", "maplibre", "game"],
+    "year": 2026,
+    "enabled": true
+  },
+  {
+    "id": "lotech",
+    "name": "Lotech",
+    "blurb": "Hardware, controller firmware and desktop app for a lab device.",
+    "kind": "link",
+    "url": "https://github.com/JoaquinCicetti/lotech",
+    "repo": "https://github.com/JoaquinCicetti/lotech",
+    "tags": ["hardware", "electron", "firmware"],
+    "year": 2026,
+    "enabled": true
+  }
+]
