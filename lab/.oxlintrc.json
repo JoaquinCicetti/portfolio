@@ -1,0 +1,4 @@
+{
+  "categories": { "correctness": "error", "suspicious": "warn" },
+  "rules": { "max-lines": ["warn", { "max": 150 }] }
+}
