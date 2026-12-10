@@ -27,9 +27,20 @@ resource "oci_objectstorage_object_lifecycle_policy" "backups" {
     time_amount = 30
     time_unit   = "DAYS"
   }
+
+  depends_on = [oci_identity_policy.objectstorage_lifecycle]
 }
 
 resource "oci_identity_customer_secret_key" "s3" {
   user_id      = var.user_ocid
   display_name = "lab-s3"
+}
+
+resource "oci_identity_policy" "objectstorage_lifecycle" {
+  compartment_id = var.tenancy_ocid
+  name           = "objectstorage-lifecycle"
+  description    = "Lets Object Storage apply lifecycle rules to lab buckets"
+  statements = [
+    "Allow service objectstorage-${var.region} to manage object-family in tenancy",
+  ]
 }
