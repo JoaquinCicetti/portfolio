@@ -56,7 +56,12 @@ With the tunnel open and `COOLIFY_TOKEN=…` in `.env.coolify` (git-ignored):
 ssh ubuntu@<ip> 'sudo mkdir -p /data/lab/sites'
 infra/coolify/bootstrap.sh
 ```
-The script is idempotent. It creates the `lab` project, the `static-host` and `lab` apps, their volumes and the `/data/lab/sites` bind mount, and the lab's environment. It generates `ADMIN_PASSWORD` and `STATIC_DEPLOY_TOKEN` into `.env.coolify` the first time, then deploys both apps.
+The script is idempotent. It creates the `lab` project, the `static-host` and `lab` apps, their volumes and the `/data/lab/sites` bind mount, and the lab's environment. It generates `ADMIN_PASSWORD` and `DEPLOY_TOKEN` into `.env.coolify` the first time, then deploys both apps.
+
+After that, pushes to `main` deploy through `.github/workflows/deploy.yml`. Each repo that deploys needs the token as a secret:
+```sh
+gh secret set LAB_DEPLOY_TOKEN -R <owner>/<repo> < <(sed -n 's/^DEPLOY_TOKEN=//p' .env.coolify)
+```
 
 The static host has no domain. Its Traefik rule matches any `<name>.<domain>` with the lowest priority, so app domains always win (ADR-0004).
 
@@ -69,6 +74,6 @@ Static sites publish from CI:
 ```sh
 tar -czf site.tgz -C dist .
 curl --fail -X PUT --data-binary @site.tgz \
-  -H "Authorization: Bearer $STATIC_DEPLOY_TOKEN" \
+  -H "Authorization: Bearer $LAB_DEPLOY_TOKEN" \
   https://<domain>/api/static/<name>
 ```
