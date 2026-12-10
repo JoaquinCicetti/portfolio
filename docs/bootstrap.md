@@ -50,23 +50,15 @@ cloud-init installs Coolify in about 5 minutes after the VM boots (`ssh ubuntu@<
 
 The Origin CA cert is already in place as Traefik's default certificate (`/data/coolify/proxy/dynamic/origin-cert.yaml`). Cloudflare is in Full (strict), so Let's Encrypt isn't needed.
 
-## 3. Deploy the lab
-New resource → Public/Private repo → this repo, base directory `/lab`, build pack Dockerfile.
-- Domain: `https://<domain>`
-- Env: `ADMIN_PASSWORD`, `COOLIFY_URL=http://coolify:8080`, `COOLIFY_TOKEN`, `STATIC_DEPLOY_TOKEN`, `STATIC_ROOT=/srv/sites`
-- Persistent storage: volume at `/data` (registry overrides) and bind mount `/data/lab/sites` → `/srv/sites`
+## 3. Deploy the lab and the static host
+With the tunnel open and `COOLIFY_TOKEN=…` in `.env.coolify` (git-ignored):
+```sh
+ssh ubuntu@<ip> 'sudo mkdir -p /data/lab/sites'
+infra/coolify/bootstrap.sh
+```
+The script is idempotent. It creates the `lab` project, the `static-host` and `lab` apps, their volumes and the `/data/lab/sites` bind mount, and the lab's environment. It generates `ADMIN_PASSWORD` and `STATIC_DEPLOY_TOKEN` into `.env.coolify` the first time, then deploys both apps.
 
-## 4. Static host (one container for all static sites)
-New resource → this repo, base directory `/static-host`, Dockerfile. No domain; add these as custom Traefik labels instead:
-```
-traefik.enable=true
-traefik.http.routers.static.rule=HostRegexp(`^[a-z0-9-]+\.<domain-escaped>$`)
-traefik.http.routers.static.entrypoints=https
-traefik.http.routers.static.tls=true
-traefik.http.routers.static.priority=1
-traefik.http.services.static.loadbalancer.server.port=80
-```
-Persistent storage: bind mount `/data/lab/sites` → `/srv/sites` (read-only), the same folder the lab writes. A site is a folder: `/srv/sites/<name>/index.html`. Touching `.disabled` in that folder takes the site offline.
+The static host has no domain. Its Traefik rule matches any `<name>.<domain>` with the lowest priority, so app domains always win (ADR-0004).
 
 ## 5. Adding a project
 1. Hosted app: create it in Coolify and copy its UUID from the URL.
