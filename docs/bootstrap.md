@@ -69,12 +69,24 @@ The static host has no domain. Its Traefik rule matches any `<name>.<domain>` wi
 ```sh
 infra/coolify/find-joaqui.sh
 ```
-It creates the `find-joaqui` app at `find.<domain>` with `/data/find-joaqui` mounted at `/data`, and generates its `FIND_JOAQUI_ADMIN_PASSWORD`. Copy the data there first (see find-joaqui's README, "Migrating from Vercel"):
+It creates the `find-joaqui` app at `find.<domain>` with `/data/find-joaqui` mounted at `/data`, and generates its `FIND_JOAQUI_ADMIN_PASSWORD`. Put the data there first: restore it from the backups (below), or copy a local data folder:
 ```sh
 rsync -az --rsync-path="sudo rsync" .data/ ubuntu@<ip>:/data/find-joaqui/
 ```
 
-## 5. Adding a project
+## 5. Backups
+```sh
+cd infra && backup/install.sh
+```
+Installs `rclone` and a nightly timer on the VM (ADR-0009). Check it with `systemctl list-timers lab-backup.timer`. To restore find-joaqui on the VM:
+```sh
+sudo bash -c 'set -a; . /etc/lab-backup.env; set +a
+  rclone copy oci:backups/mirror/find-joaqui/media /data/find-joaqui/media
+  rclone copyto oci:backups/snapshots/<date>/find-joaqui/db.json /data/find-joaqui/db.json'
+```
+Then restart the app from Coolify.
+
+## 6. Adding a project
 1. Hosted app: write a script like `infra/coolify/find-joaqui.sh` (helpers in `lib.sh`), run it, and put the app's UUID in `lab/projects.json`.
 2. Add an entry to `lab/projects.json` (`kind`: `app` | `static` | `link`) and push. Coolify redeploys the lab.
 3. Turn it on or off and deploy it from `https://<domain>/admin`.

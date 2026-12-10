@@ -12,3 +12,4 @@ One file per decision: context, decision, consequences. Never edit an accepted A
 | [0006](0006-coolify-dashboard-behind-ssh.md) | Coolify dashboard only through an SSH tunnel |
 | [0007](0007-publish-static-sites-through-the-lab.md) | Publish static sites through the lab |
 | [0008](0008-deploy-from-ci-through-the-lab.md) | Deploy from CI through the lab |
+| [0009](0009-nightly-backups-to-object-storage.md) | Nightly backups to object storage |
