@@ -20,7 +20,11 @@ write_files:
   - path: /etc/ssh/sshd_config.d/10-lab.conf
     content: |
       PasswordAuthentication no
-      PermitRootLogin no
+      PermitRootLogin prohibit-password
+  - path: /etc/fail2ban/jail.d/lab.local
+    content: |
+      [DEFAULT]
+      ignoreip = 127.0.0.1/8 ::1 10.0.0.0/16
   - path: /etc/apt/apt.conf.d/20auto-upgrades
     content: |
       APT::Periodic::Update-Package-Lists "1";
@@ -39,3 +43,5 @@ runcmd:
   - systemctl restart ssh
   - systemctl enable --now fail2ban
   - curl -fsSL https://cdn.coollabs.io/coolify/install.sh | bash
+  # Coolify manages the host as root over SSH; only from its Docker networks.
+  - sed -i '/coolify/ s|^ssh-|from="10.0.0.0/16" ssh-|' /root/.ssh/authorized_keys
