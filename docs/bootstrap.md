@@ -53,8 +53,8 @@ The Origin CA cert is already in place as Traefik's default certificate (`/data/
 ## 3. Deploy the lab
 New resource → Public/Private repo → this repo, base directory `/lab`, build pack Dockerfile.
 - Domain: `https://<domain>`
-- Env: `ADMIN_PASSWORD`, `COOLIFY_URL=http://coolify:8080`, `COOLIFY_TOKEN`
-- Persistent storage: volume mounted at `/data` (the registry overrides live there)
+- Env: `ADMIN_PASSWORD`, `COOLIFY_URL=http://coolify:8080`, `COOLIFY_TOKEN`, `STATIC_DEPLOY_TOKEN`, `STATIC_ROOT=/srv/sites`
+- Persistent storage: volume at `/data` (registry overrides) and bind mount `/data/lab/sites` → `/srv/sites`
 
 ## 4. Static host (one container for all static sites)
 New resource → this repo, base directory `/static-host`, Dockerfile. No domain; add these as custom Traefik labels instead:
@@ -66,9 +66,17 @@ traefik.http.routers.static.tls=true
 traefik.http.routers.static.priority=1
 traefik.http.services.static.loadbalancer.server.port=80
 ```
-Persistent storage: volume at `/srv/sites`. A site is a folder: `/srv/sites/<name>/index.html`. Touching `.disabled` in that folder takes the site offline.
+Persistent storage: bind mount `/data/lab/sites` → `/srv/sites` (read-only), the same folder the lab writes. A site is a folder: `/srv/sites/<name>/index.html`. Touching `.disabled` in that folder takes the site offline.
 
 ## 5. Adding a project
 1. Hosted app: create it in Coolify and copy its UUID from the URL.
 2. Add an entry to `lab/projects.json` (`kind`: `app` | `static` | `link`) and push. Coolify redeploys the lab.
 3. Turn it on or off and deploy it from `https://<domain>/admin`.
+
+Static sites publish from CI:
+```sh
+tar -czf site.tgz -C dist .
+curl --fail -X PUT --data-binary @site.tgz \
+  -H "Authorization: Bearer $STATIC_DEPLOY_TOKEN" \
+  https://<domain>/api/static/<name>
+```

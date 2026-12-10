@@ -10,3 +10,4 @@ One file per decision: context, decision, consequences. Never edit an accepted A
 | [0004](0004-one-shared-static-host.md) | One shared container for every static site |
 | [0005](0005-registry-seed-plus-overrides.md) | Project registry: git seed plus runtime overrides |
 | [0006](0006-coolify-dashboard-behind-ssh.md) | Coolify dashboard only through an SSH tunnel |
+| [0007](0007-publish-static-sites-through-the-lab.md) | Publish static sites through the lab |
