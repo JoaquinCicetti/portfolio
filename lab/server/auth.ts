@@ -1,12 +1,11 @@
-import { createHash, timingSafeEqual } from 'node:crypto'
 import type { Context, Next } from 'hono'
 import { deleteCookie, getSignedCookie, setSignedCookie } from 'hono/cookie'
+import { matchesSecret, sha256 } from './secrets.ts'
 
 const COOKIE = 'lab_admin'
 const SESSION_MS = 7 * 24 * 3600 * 1000
 
 const password = process.env.ADMIN_PASSWORD ?? ''
-const sha256 = (value: string) => createHash('sha256').update(value).digest()
 
 const secret = process.env.SESSION_SECRET ?? sha256(`lab:${password}`).toString('hex')
 
@@ -15,13 +14,7 @@ if (!password) {
 }
 
 export function checkPassword(candidate: unknown): boolean {
-  if (!password) {
-    return false
-  }
-  if (typeof candidate !== 'string' || candidate === '') {
-    return false
-  }
-  return timingSafeEqual(sha256(candidate), sha256(password))
+  return matchesSecret(candidate, password)
 }
 
 export async function startSession(c: Context): Promise<void> {
