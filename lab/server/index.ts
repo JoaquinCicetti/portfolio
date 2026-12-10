@@ -5,6 +5,7 @@ import { loadRegistry } from './registry.ts'
 import { adminRoutes } from './routes/admin.ts'
 import { publicRoutes } from './routes/public.ts'
 import { sessionRoutes } from './routes/session.ts'
+import { staticRoutes } from './routes/static.ts'
 import { serveSpa } from './spa.ts'
 import { createStatusService } from './status.ts'
 
@@ -18,6 +19,7 @@ const status = createStatusService(coolify)
 const app = new Hono()
 app.route('/api', publicRoutes(coolify, status))
 app.route('/api', sessionRoutes())
+app.route('/api', staticRoutes())
 app.route('/api/admin', adminRoutes(coolify, status))
 
 app.onError((error, c) => {

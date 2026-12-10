@@ -2,6 +2,7 @@ import { Hono } from 'hono'
 import { requireAdmin } from '../auth.ts'
 import type { Coolify } from '../coolify/index.ts'
 import { getProject, listProjects, setEnabled } from '../registry.ts'
+import { setSiteEnabled } from '../static-sites.ts'
 import type { StatusService } from '../status.ts'
 
 export function adminRoutes(coolify: Coolify, status: StatusService) {
@@ -31,6 +32,10 @@ export function adminRoutes(coolify: Coolify, status: StatusService) {
       } else {
         await coolify.stop(uuid)
       }
+    }
+
+    if (project.kind === 'static') {
+      await setSiteEnabled(project.id, enabled)
     }
 
     await setEnabled(project.id, enabled)
