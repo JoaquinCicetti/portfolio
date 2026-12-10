@@ -2,9 +2,9 @@
   {
     "id": "find-joaqui",
     "name": "Buscando al Joaqui",
-    "blurb": "A Where's-Wally game hidden inside 66 aerial 360° panoramas on a globe.",
+    "blurb": "A Where's-Wally game hidden inside 43 aerial 360° panoramas on a globe.",
     "kind": "app",
-    "url": "https://find-joaqui.vercel.app",
+    "url": "https://find.joaquincicetti.com.ar",
     "repo": "https://github.com/JoaquinCicetti/find-joaqui",
     "coolifyUuid": "",
     "tags": ["three.js", "maplibre", "game"],
@@ -19,7 +19,7 @@
     "url": "https://lotech.joaquincicetti.com.ar",
     "repo": "https://github.com/JoaquinCicetti/lotech",
     "tags": ["three.js", "electron", "arduino"],
-    "year": 2026,
+    "year": 2025,
     "enabled": true
   }
 ]
