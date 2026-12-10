@@ -11,3 +11,4 @@ One file per decision: context, decision, consequences. Never edit an accepted A
 | [0005](0005-registry-seed-plus-overrides.md) | Project registry: git seed plus runtime overrides |
 | [0006](0006-coolify-dashboard-behind-ssh.md) | Coolify dashboard only through an SSH tunnel |
 | [0007](0007-publish-static-sites-through-the-lab.md) | Publish static sites through the lab |
+| [0008](0008-deploy-from-ci-through-the-lab.md) | Deploy from CI through the lab |
