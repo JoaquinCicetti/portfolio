@@ -1,0 +1,49 @@
+name: deploy
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'lab/**'
+      - 'static-host/**'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: deploy
+  cancel-in-progress: false
+
+jobs:
+  changes:
+    runs-on: ubuntu-latest
+    outputs:
+      lab: ${{ steps.filter.outputs.lab }}
+      static-host: ${{ steps.filter.outputs.static-host }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dorny/paths-filter@v3
+        id: filter
+        with:
+          filters: |
+            lab:
+              - 'lab/**'
+            static-host:
+              - 'static-host/**'
+
+  deploy:
+    needs: changes
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        app: [lab, static-host]
+    steps:
+      - name: Deploy ${{ matrix.app }}
+        if: needs.changes.outputs[matrix.app] == 'true' || github.event_name == 'workflow_dispatch'
+        env:
+          LAB_DEPLOY_TOKEN: ${{ secrets.LAB_DEPLOY_TOKEN }}
+        run: |
+          curl --fail-with-body -X POST \
+            -H "Authorization: Bearer $LAB_DEPLOY_TOKEN" \
+            https://joaquincicetti.com.ar/api/deploy/${{ matrix.app }}
