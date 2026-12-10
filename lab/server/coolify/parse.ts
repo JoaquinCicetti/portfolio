@@ -1,3 +1,4 @@
+import type { DeploymentStatus } from '../../shared/types.ts'
 import type { AppState } from './types.ts'
 
 export function parseAppState(raw: string | undefined): AppState {
@@ -28,4 +29,22 @@ export function parseDeploymentLogs(raw: string | undefined): string[] {
   } catch {
     return []
   }
+}
+
+const KNOWN_DEPLOYMENT_STATUSES: DeploymentStatus[] = [
+  'queued',
+  'in_progress',
+  'finished',
+  'failed',
+]
+
+export function parseDeploymentStatus(raw: string): DeploymentStatus {
+  const known = KNOWN_DEPLOYMENT_STATUSES.find((status) => status === raw)
+  if (known) {
+    return known
+  }
+  if (raw.startsWith('cancelled')) {
+    return 'cancelled'
+  }
+  return 'failed'
 }
