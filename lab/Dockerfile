@@ -1,4 +1,3 @@
-# Built and run by Coolify on the ARM VM (linux/arm64).
 FROM node:24-alpine
 WORKDIR /app
 RUN corepack enable
