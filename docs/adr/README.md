@@ -9,3 +9,4 @@ One file per decision: context, decision, consequences. Never edit an accepted A
 | [0003](0003-cloudflare-in-front-of-the-origin.md) | Cloudflare in front; origin reachable only from Cloudflare |
 | [0004](0004-one-shared-static-host.md) | One shared container for every static site |
 | [0005](0005-registry-seed-plus-overrides.md) | Project registry: git seed plus runtime overrides |
+| [0006](0006-coolify-dashboard-behind-ssh.md) | Coolify dashboard only through an SSH tunnel |

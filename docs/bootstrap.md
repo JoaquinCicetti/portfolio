@@ -7,8 +7,7 @@
    - Zone · DNS · Edit
    - Zone · Zone Settings · Edit
    - Zone · SSL and Certificates · Edit
-   - Account · Access: Apps and Policies · Edit
-   Scope it to the one zone. Copy the zone ID and account ID from the domain's overview page.
+   Scope it to the one zone. Copy the zone ID from the domain's overview page.
 
 ## 1. Infra
 ```sh
@@ -44,18 +43,17 @@ Note: the Origin CA private key is part of the state and the instance user-data.
 
 ## 2. Coolify (first login)
 cloud-init installs Coolify in about 5 minutes after the VM boots (`ssh ubuntu@<ip> 'sudo tail -f /var/log/cloud-init-output.log'`).
-1. Open `https://coolify.<domain>`. Cloudflare Access emails you a PIN. Create the root user right away, because the first visitor to reach the page becomes admin.
-2. Settings → Instance domain = `https://coolify.<domain>`.
-3. Sources → GitHub App → connect (gives access to private repos).
-4. Settings → Backup: S3 = the `objectstorage_s3_endpoint` output, bucket `backups`, plus the keys from `tofu output`.
-5. Keys & Tokens → API token for the lab (`COOLIFY_TOKEN`).
+1. Open a tunnel with `tofu output -raw coolify_tunnel`, then browse to http://localhost:8000 and create the root user.
+2. Sources → GitHub App → connect (gives access to private repos).
+3. Settings → Backup: S3 = the `objectstorage_s3_endpoint` output, bucket `backups`, plus the keys from `tofu output`.
+4. Keys & Tokens → API token for the lab (`COOLIFY_TOKEN`).
 
 The Origin CA cert is already in place as Traefik's default certificate (`/data/coolify/proxy/dynamic/origin-cert.yaml`). Cloudflare is in Full (strict), so Let's Encrypt isn't needed.
 
 ## 3. Deploy the lab
 New resource → Public/Private repo → this repo, base directory `/lab`, build pack Dockerfile.
 - Domain: `https://<domain>`
-- Env: `ADMIN_PASSWORD`, `COOLIFY_URL`, `COOLIFY_TOKEN`
+- Env: `ADMIN_PASSWORD`, `COOLIFY_URL=http://coolify:8080`, `COOLIFY_TOKEN`
 - Persistent storage: volume mounted at `/data` (the registry overrides live there)
 
 ## 4. Static host (one container for all static sites)
