@@ -26,12 +26,17 @@ async function persist(): Promise<void> {
   await rename(temporary, FILE)
 }
 
+function newestFirst(a: Project, b: Project) {
+  return b.created.localeCompare(a.created)
+}
+
 export function listProjects(): Project[] {
   const projects = seed as Project[]
-  return projects.map((project) => {
+  const merged = projects.map((project) => {
     const enabled = overrides[project.id]?.enabled ?? project.enabled
     return { ...project, enabled }
   })
+  return merged.toSorted(newestFirst)
 }
 
 export function getProject(id: string): Project | undefined {

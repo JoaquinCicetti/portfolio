@@ -9,7 +9,8 @@ export interface Project {
   repo?: string
   coolifyUuid?: string
   tags: string[]
-  year: number
+  /** First commit, YYYY-MM-DD. The showcase lists newest first. */
+  created: string
   enabled: boolean
 }
 
