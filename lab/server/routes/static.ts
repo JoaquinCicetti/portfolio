@@ -1,28 +1,16 @@
 import { Hono } from 'hono'
+import { requireDeployToken } from '../deploy-auth.ts'
 import { getProject } from '../registry.ts'
-import { matchesSecret } from '../secrets.ts'
 import { publishSite } from '../static-sites.ts'
 import { limitBytes } from '../streams.ts'
 
 const MAX_ARCHIVE_BYTES = 95 * 1024 * 1024
-const deployToken = process.env.STATIC_DEPLOY_TOKEN ?? ''
-
-function bearerToken(header: string | undefined) {
-  if (!header?.startsWith('Bearer ')) {
-    return undefined
-  }
-  return header.slice('Bearer '.length)
-}
 
 export function staticRoutes() {
   const app = new Hono()
+  app.use('*', requireDeployToken)
 
-  app.put('/static/:name', async (c) => {
-    const token = bearerToken(c.req.header('Authorization'))
-    if (!matchesSecret(token, deployToken)) {
-      return c.json({ error: 'unauthorized' }, 401)
-    }
-
+  app.put('/:name', async (c) => {
     const project = getProject(c.req.param('name'))
     if (project?.kind !== 'static') {
       return c.json({ error: 'no static project with that name' }, 404)
