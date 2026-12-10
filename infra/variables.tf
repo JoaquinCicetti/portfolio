@@ -61,3 +61,9 @@ variable "lab_hostname" {
   default     = "@"
   description = "Where the lab (showcase + admin) lives: '@' for the apex or a label like 'lab'."
 }
+
+variable "budget_alert_email" {
+  type        = string
+  default     = ""
+  description = "Who gets an email when the free-tier budget sees any spend."
+}
