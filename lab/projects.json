@@ -14,11 +14,11 @@
   {
     "id": "lotech",
     "name": "Lotech",
-    "blurb": "Hardware, controller firmware and desktop app for a lab device.",
-    "kind": "link",
-    "url": "https://github.com/JoaquinCicetti/lotech",
+    "blurb": "A machine that doses, weighs and grinds pills, with its control app running as a browser simulator.",
+    "kind": "static",
+    "url": "https://lotech.joaquincicetti.com.ar",
     "repo": "https://github.com/JoaquinCicetti/lotech",
-    "tags": ["hardware", "electron", "firmware"],
+    "tags": ["three.js", "electron", "arduino"],
     "year": 2026,
     "enabled": true
   }
