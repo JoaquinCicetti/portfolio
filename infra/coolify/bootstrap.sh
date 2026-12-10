@@ -10,19 +10,33 @@ BRANCH="${LAB_BRANCH:-main}"
 DOMAIN="joaquincicetti.com.ar"
 SITES_DIR="/data/lab/sites"
 
+ensure_trailing_newline() {
+  if [ -s "$ENV_FILE" ] && [ "$(tail -c 1 "$ENV_FILE")" != "" ]; then
+    echo >> "$ENV_FILE"
+  fi
+}
+
 ensure_secret() {
   local name="$1"
   if ! grep -q "^$name=" "$ENV_FILE"; then
+    ensure_trailing_newline
     echo "$name=$(openssl rand -hex 24)" >> "$ENV_FILE"
   fi
+}
+
+read_env() {
+  local key value
+  while IFS='=' read -r key value; do
+    if [ -n "$key" ]; then
+      export "$key=$value"
+    fi
+  done < "$ENV_FILE"
 }
 
 load_env() {
   ensure_secret ADMIN_PASSWORD
   ensure_secret STATIC_DEPLOY_TOKEN
-  set -a
-  source "$ENV_FILE"
-  set +a
+  read_env
 }
 
 api() {
