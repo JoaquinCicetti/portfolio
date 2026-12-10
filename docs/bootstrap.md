@@ -65,8 +65,17 @@ gh secret set LAB_DEPLOY_TOKEN -R <owner>/<repo> < <(sed -n 's/^DEPLOY_TOKEN=//p
 
 The static host has no domain. Its Traefik rule matches any `<name>.<domain>` with the lowest priority, so app domains always win (ADR-0004).
 
+## 4. find-joaqui
+```sh
+infra/coolify/find-joaqui.sh
+```
+It creates the `find-joaqui` app at `find.<domain>` with `/data/find-joaqui` mounted at `/data`, and generates its `FIND_JOAQUI_ADMIN_PASSWORD`. Copy the data there first (see find-joaqui's README, "Migrating from Vercel"):
+```sh
+rsync -az --rsync-path="sudo rsync" .data/ ubuntu@<ip>:/data/find-joaqui/
+```
+
 ## 5. Adding a project
-1. Hosted app: create it in Coolify and copy its UUID from the URL.
+1. Hosted app: write a script like `infra/coolify/find-joaqui.sh` (helpers in `lib.sh`), run it, and put the app's UUID in `lab/projects.json`.
 2. Add an entry to `lab/projects.json` (`kind`: `app` | `static` | `link`) and push. Coolify redeploys the lab.
 3. Turn it on or off and deploy it from `https://<domain>/admin`.
 
