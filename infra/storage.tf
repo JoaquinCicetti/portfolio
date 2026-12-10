@@ -26,6 +26,9 @@ resource "oci_objectstorage_object_lifecycle_policy" "backups" {
     is_enabled  = true
     time_amount = 30
     time_unit   = "DAYS"
+    object_name_filter {
+      inclusion_prefixes = ["snapshots/"]
+    }
   }
 
   depends_on = [oci_identity_policy.objectstorage_lifecycle]

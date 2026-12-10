@@ -26,3 +26,7 @@ output "s3_secret_access_key" {
   value     = oci_identity_customer_secret_key.s3.key
   sensitive = true
 }
+
+output "region" {
+  value = var.region
+}
