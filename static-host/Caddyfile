@@ -5,13 +5,17 @@
 }
 
 :80 {
-	@disabled file /srv/sites/{labels.2}/.disabled
+	map {host} {site} {
+		~^([a-z0-9-]+)\. "${1}"
+	}
+
+	root * /srv/sites/{site}
+
+	@disabled file /.disabled
 	respond @disabled 404
 
-	@missing not file /srv/sites/{labels.2}/index.html
+	@missing not file /index.html
 	respond @missing "No site here." 404
-
-	root * /srv/sites/{labels.2}
 	encode zstd gzip
 	header /assets/* Cache-Control "public, max-age=31536000, immutable"
 	try_files {path} {path}/ /index.html
