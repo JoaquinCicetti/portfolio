@@ -35,7 +35,7 @@ read_env() {
 
 load_env() {
   ensure_secret ADMIN_PASSWORD
-  ensure_secret STATIC_DEPLOY_TOKEN
+  ensure_secret DEPLOY_TOKEN
   read_env
 }
 
@@ -146,10 +146,12 @@ ensure_lab() {
 
 set_lab_env() {
   local app="$1"
+  local static_host="$2"
   local body
-  body="$(jq -n '{data: [
+  body="$(jq -n --arg infra "lab=$app,static-host=$static_host" '{data: [
       {key: "ADMIN_PASSWORD", value: env.ADMIN_PASSWORD},
-      {key: "STATIC_DEPLOY_TOKEN", value: env.STATIC_DEPLOY_TOKEN},
+      {key: "DEPLOY_TOKEN", value: env.DEPLOY_TOKEN},
+      {key: "INFRA_APPS", value: $infra},
       {key: "COOLIFY_TOKEN", value: env.COOLIFY_TOKEN},
       {key: "COOLIFY_URL", value: "http://coolify:8080"},
       {key: "STATIC_ROOT", value: "/srv/sites"}
@@ -169,7 +171,7 @@ main() {
   project="$(ensure_project)"
   static_host="$(ensure_static_host "$project" "$server")"
   lab="$(ensure_lab "$project" "$server")"
-  set_lab_env "$lab"
+  set_lab_env "$lab" "$static_host"
 
   echo "project      $project"
   echo "static-host  $static_host  deployment $(deploy "$static_host")"
