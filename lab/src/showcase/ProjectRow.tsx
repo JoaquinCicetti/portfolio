@@ -25,7 +25,7 @@ export function ProjectRow({ project }: { project: ProjectView }) {
           </span>
         </h2>
         <span className="self-center font-mono text-xs text-ink-muted">
-          {project.year}
+          {project.created.slice(0, 4)}
         </span>
         <p className="col-span-2 max-w-xl text-ink-muted">{project.blurb}</p>
         <div className="col-span-2 mt-2 flex flex-wrap items-center gap-x-4 gap-y-2">
