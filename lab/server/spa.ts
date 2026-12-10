@@ -1,7 +1,13 @@
 import { serveStatic } from '@hono/node-server/serve-static'
-import type { Hono } from 'hono'
+import type { Context, Hono } from 'hono'
 
 const IMMUTABLE = 'public, max-age=31536000, immutable'
+
+/** Never answer a missing asset with index.html: caches would keep HTML under a .js URL. */
+function missingAsset(c: Context) {
+  c.header('Cache-Control', 'no-store')
+  return c.notFound()
+}
 
 export function serveSpa(app: Hono) {
   app.use(
@@ -11,6 +17,7 @@ export function serveSpa(app: Hono) {
       onFound: (_path, c) => c.header('Cache-Control', IMMUTABLE),
     }),
   )
+  app.get('/assets/*', missingAsset)
   app.use('*', serveStatic({ root: './dist' }))
   app.get('*', serveStatic({ path: './dist/index.html' }))
 }
