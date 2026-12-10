@@ -1,0 +1,7 @@
+[Unit]
+Description=Copy lab data to object storage
+
+[Service]
+Type=oneshot
+EnvironmentFile=/etc/lab-backup.env
+ExecStart=/usr/local/bin/lab-backup
