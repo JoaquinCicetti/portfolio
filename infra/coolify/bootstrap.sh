@@ -1,70 +1,16 @@
 #!/usr/bin/env bash
 # Creates the lab's Coolify project and apps. Safe to re-run. See docs/bootstrap.md.
 set -euo pipefail
+source "$(dirname "$0")/lib.sh"
 
-ROOT="$(cd "$(dirname "$0")/../.." && pwd)"
-ENV_FILE="$ROOT/.env.coolify"
-API="${COOLIFY_API:-http://localhost:8000/api/v1}"
 REPO="https://github.com/JoaquinCicetti/portfolio"
 BRANCH="${LAB_BRANCH:-main}"
-DOMAIN="joaquincicetti.com.ar"
 SITES_DIR="/data/lab/sites"
-
-ensure_trailing_newline() {
-  if [ -s "$ENV_FILE" ] && [ "$(tail -c 1 "$ENV_FILE")" != "" ]; then
-    echo >> "$ENV_FILE"
-  fi
-}
-
-ensure_secret() {
-  local name="$1"
-  if ! grep -q "^$name=" "$ENV_FILE"; then
-    ensure_trailing_newline
-    echo "$name=$(openssl rand -hex 24)" >> "$ENV_FILE"
-  fi
-}
-
-read_env() {
-  local key value
-  while IFS='=' read -r key value; do
-    if [ -n "$key" ]; then
-      export "$key=$value"
-    fi
-  done < "$ENV_FILE"
-}
 
 load_env() {
   ensure_secret ADMIN_PASSWORD
   ensure_secret DEPLOY_TOKEN
   read_env
-}
-
-api() {
-  local method="$1"
-  local path="$2"
-  local body="${3:-}"
-  curl -sS --fail-with-body -X "$method" "$API$path" \
-    -H "Authorization: Bearer $COOLIFY_TOKEN" \
-    -H "Content-Type: application/json" \
-    ${body:+-d "$body"}
-}
-
-find_project() {
-  api GET /projects | jq -r '.[] | select(.name == "lab") | .uuid'
-}
-
-ensure_project() {
-  local uuid
-  uuid="$(find_project)"
-  if [ -z "$uuid" ]; then
-    uuid="$(api POST /projects '{"name":"lab","description":"Portfolio lab"}' | jq -r .uuid)"
-  fi
-  echo "$uuid"
-}
-
-find_app() {
-  local name="$1"
-  api GET /applications | jq -r --arg name "$name" '.[] | select(.name == $name) | .uuid'
 }
 
 static_host_labels() {
@@ -77,11 +23,6 @@ traefik.http.routers.static-host.tls=true
 traefik.http.routers.static-host.priority=1
 traefik.http.services.static-host.loadbalancer.server.port=80
 LABELS
-}
-
-create_app() {
-  local body="$1"
-  api POST /applications/public "$body" | jq -r .uuid
 }
 
 mount_sites() {
@@ -159,15 +100,10 @@ set_lab_env() {
   api PATCH "/applications/$app/envs/bulk" "$body" > /dev/null
 }
 
-deploy() {
-  local app="$1"
-  api POST "/deploy?uuid=$app&force=false" | jq -r '.deployments[0].deployment_uuid'
-}
-
 main() {
   load_env
   local server project static_host lab
-  server="$(api GET /servers | jq -r '.[] | select(.name == "localhost") | .uuid')"
+  server="$(find_server)"
   project="$(ensure_project)"
   static_host="$(ensure_static_host "$project" "$server")"
   lab="$(ensure_lab "$project" "$server")"
