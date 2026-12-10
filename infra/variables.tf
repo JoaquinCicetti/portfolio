@@ -49,7 +49,6 @@ variable "cloudflare_api_token" {
   sensitive = true
 }
 
-variable "cloudflare_account_id" { type = string }
 variable "cloudflare_zone_id" { type = string }
 
 variable "domain" {
@@ -61,9 +60,4 @@ variable "lab_hostname" {
   type        = string
   default     = "@"
   description = "Where the lab (showcase + admin) lives: '@' for the apex or a label like 'lab'."
-}
-
-variable "admin_email" {
-  type        = string
-  description = "Cloudflare Access lets only this email reach the Coolify dashboard."
 }

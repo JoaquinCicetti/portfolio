@@ -10,8 +10,8 @@ output "lab_url" {
   value = "https://${local.lab_fqdn}"
 }
 
-output "coolify_url" {
-  value = "https://coolify.${var.domain}"
+output "coolify_tunnel" {
+  value = "ssh -N -L 8000:localhost:8000 ubuntu@${oci_core_public_ip.lab.ip_address}"
 }
 
 output "objectstorage_s3_endpoint" {

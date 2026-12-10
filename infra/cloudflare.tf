@@ -1,6 +1,6 @@
 locals {
   lab_fqdn  = var.lab_hostname == "@" ? var.domain : "${var.lab_hostname}.${var.domain}"
-  dns_names = toset(distinct([var.lab_hostname, "coolify", "*"]))
+  dns_names = toset(distinct([var.lab_hostname, "*"]))
 }
 
 resource "cloudflare_dns_record" "lab" {
@@ -37,25 +37,4 @@ resource "cloudflare_zone_setting" "ssl" {
   zone_id    = var.cloudflare_zone_id
   setting_id = "ssl"
   value      = "strict"
-}
-
-resource "cloudflare_zero_trust_access_policy" "admin" {
-  account_id = var.cloudflare_account_id
-  name       = "lab admin"
-  decision   = "allow"
-  include = [{
-    email = { email = var.admin_email }
-  }]
-}
-
-resource "cloudflare_zero_trust_access_application" "coolify" {
-  account_id       = var.cloudflare_account_id
-  name             = "Coolify"
-  domain           = "coolify.${var.domain}"
-  type             = "self_hosted"
-  session_duration = "720h"
-  policies = [{
-    id         = cloudflare_zero_trust_access_policy.admin.id
-    precedence = 1
-  }]
 }
