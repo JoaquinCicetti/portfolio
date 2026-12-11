@@ -1,4 +1,4 @@
-import { lazy, Suspense, useEffect, useRef, useState } from 'react'
+import { lazy, Suspense, useCallback, useEffect, useRef, useState } from 'react'
 import type { ProjectView } from '../../shared/types.ts'
 import { FocusLabel } from './FocusLabel.tsx'
 import { loadCircuitScene } from './loadCircuitScene.ts'
@@ -26,6 +26,7 @@ export function CircuitSection({ projects }: { projects: ProjectView[] }) {
   const enterButton = useRef<HTMLButtonElement>(null)
   const wasInside = useRef(false)
   const [sceneReady, setSceneReady] = useState(false)
+  const markSceneReady = useCallback(() => setSceneReady(true), [])
 
   const { progress, focused, scrollToIndex } = useCircuitScroll(
     sectionRef,
@@ -93,7 +94,7 @@ export function CircuitSection({ projects }: { projects: ProjectView[] }) {
                   selectedId={isInside ? selectedId : null}
                   onSelect={select}
                   active={isWatched}
-                  onReady={() => setSceneReady(true)}
+                  onReady={markSceneReady}
                 />
               ) : null}
             </Suspense>

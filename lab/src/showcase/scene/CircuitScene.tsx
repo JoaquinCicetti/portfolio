@@ -1,8 +1,10 @@
+import { useCallback, useState } from 'react'
 import { Canvas } from '@react-three/fiber'
 import { Circuit } from '../circuit/Circuit.tsx'
 import type { CircuitProps } from '../circuit/Circuit.tsx'
 import { silenceFiberClockWarning } from './fiberClockWarning.ts'
 import { FrameDriver } from './FrameDriver.tsx'
+import { Precompile } from './Precompile.tsx'
 
 silenceFiberClockWarning()
 
@@ -15,23 +17,22 @@ interface Props extends CircuitProps {
 }
 
 export default function CircuitScene({ active, onReady, ...circuit }: Props) {
-  function afterFirstFrame() {
-    requestAnimationFrame(onReady)
-  }
+  const [compiled, setCompiled] = useState(false)
+  const markCompiled = useCallback(() => setCompiled(true), [])
 
   return (
     <Canvas
       flat
       camera={CAMERA}
       dpr={[1, 2]}
-      frameloop="demand"
-      onCreated={afterFirstFrame}
+      frameloop={compiled ? 'demand' : 'never'}
       style={{ position: 'absolute', inset: 0, touchAction: 'pan-y' }}
     >
       <color attach="background" args={[PAPER]} />
       <fog attach="fog" args={[PAPER, 8, 16]} />
       <Circuit {...circuit} />
       <FrameDriver active={active} />
+      <Precompile compiled={compiled} onCompiled={markCompiled} onFirstFrame={onReady} />
     </Canvas>
   )
 }
