@@ -6,7 +6,8 @@ import { REDUCED_MOTION } from './motion.ts'
 import { ProjectRoom } from './room/ProjectRoom.tsx'
 import { SceneLoading } from './SceneLoading.tsx'
 import { useHelixScroll } from './useHelixScroll.ts'
-import { forgetRoomAddress, useSelectedProject } from './useSelectedProject.ts'
+import { isRoomAddress, useDeadRoomAddress } from './useDeadRoomAddress.ts'
+import { useSelectedProject } from './useSelectedProject.ts'
 
 const HelixScene = lazy(() => import('./helix/HelixScene.tsx'))
 
@@ -29,12 +30,7 @@ export function HelixSection({ projects }: { projects: ProjectView[] }) {
   const glide: ScrollBehavior = REDUCED_MOTION ? 'instant' : 'smooth'
   const roomProject = lastRoom.current ?? focusedProject
 
-  useEffect(() => {
-    const pointsNowhere = selectedId !== null && selectedIndex < 0
-    if (pointsNowhere) {
-      forgetRoomAddress()
-    }
-  }, [selectedId, selectedIndex])
+  useDeadRoomAddress(isRoomAddress() && !isInside)
 
   useEffect(() => {
     if (selectedIndex < 0) {
