@@ -2,6 +2,7 @@ import { lazy, Suspense, useEffect, useRef } from 'react'
 import type { ProjectView } from '../../shared/types.ts'
 import { FocusLabel } from './FocusLabel.tsx'
 import { ProgressRail } from './ProgressRail.tsx'
+import { MissingNotice } from './MissingNotice.tsx'
 import { REDUCED_MOTION } from './motion.ts'
 import { ProjectRoom } from './room/ProjectRoom.tsx'
 import { SceneLoading } from './SceneLoading.tsx'
@@ -30,7 +31,7 @@ export function HelixSection({ projects }: { projects: ProjectView[] }) {
   const glide: ScrollBehavior = REDUCED_MOTION ? 'instant' : 'smooth'
   const roomProject = lastRoom.current ?? focusedProject
 
-  useDeadRoomAddress(isRoomAddress() && !isInside)
+  const deadAddress = useDeadRoomAddress(isRoomAddress() && !isInside)
 
   useEffect(() => {
     if (selectedIndex < 0) {
@@ -92,6 +93,7 @@ export function HelixSection({ projects }: { projects: ProjectView[] }) {
           ) : null}
         </div>
       </section>
+      <MissingNotice shown={deadAddress.wasDead} onDismiss={deadAddress.dismiss} />
       {roomProject ? (
         <ProjectRoom project={roomProject} open={isInside} onClose={close} />
       ) : null}
