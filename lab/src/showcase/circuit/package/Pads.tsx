@@ -11,10 +11,7 @@ const ROTATION: Record<Side, number> = {
 
 const STRIP_WIDTH = 0.1
 const STRIP_THICKNESS = 0.014
-const RING_RADIUS = 0.065
-const RING_TUBE = 0.026
 const TUCK = 0.08
-const LEAD_WIDTH = 0.06
 
 function slotsFor(count: number) {
   const middle = (count - 1) / 2
@@ -30,25 +27,7 @@ function Strip({ along, edge, length }: { along: number; edge: number; length: n
   )
 }
 
-function Ring({ along, edge, length }: { along: number; edge: number; length: number }) {
-  const centre = edge + length * 0.55
-  const leadLength = centre - RING_RADIUS - edge + TUCK
-  return (
-    <>
-      <mesh position={[along, centre, RING_TUBE / 2]}>
-        <torusGeometry args={[RING_RADIUS, RING_TUBE, 10, 28]} />
-        <Gold />
-      </mesh>
-      <mesh position={[along, edge - TUCK + leadLength / 2, STRIP_THICKNESS / 2]}>
-        <boxGeometry args={[LEAD_WIDTH, leadLength, STRIP_THICKNESS]} />
-        <Gold />
-      </mesh>
-    </>
-  )
-}
-
 export function Pads({ spec }: { spec: PackageSpec }) {
-  const Pad = spec.pad === 'ring' ? Ring : Strip
   const slots = slotsFor(spec.legsPerSide)
 
   return (
@@ -59,7 +38,7 @@ export function Pads({ spec }: { spec: PackageSpec }) {
         return (
           <group key={side} rotation={[0, 0, ROTATION[side]]}>
             {slots.map((slot) => (
-              <Pad
+              <Strip
                 key={slot}
                 along={slot * PIN_PITCH}
                 edge={edge}
