@@ -9,9 +9,10 @@ import { Dust } from '../helix/Dust.tsx'
 import type { HelixProps } from '../helix/Helix.tsx'
 import { ProjectShape } from '../helix/ProjectShape.tsx'
 import { Board } from './Board.tsx'
-import { Chip } from './Chip.tsx'
 import { chipX, chipY, emblemPosition, SPACING } from './layout.ts'
 import { buildNets } from './nets.ts'
+import { Package } from './package/Package.tsx'
+import { packageOf } from './packages.ts'
 import { Pulses } from './Pulses.tsx'
 import { Traces } from './Traces.tsx'
 
@@ -24,7 +25,6 @@ const NARROW_LIFT = 1.2
 const SWAY_ANGLE = 0.05
 const SWAY_SPEED = 0.2
 const SCROLL_STIFFNESS = 6
-const EMBLEM_SCALE = 0.6
 
 export function Circuit({ projects, progress, selectedId, onSelect }: HelixProps) {
   const slide = useRef<Group>(null)
@@ -82,8 +82,9 @@ export function Circuit({ projects, progress, selectedId, onSelect }: HelixProps
             <Traces nets={nets} />
             <Pulses nets={nets} />
             {projects.map((project, index) => (
-              <Chip
+              <Package
                 key={project.id}
+                index={index}
                 x={chipX(index)}
                 y={chipY(index)}
                 color={project.color}
@@ -96,7 +97,7 @@ export function Circuit({ projects, progress, selectedId, onSelect }: HelixProps
                 index={index}
                 position={emblemPosition(index)}
                 facing={0}
-                emblemScale={EMBLEM_SCALE}
+                emblemScale={packageOf(index).emblemScale}
                 focus={focus}
                 onSelect={onSelect}
                 register={register}
