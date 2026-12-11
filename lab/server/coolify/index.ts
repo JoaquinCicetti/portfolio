@@ -2,7 +2,7 @@ import { createHttpCoolify } from './http.ts'
 import { createMockCoolify } from './mock.ts'
 import type { Coolify } from './types.ts'
 
-export type { AppState, Coolify } from './types.ts'
+export type { AppState, Coolify, CoolifyApp } from './types.ts'
 
 export function createCoolify(): Coolify {
   const url = process.env.COOLIFY_URL
