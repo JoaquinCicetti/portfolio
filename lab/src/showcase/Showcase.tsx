@@ -49,6 +49,8 @@ function Projects({ projects }: { projects: ProjectView[] | null }) {
 
 export function Showcase() {
   const { projects, failed } = useProjects()
+  const hasProjects = projects !== null && projects.length > 0
+  const showsHelix = CAN_RENDER_HELIX && hasProjects && !failed
 
   return (
     <main>
@@ -61,9 +63,11 @@ export function Showcase() {
           Things I build, running on a small cloud I also built — one ARM box, a lot of
           Docker, and Cloudflare in front.
         </p>
-        <p className="mt-10 font-mono text-xs uppercase tracking-[0.2em] text-ink-muted">
-          Scroll the strand ↓
-        </p>
+        {showsHelix ? (
+          <p className="mt-10 font-mono text-xs uppercase tracking-[0.2em] text-ink-muted">
+            Scroll the strand ↓
+          </p>
+        ) : null}
       </header>
 
       {failed ? (
