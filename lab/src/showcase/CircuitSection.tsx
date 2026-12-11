@@ -6,10 +6,12 @@ import { ProgressRail } from './ProgressRail.tsx'
 import { MissingNotice } from './MissingNotice.tsx'
 import { REDUCED_MOTION } from './motion.ts'
 import { ProjectRoom } from './room/ProjectRoom.tsx'
+import { useRoomSettled } from './room/useRoomSettled.ts'
 import { SceneLoading } from './SceneLoading.tsx'
 import { useCircuitScroll } from './useCircuitScroll.ts'
 import { isRoomAddress, useDeadRoomAddress } from './useDeadRoomAddress.ts'
 import { useSelectedProject } from './useSelectedProject.ts'
+import { useStageInView } from './useStageInView.ts'
 
 const CircuitScene = lazy(loadCircuitScene)
 
@@ -40,6 +42,9 @@ export function CircuitSection({ projects }: { projects: ProjectView[] }) {
   const roomProject = lastRoom.current ?? focusedProject
 
   const deadAddress = useDeadRoomAddress(isRoomAddress() && !isInside)
+  const stageInView = useStageInView(sectionRef)
+  const roomSettled = useRoomSettled(isInside)
+  const isWatched = stageInView && !roomSettled
 
   useEffect(() => {
     if (selectedIndex < 0) {
@@ -84,6 +89,7 @@ export function CircuitSection({ projects }: { projects: ProjectView[] }) {
                 progress={progress}
                 selectedId={isInside ? selectedId : null}
                 onSelect={select}
+                active={isWatched}
                 onReady={() => setSceneReady(true)}
               />
             </Suspense>
