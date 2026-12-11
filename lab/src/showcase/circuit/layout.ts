@@ -1,65 +1,54 @@
 import { Vector3 } from 'three'
 
-export const SPACING = 3.8
-export const SIDE = 1.0
-export const LIFT = 0.55
-export const FOOT = 0.62
-export const LANES = [-0.16, 0, 0.16]
-export const LEAD = 2.5
+export const SPACING = 3.7
+export const SIDE = 1.05
+export const CHIP_HALF = 0.8
+export const PIN_LENGTH = 0.16
+export const PIN_PITCH = 0.24
+export const PIN_SLOTS = [-2, -1, 0, 1, 2]
+export const BUS_SLOTS = [-1, 0, 1]
+export const LEAD = 3
+export const CHIP_HEIGHT = 0.14
+export const BUBBLE_RADIUS = 0.7
+export const BUBBLE_LIFT = CHIP_HEIGHT + 0.55
 
-const DIAGONAL_SHIFT = Math.SQRT2 - 1
+export type Side = 'north' | 'south' | 'east' | 'west'
 
-export function componentX(index: number) {
+export function chipX(index: number) {
   return index % 2 === 0 ? SIDE : -SIDE
 }
 
-export function componentY(index: number) {
+export function chipY(index: number) {
   return -index * SPACING
 }
 
-export function componentPosition(index: number): [number, number, number] {
-  return [componentX(index), componentY(index), LIFT]
+export function outwardOf(index: number) {
+  return Math.sign(chipX(index))
 }
 
-export function link(fromIndex: number, lane: number) {
-  const toIndex = fromIndex + 1
-  const startX = componentX(fromIndex)
-  const endX = componentX(toIndex)
-  const top = componentY(fromIndex) - FOOT
-  const bottom = componentY(toIndex) + FOOT
-  const run = Math.abs(endX - startX)
-  const direction = Math.sign(endX - startX)
-  const middle = (top + bottom) / 2
-  const bend = lane * DIAGONAL_SHIFT * direction
-  return [
-    new Vector3(startX + lane, top, 0),
-    new Vector3(startX + lane, middle + run / 2 + bend, 0),
-    new Vector3(endX + lane, middle - run / 2 + bend, 0),
-    new Vector3(endX + lane, bottom, 0),
-  ]
+export function emblemPosition(index: number): [number, number, number] {
+  return [chipX(index), chipY(index), BUBBLE_LIFT]
 }
 
-export function traceThrough(projectCount: number, lane: number) {
-  const first = componentX(0) + lane
-  const last = projectCount - 1
-  const lastX = componentX(last) + lane
-  const points = [new Vector3(first, LEAD, 0)]
-  for (let index = 0; index < last; index += 1) {
-    points.push(...link(index, lane))
+export function pinTip(index: number, side: Side, slot: number) {
+  const x = chipX(index)
+  const y = chipY(index)
+  const reach = CHIP_HALF + PIN_LENGTH
+  const along = slot * PIN_PITCH
+  if (side === 'north') {
+    return new Vector3(x + along, y + reach, 0)
   }
-  points.push(new Vector3(lastX, componentY(last) - LEAD, 0))
-  return points
+  if (side === 'south') {
+    return new Vector3(x + along, y - reach, 0)
+  }
+  const sideX = side === 'east' ? reach : -reach
+  return new Vector3(x + sideX, y + along, 0)
 }
 
-export function segmentsFor(projectCount: number, lane: number) {
-  const last = projectCount - 1
-  const firstX = componentX(0) + lane
-  const lastX = componentX(last) + lane
-  const leadIn = [new Vector3(firstX, LEAD, 0), new Vector3(firstX, FOOT, 0)]
-  const leadOut = [
-    new Vector3(lastX, componentY(last) - FOOT, 0),
-    new Vector3(lastX, componentY(last) - LEAD, 0),
-  ]
-  const links = Array.from({ length: Math.max(last, 0) }, (_, index) => link(index, lane))
-  return [leadIn, ...links, leadOut]
+export function outwardSide(index: number): Side {
+  return outwardOf(index) > 0 ? 'east' : 'west'
+}
+
+export function inwardSide(index: number): Side {
+  return outwardOf(index) > 0 ? 'west' : 'east'
 }
