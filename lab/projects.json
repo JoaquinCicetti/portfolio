@@ -354,5 +354,25 @@
     "tags": ["infra", "opentofu", "self-hosted"],
     "created": "2026-12-09",
     "enabled": true
+  },
+  {
+    "id": "wiz",
+    "name": "WiZ over UDP",
+    "blurb": "Control WiZ smart bulbs from code, over a local protocol I worked out with Wireshark before there was an API.",
+    "story": "In 2023 WiZ bulbs could only be driven from the phone app. To script mine, I watched the app talk to them in Wireshark and found small JSON messages over UDP: a broadcast to register, a heartbeat from every bulb with its state, and one message to change it. This package turns those findings into a typed client and a wiz command that finds the bulbs, reads them and sets their brightness, white temperature, colour and scenes, with no cloud in between.",
+    "highlights": [
+      "Protocol decoded from packet captures: ports, message shapes and 32 scene ids",
+      "Finds every bulb with one UDP broadcast and follows their heartbeats live",
+      "Tested against a fake bulb, so it runs without any hardware"
+    ],
+    "stack": ["TypeScript", "Node.js", "UDP", "Wireshark"],
+    "color": "#ff9e64",
+    "form": "signal",
+    "kind": "link",
+    "url": "https://github.com/JoaquinCicetti/wiz-udp-controller",
+    "urlLabel": "Read the code",
+    "tags": ["reverse engineering", "iot", "cli"],
+    "created": "2023-09-17",
+    "enabled": true
   }
 ]
