@@ -1,8 +1,8 @@
 import type { Project, ProjectStatus, ProjectView } from '../shared/types.ts'
 import type { Coolify } from './coolify/index.ts'
+import { probeUrl } from './probe.ts'
 
 const TTL_MS = 15_000
-const PROBE_TIMEOUT_MS = 4000
 
 interface CacheEntry {
   at: number
@@ -10,11 +10,8 @@ interface CacheEntry {
 }
 
 async function probeStatic(url: string): Promise<ProjectStatus> {
-  const response = await fetch(url, {
-    method: 'HEAD',
-    signal: AbortSignal.timeout(PROBE_TIMEOUT_MS),
-  })
-  return response.ok ? 'running' : 'degraded'
+  const probe = await probeUrl(url)
+  return probe.status
 }
 
 export function createStatusService(coolify: Coolify) {
