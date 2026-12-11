@@ -16,6 +16,7 @@ const REST_SCALE = 0.78
 const FOCUS_GAIN = 0.3
 const HOVER_GAIN = 0.08
 const SCALE_STIFFNESS = 7
+const REVEAL_STIFFNESS = 2.4
 const SWAY_ANGLE = 0.35
 const SWAY_SPEED = 0.35
 const BREATH_SPEED = 0.8
@@ -27,6 +28,7 @@ interface Props {
   position: [x: number, y: number, z: number]
   facing: number
   emblemScale?: number
+  revealed?: boolean
   focus: RefObject<number>
   onSelect: (id: string) => void
   register: (id: string, object: Object3D | null) => void
@@ -38,6 +40,7 @@ export function ProjectShape({
   position,
   facing,
   emblemScale = 1,
+  revealed = true,
   focus,
   onSelect,
   register,
@@ -64,9 +67,13 @@ export function ProjectShape({
     const nearness = clamp01(1 - Math.abs(focus.current - index))
 
     const hoverGain = hovered ? HOVER_GAIN : 0
-    const targetScale = (REST_SCALE + nearness * FOCUS_GAIN + hoverGain) * emblemScale
-    const scale = MathUtils.damp(group.scale.x, targetScale, SCALE_STIFFNESS, delta)
-    group.scale.setScalar(scale)
+    const shownScale = (REST_SCALE + nearness * FOCUS_GAIN + hoverGain) * emblemScale
+    const targetScale = revealed ? shownScale : 0
+    const stiffness = revealed ? REVEAL_STIFFNESS : SCALE_STIFFNESS
+    const scale = MathUtils.damp(group.scale.x, targetScale, stiffness, delta)
+    group.scale.setScalar(REDUCED_MOTION ? targetScale : scale)
+    group.visible = group.scale.x > 0.001
+    const shown = shownScale > 0 ? group.scale.x / shownScale : 0
 
     if (!REDUCED_MOTION) {
       group.rotation.y = SWAY_ANGLE * Math.sin(time * SWAY_SPEED)
@@ -74,7 +81,7 @@ export function ProjectShape({
 
     const canBreathe = genome.breathes && !REDUCED_MOTION
     const breath = canBreathe ? 1 + Math.sin(time * BREATH_SPEED) * BREATH_DEPTH : 1
-    glow.opacity = genome.glow * breath * (0.45 + nearness * 0.55)
+    glow.opacity = genome.glow * breath * (0.45 + nearness * 0.55) * shown
   })
 
   function enter(event: ThreeEvent<MouseEvent>) {
