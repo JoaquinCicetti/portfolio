@@ -209,5 +209,63 @@
     "tags": ["booking", "payments", "production"],
     "created": "2026-06-10",
     "enabled": true
+  },
+  {
+    "id": "real-time-chat",
+    "name": "Real-time chat",
+    "blurb": "A 2019 chat built to try Firebase's real-time database, rebuilt to sync between your own tabs.",
+    "story": "In October 2019 I wanted to try Firebase's real-time database, so I built a small chat on it: every message was a Firestore document and every open window heard about it without a refresh. The Firebase project was later shut down and the chat went dark. In 2026 I rebuilt it on current tooling with the backend behind one small interface; for now messages live in your browser and sync between your own tabs.",
+    "highlights": [
+      "Open it in two windows: messages, deletions and a typing notice arrive without a refresh",
+      "The backend is one interface, filled by Firestore in 2019 and by BroadcastChannel today",
+      "Icons morph into each other, from a hand-picked set of SVG paths"
+    ],
+    "stack": [
+      "TypeScript",
+      "React",
+      "React Router",
+      "Motion",
+      "Flubber",
+      "Sass",
+      "Vite",
+      "Vitest"
+    ],
+    "color": "#e74c3c",
+    "form": "bubble",
+    "kind": "static",
+    "url": "https://real-time-chat.joaquincicetti.com.ar",
+    "repo": "https://github.com/JoaquinCicetti/real-time-chat",
+    "tags": ["react", "real-time", "2019"],
+    "created": "2019-10-28",
+    "enabled": false
+  },
+  {
+    "id": "cocktail-finder",
+    "name": "Cocktail finder",
+    "blurb": "A 2019 React and Redux hiring challenge: search cocktails as you type and keep your favourites.",
+    "story": "A three-day hiring challenge from October 2019: an auto-suggest search over TheCocktailDB with React, Redux and Thunk. As an extra I added favourites shared by every visitor through Firebase, which later broke the app when that project was shut down. In 2026 I rebuilt it on Redux Toolkit, kept the favourites in the browser and fixed what the 2019 version got wrong: it searched on every keystroke and could show an old answer over a newer one.",
+    "highlights": [
+      "The search waits until you stop typing and drops answers that arrive out of order",
+      "Favourites survive a reload, with no account and no backend",
+      "The same morphing icons and light and dark themes as the chat, written the same week"
+    ],
+    "stack": [
+      "TypeScript",
+      "React",
+      "Redux Toolkit",
+      "Motion",
+      "Flubber",
+      "Sass",
+      "Vite",
+      "Vitest"
+    ],
+    "color": "#ed5e93",
+    "form": "cocktail",
+    "kind": "static",
+    "url": "https://cocktail-finder.joaquincicetti.com.ar",
+    "repo": "https://github.com/JoaquinCicetti/cocktail-finder",
+    "tags": ["react", "redux", "2019"],
+    "created": "2019-10-16",
+    "enabled": false
   }
 ]
