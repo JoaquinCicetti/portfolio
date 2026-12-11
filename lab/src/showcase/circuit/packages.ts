@@ -26,7 +26,7 @@ const SPECS: Record<PackageKind, PackageSpec> = {
     legsPerSide: 5,
     sides: ALL_SIDES,
     pad: 'strip',
-    emblemLift: 0.42,
+    emblemLift: 0.6,
     emblemScale: 0.64,
   },
   round: {
@@ -37,7 +37,7 @@ const SPECS: Record<PackageKind, PackageSpec> = {
     legsPerSide: 3,
     sides: ROWS,
     pad: 'ring',
-    emblemLift: 0.42,
+    emblemLift: 0.6,
     emblemScale: 0.64,
   },
   dip: {
@@ -48,7 +48,7 @@ const SPECS: Record<PackageKind, PackageSpec> = {
     legsPerSide: 7,
     sides: ROWS,
     pad: 'ring',
-    emblemLift: 0.42,
+    emblemLift: 0.6,
     emblemScale: 0.64,
   },
   plcc: {
@@ -59,7 +59,7 @@ const SPECS: Record<PackageKind, PackageSpec> = {
     legsPerSide: 5,
     sides: ALL_SIDES,
     pad: 'strip',
-    emblemLift: 0.42,
+    emblemLift: 0.6,
     emblemScale: 0.62,
   },
   qfn: {
@@ -70,7 +70,7 @@ const SPECS: Record<PackageKind, PackageSpec> = {
     legsPerSide: 5,
     sides: ALL_SIDES,
     pad: 'strip',
-    emblemLift: 0.42,
+    emblemLift: 0.6,
     emblemScale: 0.62,
   },
 }

@@ -1,6 +1,6 @@
 import { packageOf } from '../packages.ts'
 import { Pads } from './Pads.tsx'
-import { Silkscreen } from './Silkscreen.tsx'
+import { Shell } from './Shell.tsx'
 
 interface Props {
   index: number
@@ -14,7 +14,7 @@ export function Package({ index, x, y, color }: Props) {
   return (
     <group position={[x, y, 0]}>
       <Pads spec={spec} />
-      <Silkscreen spec={spec} color={color} />
+      <Shell spec={spec} color={color} />
     </group>
   )
 }
