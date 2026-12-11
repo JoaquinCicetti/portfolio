@@ -11,6 +11,7 @@ export type ProjectForm =
   | 'vull'
   | 'bubble'
   | 'cocktail'
+  | 'gauge'
   | 'crystal'
 
 export interface Project {
