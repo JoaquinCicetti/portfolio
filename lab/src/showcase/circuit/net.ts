@@ -1,13 +1,5 @@
 import type { Vector3 } from 'three'
 
-export type PartKind = 'resistor' | 'capacitor' | 'diode' | 'inductor'
-
-export interface Part {
-  kind: PartKind
-  at: Vector3
-  angle: number
-}
-
 export type NetKind = 'bus' | 'skip' | 'stub' | 'decor'
 
 export interface Net {
@@ -15,9 +7,7 @@ export interface Net {
   kind: NetKind
   radius: number
   endsInVia: boolean
-  startsInVia: boolean
   carriesPulse: boolean
-  part?: Part
 }
 
 export function net(
@@ -26,13 +16,5 @@ export function net(
   radius: number,
   extra: Partial<Net> = {},
 ): Net {
-  return {
-    points,
-    kind,
-    radius,
-    endsInVia: false,
-    startsInVia: false,
-    carriesPulse: false,
-    ...extra,
-  }
+  return { points, kind, radius, endsInVia: false, carriesPulse: false, ...extra }
 }

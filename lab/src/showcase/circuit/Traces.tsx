@@ -19,23 +19,14 @@ function tubeOf(trace: Net) {
   return new TubeGeometry(path, segments, LOOK[trace.kind].radius, 6)
 }
 
-function viasOf(trace: Net) {
-  const vias = []
-  if (trace.startsInVia) {
-    vias.push(trace.points[0])
-  }
-  if (trace.endsInVia) {
-    vias.push(trace.points[trace.points.length - 1])
-  }
-  return vias
-}
-
 export function Traces({ nets }: { nets: Net[] }) {
   const tubes = useMemo(
     () => nets.map((trace) => ({ trace, tube: tubeOf(trace) })),
     [nets],
   )
-  const vias = useMemo(() => nets.flatMap(viasOf), [nets])
+  const vias = useMemo(() => {
+    return nets.filter((trace) => trace.endsInVia).map((trace) => trace.points.at(-1)!)
+  }, [nets])
 
   return (
     <>
