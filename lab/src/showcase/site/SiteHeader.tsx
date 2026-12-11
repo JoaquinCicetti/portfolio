@@ -40,7 +40,7 @@ export function SiteHeader({ showsScrollHint }: { showsScrollHint: boolean }) {
             className="rise mt-14 font-mono text-xs uppercase tracking-[0.2em] text-ink-muted"
             style={delayBy(900)}
           >
-            Scroll the strand <span className="drift">↓</span>
+            Scroll the board <span className="drift">↓</span>
           </p>
         ) : null}
       </div>

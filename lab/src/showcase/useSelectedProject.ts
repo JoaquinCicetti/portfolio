@@ -30,8 +30,8 @@ function leaveRoom() {
   if (isLeaving) {
     return
   }
-  const cameFromHelix = history.state?.openedInLab === true
-  if (cameFromHelix) {
+  const cameFromBoard = history.state?.openedInLab === true
+  if (cameFromBoard) {
     isLeaving = true
     history.back()
     return

@@ -9,7 +9,6 @@ import { clamp01, REDUCED_MOTION } from '../motion.ts'
 import { Emblem } from './emblems/Emblem.tsx'
 import { genomeOf } from './genome.ts'
 import { haloTexture } from './halo.ts'
-import type { Point } from './layout.ts'
 
 const HIT_RADIUS = 0.95
 const HALO_SIZE = 4.2
@@ -25,7 +24,7 @@ const BREATH_DEPTH = 0.3
 interface Props {
   project: ProjectView
   index: number
-  position: Point
+  position: [x: number, y: number, z: number]
   facing: number
   emblemScale?: number
   focus: RefObject<number>

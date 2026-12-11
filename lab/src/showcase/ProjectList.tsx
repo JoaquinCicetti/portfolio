@@ -14,7 +14,7 @@ function SkeletonRow() {
 
 interface Props {
   projects: ProjectView[] | null
-  /** False when the list only backs up the helix for screen readers. */
+  /** False when the list only backs up the circuit for screen readers. */
   tabbable?: boolean
 }
 

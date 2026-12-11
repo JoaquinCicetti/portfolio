@@ -1,6 +1,6 @@
 import { useMemo } from 'react'
 import { BoxGeometry, EdgesGeometry } from 'three'
-import { GlassMaterial } from '../../helix/emblems/GlassMaterial.tsx'
+import { GlassMaterial } from '../../scene/emblems/GlassMaterial.tsx'
 import type { PackageSpec } from '../packages.ts'
 import { bodyThickness } from './Body.tsx'
 import { Gold } from './materials.tsx'
