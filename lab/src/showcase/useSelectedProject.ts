@@ -19,9 +19,15 @@ function idFromLocation() {
   return decodedOrNull(match[1])
 }
 
+let isLeaving = false
+
 function leaveRoom() {
+  if (isLeaving) {
+    return
+  }
   const cameFromHelix = history.state?.openedInLab === true
   if (cameFromHelix) {
+    isLeaving = true
     history.back()
     return
   }
@@ -41,7 +47,10 @@ export function useSelectedProject() {
   }, [])
 
   useEffect(() => {
-    const syncWithLocation = () => setSelectedId(idFromLocation())
+    const syncWithLocation = () => {
+      isLeaving = false
+      setSelectedId(idFromLocation())
+    }
     window.addEventListener('popstate', syncWithLocation)
     return () => window.removeEventListener('popstate', syncWithLocation)
   }, [])
@@ -51,7 +60,7 @@ export function useSelectedProject() {
       return
     }
     const closeOnEscape = (event: KeyboardEvent) => {
-      if (event.key === 'Escape') {
+      if (event.key === 'Escape' && !event.repeat) {
         leaveRoom()
       }
     }
