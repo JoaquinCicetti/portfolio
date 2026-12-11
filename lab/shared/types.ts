@@ -34,6 +34,8 @@ export interface Project {
   form: ProjectForm
   kind: ProjectKind
   url: string
+  /** Text of the main link in the project room. Defaults to "Open site". */
+  urlLabel?: string
   repo?: string
   /** Extra source links for a project split across repositories. */
   sources?: ProjectSource[]
