@@ -8,6 +8,7 @@ import { REDUCED_MOTION } from './motion.ts'
 import { ProjectRoom } from './room/ProjectRoom.tsx'
 import { SceneLoading } from './SceneLoading.tsx'
 import { useHelixScroll } from './useHelixScroll.ts'
+import { useScrollSteps } from './useScrollSteps.ts'
 import { isRoomAddress, useDeadRoomAddress } from './useDeadRoomAddress.ts'
 import { useSelectedProject } from './useSelectedProject.ts'
 
@@ -26,6 +27,7 @@ export function HelixSection({ projects }: { projects: ProjectView[] }) {
 
   const { progress, focused, scrollToIndex } = useHelixScroll(sectionRef, projects.length)
   const { selectedId, select, close } = useSelectedProject()
+  useScrollSteps(sectionRef, projects.length, scrollToIndex)
 
   const selectedIndex = projects.findIndex((project) => project.id === selectedId)
   const isInside = selectedIndex >= 0

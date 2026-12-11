@@ -47,7 +47,7 @@ export function decorNets(count: number) {
   const top = LEAD
   const bottom = chipY(count - 1) - LEAD
   for (let y = top; y > bottom; y -= SPACING / 3) {
-    ;[-1, 1].forEach((side) => {
+    ;[1].forEach((side) => {
       const x = side * between(random, DECOR_INNER + 0.2, DECOR_OUTER - 0.4)
       const start = new Vector3(x, y + between(random, -0.4, 0.4), 0)
       nets.push(net(wander(random, start, side), 'decor', 0.12, { endsInVia: true }))

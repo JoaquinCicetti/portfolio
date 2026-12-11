@@ -1,24 +1,24 @@
 import { Vector3 } from 'three'
 import {
   BUS_SLOTS,
-  CHIP_HALF,
   chipY,
   inwardSide,
   LEAD,
   outwardOf,
   outwardSide,
-  PIN_LENGTH,
   PIN_PITCH,
   pinTip,
   SIDE,
 } from './layout.ts'
 import { between, seeded } from './random.ts'
 import { decorNets } from './decor.ts'
+import { hasSide, packageOf } from './packages.ts'
 import { net } from './net.ts'
 import type { Net } from './net.ts'
 import { serpentine } from './paths.ts'
 
 const SKIP_CLEARANCE = 0.35
+const WIDEST_REACH = 1.27
 const SKIP_LANE_GAP = 0.32
 
 function busLane(index: number, slot: number, middleShift: number, fillet: number): Net {
@@ -67,7 +67,7 @@ function skipLane(index: number, lane: number, meanders: boolean): Net {
   const side = outwardSide(index)
   const start = pinTip(index, side, -2 + lane)
   const end = pinTip(index + 2, side, 2 - lane)
-  const reach = SIDE + CHIP_HALF + PIN_LENGTH + SKIP_CLEARANCE + lane * SKIP_LANE_GAP
+  const reach = SIDE + WIDEST_REACH + SKIP_CLEARANCE + lane * SKIP_LANE_GAP
   const outerX = outward * reach
   const chamfer = 0.18
   const top = new Vector3(outerX, start.y - chamfer, 0)
@@ -94,6 +94,13 @@ function meanderBetween(top: Vector3, bottom: Vector3) {
 function skipNets(count: number) {
   const nets: Net[] = []
   for (let index = 0; index + 2 < count; index += 1) {
+    const from = packageOf(index)
+    const to = packageOf(index + 2)
+    const canSkip =
+      hasSide(from, outwardSide(index)) && hasSide(to, outwardSide(index + 2))
+    if (!canSkip) {
+      continue
+    }
     nets.push(skipLane(index, 0, false))
     nets.push(skipLane(index, 1, index % 2 === 0))
   }
@@ -105,6 +112,9 @@ function stubNets(count: number) {
   for (let index = 0; index < count; index += 1) {
     const inward = -outwardOf(index)
     const side = inwardSide(index)
+    if (!hasSide(packageOf(index), side)) {
+      continue
+    }
     const straight = pinTip(index, side, 0)
     nets.push(
       net([straight, straight.clone().setX(straight.x + inward * 0.42)], 'stub', 0.05, {

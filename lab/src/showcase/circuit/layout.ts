@@ -1,18 +1,13 @@
 import { Vector3 } from 'three'
+import { packageOf } from './packages.ts'
+import type { Side } from './packages.ts'
 
-export const SPACING = 3.7
-export const SIDE = 1.05
-export const CHIP_HALF = 0.8
-export const PIN_LENGTH = 0.16
+export const SPACING = 5.2
+export const SIDE = 1.3
 export const PIN_PITCH = 0.24
 export const PIN_SLOTS = [-2, -1, 0, 1, 2]
 export const BUS_SLOTS = [-1, 0, 1]
 export const LEAD = 3
-export const CHIP_HEIGHT = 0.14
-export const BUBBLE_RADIUS = 0.7
-export const BUBBLE_LIFT = CHIP_HEIGHT + 0.55
-
-export type Side = 'north' | 'south' | 'east' | 'west'
 
 export function chipX(index: number) {
   return index % 2 === 0 ? SIDE : -SIDE
@@ -27,21 +22,23 @@ export function outwardOf(index: number) {
 }
 
 export function emblemPosition(index: number): [number, number, number] {
-  return [chipX(index), chipY(index), BUBBLE_LIFT]
+  return [chipX(index), chipY(index), packageOf(index).emblemLift]
 }
 
 export function pinTip(index: number, side: Side, slot: number) {
   const x = chipX(index)
   const y = chipY(index)
-  const reach = CHIP_HALF + PIN_LENGTH
+  const spec = packageOf(index)
   const along = slot * PIN_PITCH
+  const reachY = spec.halfHeight + spec.legLength
+  const reachX = spec.halfWidth + spec.legLength
   if (side === 'north') {
-    return new Vector3(x + along, y + reach, 0)
+    return new Vector3(x + along, y + reachY, 0)
   }
   if (side === 'south') {
-    return new Vector3(x + along, y - reach, 0)
+    return new Vector3(x + along, y - reachY, 0)
   }
-  const sideX = side === 'east' ? reach : -reach
+  const sideX = side === 'east' ? reachX : -reachX
   return new Vector3(x + sideX, y + along, 0)
 }
 
