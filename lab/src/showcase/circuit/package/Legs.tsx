@@ -14,7 +14,7 @@ const LEG_SIZE: Record<PackageKind, [width: number, thickness: number]> = {
   plcc: [0.1, 0.07],
   qfn: [0.12, 0.015],
   dip: [0.1, 0.04],
-  can: [0.1, 0.04],
+  tube: [0.1, 0.04],
 }
 
 function slotsFor(count: number) {
