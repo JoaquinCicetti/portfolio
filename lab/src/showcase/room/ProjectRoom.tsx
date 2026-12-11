@@ -5,6 +5,7 @@ import { Chips } from '../Chips.tsx'
 import { destinationOf } from '../destination.ts'
 import { keepTabInside } from './focusTrap.ts'
 import { RoomSection } from './RoomSection.tsx'
+import { sourceLinksOf } from './sourceLinks.ts'
 
 interface Props {
   project: ProjectView
@@ -77,16 +78,17 @@ export function ProjectRoom({ project, open, onClose }: Props) {
             >
               Open site ↗
             </a>
-            {project.repo ? (
+            {sourceLinksOf(project).map((source) => (
               <a
-                href={project.repo}
+                key={source.url}
+                href={source.url}
                 target="_blank"
                 rel="noreferrer"
                 className={LINK_CLASS}
               >
-                Source ↗
+                {source.label} ↗
               </a>
-            ) : null}
+            ))}
           </div>
         </div>
 
