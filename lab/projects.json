@@ -314,5 +314,45 @@
     "tags": ["thesis", "electron", "simulator"],
     "created": "2019-06-29",
     "enabled": false
+  },
+  {
+    "id": "lab",
+    "name": "The Lab",
+    "blurb": "The small cloud this page runs on: one ARM box, a lot of Docker and Cloudflare in front, all written as code.",
+    "story": "Every project here is served by one Oracle Ampere A1 machine that I set up as code. OpenTofu creates the network, the VM, the storage bucket and the Cloudflare records; Coolify runs the apps in Docker; and this lab is both the showcase you are scrolling and the admin I use to switch projects on and off and redeploy them. The decisions behind it are written down as short ADRs, linked below.",
+    "highlights": [
+      "The whole box, network, DNS and certificates come from one OpenTofu apply",
+      "The origin only answers Cloudflare, and SSH only answers me",
+      "Nightly backups of every app volume to object storage, on a systemd timer"
+    ],
+    "stack": [
+      "OpenTofu",
+      "Oracle Cloud",
+      "Coolify",
+      "Docker",
+      "Cloudflare",
+      "Traefik",
+      "Hono",
+      "React",
+      "react-three-fiber"
+    ],
+    "color": "#8f7ce0",
+    "form": "rack",
+    "kind": "link",
+    "url": "https://github.com/JoaquinCicetti/portfolio/tree/main/infra",
+    "urlLabel": "Read the code",
+    "sources": [
+      {
+        "label": "Decisions",
+        "url": "https://github.com/JoaquinCicetti/portfolio/tree/main/docs/adr"
+      },
+      {
+        "label": "Bootstrap guide",
+        "url": "https://github.com/JoaquinCicetti/portfolio/blob/main/docs/bootstrap.md"
+      }
+    ],
+    "tags": ["infra", "opentofu", "self-hosted"],
+    "created": "2026-12-09",
+    "enabled": true
   }
 ]
