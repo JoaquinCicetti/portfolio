@@ -1,5 +1,6 @@
 import type { ProjectView } from '../../shared/types.ts'
 import { HelixSection } from './HelixSection.tsx'
+import { MissingNotice } from './MissingNotice.tsx'
 import { ProjectList } from './ProjectList.tsx'
 import { SceneBoundary } from './SceneBoundary.tsx'
 import { useProjects } from './useProjects.ts'
@@ -17,9 +18,14 @@ function PlainList({ projects }: { projects: ProjectView[] | null }) {
 }
 
 function PlainProjects({ projects }: { projects: ProjectView[] | null }) {
-  useDeadRoomAddress(projects !== null && isRoomAddress())
+  const deadAddress = useDeadRoomAddress(projects !== null && isRoomAddress())
 
-  return <PlainList projects={projects} />
+  return (
+    <>
+      <MissingNotice shown={deadAddress.wasDead} onDismiss={deadAddress.dismiss} />
+      <PlainList projects={projects} />
+    </>
+  )
 }
 
 function Projects({ projects }: { projects: ProjectView[] | null }) {
