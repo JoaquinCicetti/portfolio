@@ -1,0 +1,85 @@
+import { lazy, Suspense, useEffect, useRef } from 'react'
+import type { ProjectView } from '../../shared/types.ts'
+import { FocusLabel } from './FocusLabel.tsx'
+import { ProgressRail } from './ProgressRail.tsx'
+import { REDUCED_MOTION } from './motion.ts'
+import { ProjectRoom } from './room/ProjectRoom.tsx'
+import { useHelixScroll } from './useHelixScroll.ts'
+import { useSelectedProject } from './useSelectedProject.ts'
+
+const HelixScene = lazy(() => import('./helix/HelixScene.tsx'))
+
+export function HelixSection({ projects }: { projects: ProjectView[] }) {
+  const sectionRef = useRef<HTMLElement>(null)
+  const hasOpenedBefore = useRef(false)
+  const lastRoom = useRef<ProjectView | null>(null)
+
+  const { progress, focused, scrollToIndex } = useHelixScroll(sectionRef, projects.length)
+  const { selectedId, select, close } = useSelectedProject()
+
+  const selectedIndex = projects.findIndex((project) => project.id === selectedId)
+  const isInside = selectedIndex >= 0
+  if (isInside) {
+    lastRoom.current = projects[selectedIndex]
+  }
+  const focusedProject = projects[focused]
+  const glide: ScrollBehavior = REDUCED_MOTION ? 'instant' : 'smooth'
+  const roomProject = lastRoom.current ?? focusedProject
+
+  useEffect(() => {
+    if (selectedIndex < 0) {
+      return
+    }
+    const shouldGlide = hasOpenedBefore.current && !REDUCED_MOTION
+    scrollToIndex(selectedIndex, shouldGlide ? 'smooth' : 'instant')
+    hasOpenedBefore.current = true
+    document.body.style.overflow = 'hidden'
+    return () => {
+      document.body.style.overflow = ''
+    }
+  }, [selectedIndex, scrollToIndex])
+
+  useEffect(() => {
+    hasOpenedBefore.current = true
+  }, [])
+
+  return (
+    <>
+      <section
+        ref={sectionRef}
+        aria-label="Projects"
+        className="relative"
+        style={{ height: `${projects.length * 100}vh` }}
+      >
+        <div className="sticky top-0 h-screen overflow-hidden">
+          <Suspense fallback={null}>
+            <HelixScene
+              projects={projects}
+              progress={progress}
+              selectedId={isInside ? selectedId : null}
+              onSelect={select}
+            />
+          </Suspense>
+          {focusedProject && !isInside ? (
+            <>
+              <FocusLabel
+                project={focusedProject}
+                position={focused + 1}
+                total={projects.length}
+                onEnter={select}
+              />
+              <ProgressRail
+                projects={projects}
+                focused={focused}
+                onPick={(index) => scrollToIndex(index, glide)}
+              />
+            </>
+          ) : null}
+        </div>
+      </section>
+      {roomProject ? (
+        <ProjectRoom project={roomProject} open={isInside} onClose={close} />
+      ) : null}
+    </>
+  )
+}

@@ -1,39 +1,57 @@
-import { useEffect, useState } from 'react'
 import type { ProjectView } from '../../shared/types.ts'
-import { api } from '../api.ts'
+import { HelixSection } from './HelixSection.tsx'
 import { ProjectList } from './ProjectList.tsx'
+import { useProjects } from './useProjects.ts'
+import { hasWebGL } from './webgl.ts'
+
+const CAN_RENDER_HELIX = hasWebGL()
+
+function Projects({ projects }: { projects: ProjectView[] | null }) {
+  if (projects === null || !CAN_RENDER_HELIX) {
+    return (
+      <div className="mx-auto max-w-3xl px-6">
+        <ProjectList projects={projects} />
+      </div>
+    )
+  }
+  return (
+    <>
+      <HelixSection projects={projects} />
+      <div className="sr-only">
+        <ProjectList projects={projects} />
+      </div>
+    </>
+  )
+}
 
 export function Showcase() {
-  const [projects, setProjects] = useState<ProjectView[] | null>(null)
-  const [failed, setFailed] = useState(false)
-
-  useEffect(() => {
-    api
-      .projects()
-      .then((result) => setProjects(result.projects))
-      .catch(() => setFailed(true))
-  }, [])
+  const { projects, failed } = useProjects()
 
   return (
-    <main className="mx-auto max-w-3xl px-6 py-20 sm:py-28">
-      <header className="mb-16">
-        <p className="font-mono text-xs uppercase tracking-[0.2em] text-ink-muted">Lab</p>
-        <h1 className="mt-3 font-display text-5xl font-light tracking-tight sm:text-6xl">
+    <main>
+      <header className="mx-auto flex min-h-[62vh] max-w-3xl flex-col justify-end px-6 pb-16 pt-24">
+        <p className="font-script text-4xl text-accent-soft">Lab</p>
+        <h1 className="mt-2 font-display text-6xl leading-none sm:text-8xl">
           Joaquín Cicetti
         </h1>
-        <p className="mt-5 max-w-xl text-lg leading-relaxed text-ink-muted">
+        <p className="mt-6 max-w-xl text-lg leading-relaxed text-ink-muted">
           Things I build, running on a small cloud I also built — one ARM box, a lot of
           Docker, and Cloudflare in front.
+        </p>
+        <p className="mt-10 font-mono text-xs uppercase tracking-[0.2em] text-ink-muted">
+          Scroll the strand ↓
         </p>
       </header>
 
       {failed ? (
-        <p className="text-ink-muted">Couldn’t load projects right now.</p>
+        <p className="mx-auto max-w-3xl px-6 text-ink-muted">
+          Couldn’t load projects right now.
+        </p>
       ) : (
-        <ProjectList projects={projects} />
+        <Projects projects={projects} />
       )}
 
-      <footer className="mt-16 flex justify-between font-mono text-xs text-ink-muted">
+      <footer className="mx-auto flex max-w-3xl justify-between px-6 py-16 font-mono text-xs text-ink-muted">
         <span>Oracle Ampere A1 · Coolify · OpenTofu</span>
         <a href="https://github.com/JoaquinCicetti" className="hover:text-ink">
           github ↗
