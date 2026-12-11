@@ -1,6 +1,8 @@
 import type { ProjectForm } from '../../../../shared/types.ts'
+import { Bubble } from './Bubble.tsx'
 import { Bulb } from './Bulb.tsx'
 import { Capsule } from './Capsule.tsx'
+import { Cocktail } from './Cocktail.tsx'
 import { Crystal } from './Crystal.tsx'
 import { Globe } from './Globe.tsx'
 import { Growcast } from './Growcast.tsx'
@@ -27,6 +29,10 @@ export function Emblem({ form, color }: { form: ProjectForm; color: string }) {
       return <Growcast color={color} />
     case 'vull':
       return <Vull />
+    case 'bubble':
+      return <Bubble color={color} />
+    case 'cocktail':
+      return <Cocktail color={color} />
     case 'crystal':
       return <Crystal color={color} />
   }
