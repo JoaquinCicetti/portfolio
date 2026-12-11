@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react'
 import { api } from '../api.ts'
-import { Dashboard } from './Dashboard.tsx'
+import { Console } from './Console.tsx'
 import { Login } from './Login.tsx'
 
 export function Admin() {
@@ -27,7 +27,7 @@ export function Admin() {
         </a>
       </header>
 
-      {loggedIn === true && <Dashboard onLogout={() => setLoggedIn(false)} />}
+      {loggedIn === true && <Console onLogout={() => setLoggedIn(false)} />}
       {loggedIn === false && <Login onSuccess={() => setLoggedIn(true)} />}
     </main>
   )

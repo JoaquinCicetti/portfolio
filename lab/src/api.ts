@@ -1,4 +1,5 @@
 import type { DeploymentView, ProjectView } from '../shared/types.ts'
+import type { VitalsView } from '../shared/vitals.ts'
 
 async function call<T>(path: string, init?: RequestInit): Promise<T> {
   const res = await fetch(path, {
@@ -19,6 +20,7 @@ export const api = {
   logout: () => call('/api/admin/logout', { method: 'POST' }),
   adminProjects: () =>
     call<{ projects: ProjectView[]; mockCoolify: boolean }>('/api/admin/projects'),
+  vitals: () => call<VitalsView>('/api/admin/vitals'),
   setEnabled: (id: string, enabled: boolean) =>
     call(`/api/admin/projects/${id}/enabled`, {
       method: 'POST',
