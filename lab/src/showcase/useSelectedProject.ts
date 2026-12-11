@@ -3,12 +3,20 @@ import { useCallback, useEffect, useState } from 'react'
 const ROOM_PATH = /^\/p\/([^/]+)\/?$/
 const OPENED_HERE = { openedInLab: true }
 
+function decodedOrNull(segment: string) {
+  try {
+    return decodeURIComponent(segment)
+  } catch {
+    return null
+  }
+}
+
 function idFromLocation() {
   const match = ROOM_PATH.exec(location.pathname)
   if (!match) {
     return null
   }
-  return decodeURIComponent(match[1])
+  return decodedOrNull(match[1])
 }
 
 function leaveRoom() {
