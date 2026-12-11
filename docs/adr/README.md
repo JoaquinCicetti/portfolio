@@ -15,3 +15,4 @@ One file per decision: context, decision, consequences. Never edit an accepted A
 | [0009](0009-nightly-backups-to-object-storage.md)    | Nightly backups to object storage                                 |
 | [0010](0010-helix-showcase-in-webgl.md)              | The showcase is a WebGL helix driven by native scroll             |
 | [0011](0011-search-metadata-from-the-server.md)      | Search metadata is rendered by the server                         |
+| [0012](0012-draw-the-scene-only-while-watched.md)    | The scene draws only while watched and starts after the header    |

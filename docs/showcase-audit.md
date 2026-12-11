@@ -3,7 +3,8 @@
 Audit of the lab home page (the helix showcase) as of 2026-12-10, version 0.3.0, measured at
 commit `5b5c409` on `feat/helix-showcase`. Findings fixed since then are marked **Fixed** in
 their row and listed under [Fixed since the audit](#fixed-since-the-audit). The scores below
-are from before those fixes and have not been re-measured.
+are from before those fixes; the performance numbers were taken again on 2026-12-11, see
+[Performance, measured again](#performance-measured-again).
 
 ## How it was measured
 
@@ -37,6 +38,50 @@ marked "check on the live site" was not verified there.
 Text paints fast. What fails is main-thread time (the 3D chunk) and, on desktop, layout shift.
 The automatic accessibility score of 100 is misleading: the real accessibility problems below
 are ones Lighthouse cannot see.
+
+## Performance, measured again
+
+Taken on 2026-12-11, after the helix became the circuit board. Lighthouse 13, performance
+only, median of three runs.
+
+| Run | Live site before | Local build after |
+| --- | --- | --- |
+| `/` mobile | 68 | 99 |
+| `/` desktop | 97 | 100 |
+| `/p/lotech` desktop | not run | 98 |
+
+| Metric, `/` mobile | Live site before | Local build after | Good is |
+| --- | --- | --- | --- |
+| First contentful paint | 1.2 s | 0.8 s | under 1.8 s |
+| Largest contentful paint | 4.1 s | 2.3 s | under 2.5 s |
+| Total blocking time | 740 ms | 0 ms | under 200 ms |
+| Cumulative layout shift | 0 | 0 | under 0.1 |
+
+The two columns are not the same machine: "before" is the deployed site behind Cloudflare,
+"after" is `pnpm start` on a laptop behind a gzip proxy, so transfer sizes match but latency
+does not. Measure the live site again after the next deploy.
+
+What changed, in `2329e85` and `a8ad2ba`:
+
+- The 3D chunk is no longer requested while the header is loading. It starts about 1.2 s
+  after the page mounts, at once on the first scroll, and at once on a room address
+  (finding 1, and the opposite of what finding 5 suggested).
+- The scene draws only while it is watched: not at the top of the page, where it sits under
+  the fade, and not behind an open room (findings 3 and 4). See
+  [ADR-0012](adr/0012-draw-the-scene-only-while-watched.md).
+
+What the score does not show:
+
+- Lighthouse stops recording on `/` before the scene starts, so the 0 ms leaves out the cost
+  of mounting it: two tasks of about 110 ms and 60 ms on a laptop, more on a phone. They now
+  happen after the text is readable instead of before. The room run includes them (83 ms).
+- The chunk is still 985 KB (266 KB gzipped). Registering only the three.js classes the
+  scene uses was tried and saved 16%, at the price of a hand-kept class list that breaks the
+  scene when an emblem needs a class that is not on it. Not kept.
+- Layout shift on the title (finding 2) no longer shows up in any run; the font work it
+  asked for was not needed.
+- The live site already compresses through Cloudflare (finding 7), so the origin was left
+  alone.
 
 ## Findings
 
