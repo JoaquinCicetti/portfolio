@@ -12,6 +12,7 @@ export type ProjectForm =
   | 'bubble'
   | 'cocktail'
   | 'gauge'
+  | 'rack'
   | 'crystal'
 
 export interface ProjectSource {
