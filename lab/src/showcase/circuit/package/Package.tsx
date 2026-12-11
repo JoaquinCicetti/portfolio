@@ -1,7 +1,6 @@
 import { packageOf } from '../packages.ts'
-import { Body } from './Body.tsx'
-import { Housing } from './Housing.tsx'
-import { Legs } from './Legs.tsx'
+import { Pads } from './Pads.tsx'
+import { Silkscreen } from './Silkscreen.tsx'
 
 interface Props {
   index: number
@@ -14,9 +13,8 @@ export function Package({ index, x, y, color }: Props) {
   const spec = packageOf(index)
   return (
     <group position={[x, y, 0]}>
-      <Legs spec={spec} />
-      <Body spec={spec} color={color} />
-      <Housing spec={spec} color={color} />
+      <Pads spec={spec} />
+      <Silkscreen spec={spec} color={color} />
     </group>
   )
 }
