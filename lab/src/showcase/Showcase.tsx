@@ -1,8 +1,10 @@
+import { useEffect } from 'react'
 import type { ProjectView } from '../../shared/types.ts'
 import { HelixSection } from './HelixSection.tsx'
 import { ProjectList } from './ProjectList.tsx'
 import { SceneBoundary } from './SceneBoundary.tsx'
 import { useProjects } from './useProjects.ts'
+import { forgetRoomAddress } from './useSelectedProject.ts'
 import { hasWebGL } from './webgl.ts'
 
 const CAN_RENDER_HELIX = hasWebGL()
@@ -15,9 +17,20 @@ function PlainList({ projects }: { projects: ProjectView[] | null }) {
   )
 }
 
+function PlainProjects({ projects }: { projects: ProjectView[] | null }) {
+  useEffect(() => {
+    const isRoomAddress = location.pathname.startsWith('/p/')
+    if (projects !== null && isRoomAddress) {
+      forgetRoomAddress()
+    }
+  }, [projects])
+
+  return <PlainList projects={projects} />
+}
+
 function Projects({ projects }: { projects: ProjectView[] | null }) {
   if (projects === null || !CAN_RENDER_HELIX) {
-    return <PlainList projects={projects} />
+    return <PlainProjects projects={projects} />
   }
   if (projects.length === 0) {
     return (
@@ -25,7 +38,7 @@ function Projects({ projects }: { projects: ProjectView[] | null }) {
     )
   }
   return (
-    <SceneBoundary fallback={<PlainList projects={projects} />}>
+    <SceneBoundary fallback={<PlainProjects projects={projects} />}>
       <HelixSection projects={projects} />
       <div className="sr-only">
         <ProjectList projects={projects} />

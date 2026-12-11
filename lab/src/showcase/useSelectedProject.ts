@@ -21,6 +21,11 @@ function idFromLocation() {
 
 let isLeaving = false
 
+export function forgetRoomAddress() {
+  history.replaceState(null, '', '/')
+  window.dispatchEvent(new PopStateEvent('popstate'))
+}
+
 function leaveRoom() {
   if (isLeaving) {
     return
@@ -31,8 +36,7 @@ function leaveRoom() {
     history.back()
     return
   }
-  history.replaceState(null, '', '/')
-  window.dispatchEvent(new PopStateEvent('popstate'))
+  forgetRoomAddress()
 }
 
 export function useSelectedProject() {

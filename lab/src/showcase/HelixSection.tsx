@@ -5,7 +5,7 @@ import { ProgressRail } from './ProgressRail.tsx'
 import { REDUCED_MOTION } from './motion.ts'
 import { ProjectRoom } from './room/ProjectRoom.tsx'
 import { useHelixScroll } from './useHelixScroll.ts'
-import { useSelectedProject } from './useSelectedProject.ts'
+import { forgetRoomAddress, useSelectedProject } from './useSelectedProject.ts'
 
 const HelixScene = lazy(() => import('./helix/HelixScene.tsx'))
 
@@ -25,6 +25,13 @@ export function HelixSection({ projects }: { projects: ProjectView[] }) {
   const focusedProject = projects[focused]
   const glide: ScrollBehavior = REDUCED_MOTION ? 'instant' : 'smooth'
   const roomProject = lastRoom.current ?? focusedProject
+
+  useEffect(() => {
+    const pointsNowhere = selectedId !== null && selectedIndex < 0
+    if (pointsNowhere) {
+      forgetRoomAddress()
+    }
+  }, [selectedId, selectedIndex])
 
   useEffect(() => {
     if (selectedIndex < 0) {
