@@ -2,15 +2,16 @@
 
 One file per decision: context, decision, consequences. Never edit an accepted ADR; supersede it with a new one.
 
-| # | Decision |
-|---|---|
-| [0001](0001-self-host-on-oracle-with-coolify.md) | Self-host on Oracle Always Free with Coolify under our own UI |
-| [0002](0002-infra-as-code-with-opentofu.md) | Infra as code with OpenTofu; the VM is never recreated implicitly |
-| [0003](0003-cloudflare-in-front-of-the-origin.md) | Cloudflare in front; origin reachable only from Cloudflare |
-| [0004](0004-one-shared-static-host.md) | One shared container for every static site |
-| [0005](0005-registry-seed-plus-overrides.md) | Project registry: git seed plus runtime overrides |
-| [0006](0006-coolify-dashboard-behind-ssh.md) | Coolify dashboard only through an SSH tunnel |
-| [0007](0007-publish-static-sites-through-the-lab.md) | Publish static sites through the lab |
-| [0008](0008-deploy-from-ci-through-the-lab.md) | Deploy from CI through the lab |
-| [0009](0009-nightly-backups-to-object-storage.md) | Nightly backups to object storage |
-| [0010](0010-helix-showcase-in-webgl.md) | The showcase is a WebGL helix driven by native scroll |
+| #                                                    | Decision                                                          |
+| ---------------------------------------------------- | ----------------------------------------------------------------- |
+| [0001](0001-self-host-on-oracle-with-coolify.md)     | Self-host on Oracle Always Free with Coolify under our own UI     |
+| [0002](0002-infra-as-code-with-opentofu.md)          | Infra as code with OpenTofu; the VM is never recreated implicitly |
+| [0003](0003-cloudflare-in-front-of-the-origin.md)    | Cloudflare in front; origin reachable only from Cloudflare        |
+| [0004](0004-one-shared-static-host.md)               | One shared container for every static site                        |
+| [0005](0005-registry-seed-plus-overrides.md)         | Project registry: git seed plus runtime overrides                 |
+| [0006](0006-coolify-dashboard-behind-ssh.md)         | Coolify dashboard only through an SSH tunnel                      |
+| [0007](0007-publish-static-sites-through-the-lab.md) | Publish static sites through the lab                              |
+| [0008](0008-deploy-from-ci-through-the-lab.md)       | Deploy from CI through the lab                                    |
+| [0009](0009-nightly-backups-to-object-storage.md)    | Nightly backups to object storage                                 |
+| [0010](0010-helix-showcase-in-webgl.md)              | The showcase is a WebGL helix driven by native scroll             |
+| [0011](0011-search-metadata-from-the-server.md)      | Search metadata is rendered by the server                         |
