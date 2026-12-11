@@ -7,6 +7,7 @@ import { Growcast } from './Growcast.tsx'
 import { Hub } from './Hub.tsx'
 import { Room } from './Room.tsx'
 import { Soft } from './Soft.tsx'
+import { Vull } from './Vull.tsx'
 
 export function Emblem({ form, color }: { form: ProjectForm; color: string }) {
   switch (form) {
@@ -24,6 +25,8 @@ export function Emblem({ form, color }: { form: ProjectForm; color: string }) {
       return <Bulb color={color} />
     case 'growcast':
       return <Growcast color={color} />
+    case 'vull':
+      return <Vull />
     case 'crystal':
       return <Crystal color={color} />
   }
