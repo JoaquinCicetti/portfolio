@@ -1,7 +1,6 @@
 import { useState } from 'react'
 import type { ProjectView } from '../../shared/types.ts'
 import { CircuitSection } from './CircuitSection.tsx'
-import { loadCircuitScene } from './loadCircuitScene.ts'
 import { MissingNotice } from './MissingNotice.tsx'
 import { ProjectList } from './ProjectList.tsx'
 import { SceneBoundary } from './SceneBoundary.tsx'
@@ -13,10 +12,6 @@ import { isRoomAddress, useDeadRoomAddress } from './useDeadRoomAddress.ts'
 import { hasWebGL } from './webgl.ts'
 
 const CAN_RENDER_SCENE = hasWebGL()
-
-if (CAN_RENDER_SCENE) {
-  void loadCircuitScene()
-}
 
 function ScenePlaceholder() {
   return (
