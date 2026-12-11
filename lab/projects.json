@@ -103,5 +103,34 @@
     "tags": ["ui", "design", "playground"],
     "created": "2021-07-13",
     "enabled": true
+  },
+  {
+    "id": "bunker",
+    "name": "Bunker",
+    "blurb": "The home automation hub that ran my flat, with its real orchestrator running in a browser simulator.",
+    "story": "Bunker is the home automation hub that ran my flat in 2020 and 2021: ESP8266 boards, Wiz bulbs and a web UI behind one orchestrator, where every command is a typed, validated, acknowledged promise. The simulator runs that same orchestrator in a browser tab with virtual devices, so you can unplug one or lose an acknowledgement and watch what the system does. Built with Ivo Elbert, Mauricio Muratori and Tomás López.",
+    "highlights": [
+      "A protocol the compiler checks: a command with the wrong payload does not build",
+      "Commands are promises that resolve on the device's acknowledgement and reject on a timeout",
+      "The real orchestrator in a browser, with a live log of every message"
+    ],
+    "stack": [
+      "TypeScript",
+      "socket.io",
+      "React",
+      "Redux Toolkit",
+      "Sass",
+      "Arduino",
+      "VitePress",
+      "Vitest"
+    ],
+    "color": "#cf6f6f",
+    "form": "hub",
+    "kind": "static",
+    "url": "https://bunker.joaquincicetti.com.ar",
+    "repo": "https://github.com/JoaquinCicetti/bunker",
+    "tags": ["typescript", "socket.io", "esp8266"],
+    "created": "2020-04-05",
+    "enabled": false
   }
 ]
