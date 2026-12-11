@@ -1,22 +1,23 @@
+import type { ProjectView } from '../../../../shared/types.ts'
+import { Mark } from '../mark/Mark.tsx'
 import { packageOf } from '../packages.ts'
 import { Body } from './Body.tsx'
-import { Housing } from './Housing.tsx'
 import { Legs } from './Legs.tsx'
 
 interface Props {
+  project: ProjectView
   index: number
   x: number
   y: number
-  color: string
 }
 
-export function Package({ index, x, y, color }: Props) {
+export function Package({ project, index, x, y }: Props) {
   const spec = packageOf(index)
   return (
     <group position={[x, y, 0]}>
       <Legs spec={spec} />
-      <Body spec={spec} color={color} />
-      <Housing spec={spec} color={color} />
+      <Body spec={spec} color={project.color} />
+      <Mark project={project} index={index} />
     </group>
   )
 }

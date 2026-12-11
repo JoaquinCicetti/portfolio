@@ -1,6 +1,5 @@
-export type PackageKind = 'qfp' | 'tube' | 'dip' | 'plcc' | 'qfn'
+export type PackageKind = 'qfp' | 'can' | 'dip' | 'plcc' | 'qfn'
 export type Side = 'north' | 'south' | 'east' | 'west'
-export type Housing = 'dome' | 'tube' | 'vitrine'
 
 export interface PackageSpec {
   kind: PackageKind
@@ -9,7 +8,6 @@ export interface PackageSpec {
   legLength: number
   legsPerSide: number
   sides: Side[]
-  housing: Housing
   emblemLift: number
   emblemScale: number
 }
@@ -25,18 +23,16 @@ const SPECS: Record<PackageKind, PackageSpec> = {
     legLength: 0.16,
     legsPerSide: 5,
     sides: ALL_SIDES,
-    housing: 'dome',
     emblemLift: 0.69,
     emblemScale: 0.6,
   },
-  tube: {
-    kind: 'tube',
+  can: {
+    kind: 'can',
     halfWidth: 0.62,
     halfHeight: 0.62,
     legLength: 0.22,
     legsPerSide: 3,
     sides: ROWS,
-    housing: 'tube',
     emblemLift: 0.95,
     emblemScale: 0.55,
   },
@@ -47,7 +43,6 @@ const SPECS: Record<PackageKind, PackageSpec> = {
     legLength: 0.22,
     legsPerSide: 7,
     sides: ROWS,
-    housing: 'vitrine',
     emblemLift: 0.75,
     emblemScale: 0.58,
   },
@@ -58,7 +53,6 @@ const SPECS: Record<PackageKind, PackageSpec> = {
     legLength: 0.1,
     legsPerSide: 5,
     sides: ALL_SIDES,
-    housing: 'dome',
     emblemLift: 0.72,
     emblemScale: 0.6,
   },
@@ -69,13 +63,12 @@ const SPECS: Record<PackageKind, PackageSpec> = {
     legLength: 0.05,
     legsPerSide: 5,
     sides: ALL_SIDES,
-    housing: 'dome',
     emblemLift: 0.62,
     emblemScale: 0.6,
   },
 }
 
-const ORDER: PackageKind[] = ['qfp', 'tube', 'dip', 'plcc', 'qfn']
+const ORDER: PackageKind[] = ['qfp', 'can', 'dip', 'plcc', 'qfn']
 
 export function packageOf(index: number) {
   return SPECS[ORDER[index % ORDER.length]]

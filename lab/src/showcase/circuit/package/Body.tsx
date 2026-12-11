@@ -1,14 +1,14 @@
 import { useMemo } from 'react'
 import { BoxGeometry, EdgesGeometry } from 'three'
 import type { PackageKind, PackageSpec } from '../packages.ts'
-import { BODY, CERAMIC, STEEL } from './materials.tsx'
+import { BODY, CERAMIC } from './materials.tsx'
 
 const THICKNESS: Record<PackageKind, number> = {
   qfp: 0.14,
   plcc: 0.2,
   qfn: 0.08,
   dip: 0.22,
-  tube: 0.26,
+  can: 0.3,
 }
 
 const QUARTER_TURN = Math.PI / 2
@@ -17,12 +17,12 @@ export function bodyThickness(spec: PackageSpec) {
   return THICKNESS[spec.kind]
 }
 
-function TubeBase({ spec }: { spec: PackageSpec }) {
+function Can({ spec }: { spec: PackageSpec }) {
   const height = bodyThickness(spec)
   return (
     <mesh position={[0, 0, height / 2]} rotation={[QUARTER_TURN, 0, 0]}>
       <cylinderGeometry args={[spec.halfWidth * 0.9, spec.halfWidth, height, 40]} />
-      <meshStandardMaterial color={STEEL} metalness={0.8} roughness={0.35} />
+      <meshStandardMaterial color={BODY} metalness={0.6} roughness={0.45} />
     </mesh>
   )
 }
@@ -59,8 +59,8 @@ function PinOneMark({ spec }: { spec: PackageSpec }) {
 }
 
 export function Body({ spec, color }: { spec: PackageSpec; color: string }) {
-  if (spec.kind === 'tube') {
-    return <TubeBase spec={spec} />
+  if (spec.kind === 'can') {
+    return <Can spec={spec} />
   }
   return (
     <>
