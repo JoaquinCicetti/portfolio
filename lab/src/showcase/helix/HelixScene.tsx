@@ -5,17 +5,26 @@ import type { HelixProps } from './Helix.tsx'
 const PAPER = '#0e1116'
 const CAMERA = { fov: 40, near: 0.05, far: 80, position: [0, 0, 9] as const }
 
-export default function HelixScene(props: HelixProps) {
+interface Props extends HelixProps {
+  onReady: () => void
+}
+
+export default function HelixScene({ onReady, ...helix }: Props) {
+  function afterFirstFrame() {
+    requestAnimationFrame(onReady)
+  }
+
   return (
     <Canvas
       flat
       camera={CAMERA}
       dpr={[1, 2]}
+      onCreated={afterFirstFrame}
       style={{ position: 'absolute', inset: 0, touchAction: 'pan-y' }}
     >
       <color attach="background" args={[PAPER]} />
       <fog attach="fog" args={[PAPER, 8, 16]} />
-      <Helix {...props} />
+      <Helix {...helix} />
     </Canvas>
   )
 }

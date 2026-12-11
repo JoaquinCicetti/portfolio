@@ -1,14 +1,28 @@
 import { useState } from 'react'
 import type { ProjectView } from '../../shared/types.ts'
 import { HelixSection } from './HelixSection.tsx'
+import { loadHelixScene } from './loadHelixScene.ts'
 import { MissingNotice } from './MissingNotice.tsx'
 import { ProjectList } from './ProjectList.tsx'
 import { SceneBoundary } from './SceneBoundary.tsx'
+import { SceneLoading } from './SceneLoading.tsx'
 import { useProjects } from './useProjects.ts'
 import { isRoomAddress, useDeadRoomAddress } from './useDeadRoomAddress.ts'
 import { hasWebGL } from './webgl.ts'
 
 const CAN_RENDER_HELIX = hasWebGL()
+
+if (CAN_RENDER_HELIX) {
+  void loadHelixScene()
+}
+
+function HelixPlaceholder() {
+  return (
+    <div className="relative h-screen">
+      <SceneLoading />
+    </div>
+  )
+}
 
 function PlainList({ projects }: { projects: ProjectView[] | null }) {
   return (
@@ -35,8 +49,11 @@ interface ProjectsProps {
 }
 
 function Projects({ projects, onSceneFail }: ProjectsProps) {
-  if (projects === null || !CAN_RENDER_HELIX) {
+  if (!CAN_RENDER_HELIX) {
     return <PlainProjects projects={projects} />
+  }
+  if (projects === null) {
+    return <HelixPlaceholder />
   }
   if (projects.length === 0) {
     return (
