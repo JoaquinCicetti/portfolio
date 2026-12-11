@@ -1,10 +1,9 @@
-import { useEffect } from 'react'
 import type { ProjectView } from '../../shared/types.ts'
 import { HelixSection } from './HelixSection.tsx'
 import { ProjectList } from './ProjectList.tsx'
 import { SceneBoundary } from './SceneBoundary.tsx'
 import { useProjects } from './useProjects.ts'
-import { forgetRoomAddress } from './useSelectedProject.ts'
+import { isRoomAddress, useDeadRoomAddress } from './useDeadRoomAddress.ts'
 import { hasWebGL } from './webgl.ts'
 
 const CAN_RENDER_HELIX = hasWebGL()
@@ -18,12 +17,7 @@ function PlainList({ projects }: { projects: ProjectView[] | null }) {
 }
 
 function PlainProjects({ projects }: { projects: ProjectView[] | null }) {
-  useEffect(() => {
-    const isRoomAddress = location.pathname.startsWith('/p/')
-    if (projects !== null && isRoomAddress) {
-      forgetRoomAddress()
-    }
-  }, [projects])
+  useDeadRoomAddress(projects !== null && isRoomAddress())
 
   return <PlainList projects={projects} />
 }
