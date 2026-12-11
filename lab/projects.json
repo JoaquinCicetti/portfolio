@@ -181,5 +181,33 @@
     "tags": ["landing", "3d", "production"],
     "created": "2026-06-12",
     "enabled": true
+  },
+  {
+    "id": "vull",
+    "name": "VULL",
+    "blurb": "Online booking and payments for a sports-recovery and pilates centre in Rosario, built to run with zero fixed monthly cost.",
+    "story": "VULL is a sports-recovery and pilates centre in Rosario. This is its booking system: clients see the plans, pick a real open slot, pay by bank transfer and get confirmed automatically, while the team runs the agenda, clients and stats from an admin panel. The one rule behind every decision was zero fixed monthly cost. It is live at vull.com.ar; the source is private, so the link here goes straight to the site.",
+    "highlights": [
+      "Pick a plan, sign in with an email code, hold a slot and pay, with the payment webhook confirming the booking",
+      "Runs on free tiers: a Cloudflare Worker in front of Supabase, placed in the same region as the database",
+      "3D scenes of the recovery room and the pilates studio on the landing"
+    ],
+    "stack": [
+      "TypeScript",
+      "Next.js",
+      "React",
+      "Tailwind CSS",
+      "Cloudflare Workers",
+      "Supabase",
+      "Three.js",
+      "GSAP"
+    ],
+    "color": "#61b33b",
+    "form": "vull",
+    "kind": "link",
+    "url": "https://vull.com.ar",
+    "tags": ["booking", "payments", "production"],
+    "created": "2026-06-10",
+    "enabled": true
   }
 ]
