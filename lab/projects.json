@@ -152,5 +152,34 @@
     "tags": ["smart home", "tuya", "simulator"],
     "created": "2026-07-04",
     "enabled": false
+  },
+  {
+    "id": "growcast",
+    "name": "Growcast",
+    "blurb": "The landing page of Growcast, which began as a particle experiment called particles and now runs in production at growcast.io.",
+    "story": "This started in June 2026 as particles, an experiment: streams of particles flowing along paths and settling into a circuit board, for a landing about grain silos. It grew into the real Growcast site, with a 3D designer for grow rooms, silos and ripening chambers, and moved to growcast.io, where it is the production landing. The link here goes there; the source still lives in the particles repository.",
+    "highlights": [
+      "Particle streams that follow paths and settle into the logo and a circuit board",
+      "A 3D designer for rooms, silos and ripening chambers that exports a PDF",
+      "Began as an experiment and became the production site"
+    ],
+    "stack": [
+      "TypeScript",
+      "React",
+      "Three.js",
+      "react-three-fiber",
+      "drei",
+      "Tailwind CSS",
+      "Zustand",
+      "react-intl"
+    ],
+    "color": "#cad86e",
+    "form": "growcast",
+    "kind": "link",
+    "url": "https://growcast.io",
+    "repo": "https://github.com/JoaquinCicetti/particles",
+    "tags": ["landing", "3d", "production"],
+    "created": "2026-06-12",
+    "enabled": true
   }
 ]
