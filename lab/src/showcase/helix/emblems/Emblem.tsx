@@ -1,4 +1,5 @@
 import type { ProjectForm } from '../../../../shared/types.ts'
+import { Bulb } from './Bulb.tsx'
 import { Capsule } from './Capsule.tsx'
 import { Crystal } from './Crystal.tsx'
 import { Globe } from './Globe.tsx'
@@ -18,6 +19,8 @@ export function Emblem({ form, color }: { form: ProjectForm; color: string }) {
       return <Soft color={color} />
     case 'hub':
       return <Hub color={color} />
+    case 'bulb':
+      return <Bulb color={color} />
     case 'crystal':
       return <Crystal color={color} />
   }
