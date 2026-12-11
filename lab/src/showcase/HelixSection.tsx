@@ -13,6 +13,9 @@ import { useSelectedProject } from './useSelectedProject.ts'
 
 const HelixScene = lazy(loadHelixScene)
 
+const SEAM_CLASS =
+  'pointer-events-none absolute inset-x-0 z-10 h-[30vh] from-paper to-transparent'
+
 export function HelixSection({ projects }: { projects: ProjectView[] }) {
   const sectionRef = useRef<HTMLElement>(null)
   const hasOpenedBefore = useRef(false)
@@ -68,6 +71,7 @@ export function HelixSection({ projects }: { projects: ProjectView[] }) {
         className="relative"
         style={{ height: `${projects.length * 100}vh` }}
       >
+        <div aria-hidden="true" className={`${SEAM_CLASS} top-0 bg-linear-to-b`} />
         <div className="sticky top-0 h-screen overflow-hidden">
           {sceneReady ? null : <SceneLoading />}
           <div className={`scene absolute inset-0 ${sceneReady ? 'scene-ready' : ''}`}>
@@ -98,6 +102,10 @@ export function HelixSection({ projects }: { projects: ProjectView[] }) {
             </>
           ) : null}
         </div>
+        <div
+          aria-hidden="true"
+          className={`${SEAM_CLASS} bottom-0 hidden bg-linear-to-t sm:block`}
+        />
       </section>
       <MissingNotice shown={deadAddress.wasDead} onDismiss={deadAddress.dismiss} />
       {roomProject ? (
