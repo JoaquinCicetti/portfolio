@@ -8,7 +8,14 @@ import { REDUCED_MOTION } from '../motion.ts'
 import { Backdrop } from './Backdrop.tsx'
 import { CameraRig } from './CameraRig.tsx'
 import { Dust } from './Dust.tsx'
-import { focusedRung, RUNG_ANGLE, RUNG_RISE } from './layout.ts'
+import {
+  EMBLEM_RADIUS,
+  focusedRung,
+  RUNG_ANGLE,
+  RUNG_RISE,
+  rungOfProject,
+  strandPoint,
+} from './layout.ts'
 import { ProjectShape } from './ProjectShape.tsx'
 import { Strands } from './Strands.tsx'
 
@@ -83,6 +90,8 @@ export function Helix({ projects, progress, selectedId, onSelect }: HelixProps) 
               key={project.id}
               project={project}
               index={index}
+              position={strandPoint(rungOfProject(index), 0, EMBLEM_RADIUS)}
+              facing={rungOfProject(index) * RUNG_ANGLE}
               focus={focus}
               onSelect={onSelect}
               register={register}
