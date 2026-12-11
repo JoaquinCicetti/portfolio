@@ -1,4 +1,4 @@
-import { useCallback, useRef } from 'react'
+import { useCallback, useMemo, useRef } from 'react'
 import { useFrame, useThree } from '@react-three/fiber'
 import { MathUtils } from 'three'
 import type { Group, Object3D } from 'three'
@@ -9,11 +9,11 @@ import { Dust } from '../helix/Dust.tsx'
 import type { HelixProps } from '../helix/Helix.tsx'
 import { ProjectShape } from '../helix/ProjectShape.tsx'
 import { Board } from './Board.tsx'
-import { Footprint } from './Footprint.tsx'
-import { componentPosition, componentX, componentY, SPACING } from './layout.ts'
+import { Chip } from './Chip.tsx'
+import { chipX, chipY, emblemPosition, SPACING } from './layout.ts'
+import { buildNets } from './nets.ts'
 import { Pulses } from './Pulses.tsx'
 import { Traces } from './Traces.tsx'
-import { Vias } from './Vias.tsx'
 
 const BOARD_TILT = -0.42
 const TWIST = 0.1
@@ -24,6 +24,7 @@ const NARROW_LIFT = 1.2
 const SWAY_ANGLE = 0.05
 const SWAY_SPEED = 0.2
 const SCROLL_STIFFNESS = 6
+const EMBLEM_SCALE = 0.6
 
 export function Circuit({ projects, progress, selectedId, onSelect }: HelixProps) {
   const slide = useRef<Group>(null)
@@ -35,6 +36,7 @@ export function Circuit({ projects, progress, selectedId, onSelect }: HelixProps
   const offsetX = aspect > WIDE_ASPECT ? SIDE_OFFSET : 0
   const offsetY = aspect < NARROW_ASPECT ? NARROW_LIFT : 0
   const count = projects.length
+  const nets = useMemo(() => buildNets(count), [count])
 
   const register = useCallback((id: string, object: Object3D | null) => {
     if (object) {
@@ -77,19 +79,24 @@ export function Circuit({ projects, progress, selectedId, onSelect }: HelixProps
         <group ref={board} rotation={[BOARD_TILT, -TWIST, 0]}>
           <group ref={slide}>
             <Board projectCount={count} />
-            <Traces projectCount={count} />
-            <Vias projectCount={count} />
-            <Pulses projectCount={count} />
+            <Traces nets={nets} />
+            <Pulses nets={nets} />
             {projects.map((project, index) => (
-              <Footprint key={project.id} x={componentX(index)} y={componentY(index)} />
+              <Chip
+                key={project.id}
+                x={chipX(index)}
+                y={chipY(index)}
+                color={project.color}
+              />
             ))}
             {projects.map((project, index) => (
               <ProjectShape
                 key={project.id}
                 project={project}
                 index={index}
-                position={componentPosition(index)}
+                position={emblemPosition(index)}
                 facing={0}
+                emblemScale={EMBLEM_SCALE}
                 focus={focus}
                 onSelect={onSelect}
                 register={register}

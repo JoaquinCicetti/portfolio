@@ -2,33 +2,39 @@ import { useMemo, useRef } from 'react'
 import { useFrame } from '@react-three/fiber'
 import type { Group } from 'three'
 import { REDUCED_MOTION } from '../motion.ts'
-import { traceThrough } from './layout.ts'
-import { pathOf } from './Traces.tsx'
+import type { Net } from './net.ts'
+import { filleted } from './paths.ts'
 
-const PULSE_SPEED = 0.012
-const PULSE_RADIUS = 0.045
-const LANE = 0
+const PULSE_SPEED = 0.3
+const PULSE_RADIUS = 0.04
 
-export function Pulses({ projectCount }: { projectCount: number }) {
+export function Pulses({ nets }: { nets: Net[] }) {
   const pulses = useRef<Group>(null)
-  const path = useMemo(() => pathOf(traceThrough(projectCount, LANE)), [projectCount])
-  const count = Math.max(projectCount, 2)
+  const paths = useMemo(() => {
+    return nets
+      .filter((trace) => trace.carriesPulse)
+      .map((trace) => {
+        const path = filleted(trace.points, trace.radius)
+        return { path, length: path.getLength() }
+      })
+  }, [nets])
 
   useFrame(({ clock }) => {
     const group = pulses.current
     if (!group) {
       return
     }
-    const time = REDUCED_MOTION ? 0 : clock.elapsedTime * PULSE_SPEED
     group.children.forEach((pulse, index) => {
-      const travelled = (time + index / count) % 1
+      const { path, length } = paths[index]
+      const time = REDUCED_MOTION ? 0.5 : clock.elapsedTime * PULSE_SPEED
+      const travelled = (time / length + index * 0.37) % 1
       pulse.position.copy(path.getPointAt(travelled))
     })
   })
 
   return (
     <group ref={pulses}>
-      {Array.from({ length: count }, (_, index) => (
+      {paths.map((_, index) => (
         <mesh key={index}>
           <sphereGeometry args={[PULSE_RADIUS, 10, 8]} />
           <meshBasicMaterial color="#ffffff" />

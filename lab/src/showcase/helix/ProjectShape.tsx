@@ -27,6 +27,7 @@ interface Props {
   index: number
   position: Point
   facing: number
+  emblemScale?: number
   focus: RefObject<number>
   onSelect: (id: string) => void
   register: (id: string, object: Object3D | null) => void
@@ -37,6 +38,7 @@ export function ProjectShape({
   index,
   position,
   facing,
+  emblemScale = 1,
   focus,
   onSelect,
   register,
@@ -63,7 +65,7 @@ export function ProjectShape({
     const nearness = clamp01(1 - Math.abs(focus.current - index))
 
     const hoverGain = hovered ? HOVER_GAIN : 0
-    const targetScale = REST_SCALE + nearness * FOCUS_GAIN + hoverGain
+    const targetScale = (REST_SCALE + nearness * FOCUS_GAIN + hoverGain) * emblemScale
     const scale = MathUtils.damp(group.scale.x, targetScale, SCALE_STIFFNESS, delta)
     group.scale.setScalar(scale)
 
