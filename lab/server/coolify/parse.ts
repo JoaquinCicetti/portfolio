@@ -1,5 +1,5 @@
 import type { DeploymentStatus } from '../../shared/types.ts'
-import type { AppState } from './types.ts'
+import type { AppState, CoolifyApp } from './types.ts'
 
 export function parseAppState(raw: string | undefined): AppState {
   const [state, health] = (raw ?? '').split(':')
@@ -14,6 +14,23 @@ export function parseAppState(raw: string | undefined): AppState {
     return 'deploying'
   }
   return 'unknown'
+}
+
+export interface RawApplication {
+  uuid: string
+  name: string
+  status?: string
+  fqdn?: string | null
+}
+
+export function parseApplication(raw: RawApplication): CoolifyApp {
+  const firstDomain = raw.fqdn?.split(',')[0]?.trim()
+  return {
+    uuid: raw.uuid,
+    name: raw.name,
+    state: parseAppState(raw.status),
+    url: firstDomain || undefined,
+  }
 }
 
 interface LogLine {

@@ -1,5 +1,5 @@
 import type { DeploymentView } from '../../shared/types.ts'
-import type { AppState, Coolify } from './types.ts'
+import type { AppState, Coolify, CoolifyApp } from './types.ts'
 
 const STEP_MS = 1500
 const STEPS = [
@@ -11,6 +11,7 @@ const STEPS = [
   'Deployment finished.',
 ]
 const DURATION_MS = STEPS.length * STEP_MS
+const APP_NAMES = ['lab', 'static-host', 'find-joaqui']
 
 interface MockDeployment {
   app: string
@@ -37,6 +38,16 @@ export function createMockCoolify(): Coolify {
       return 'deploying'
     }
     return apps.get(uuid) ?? 'running'
+  }
+
+  async function applications() {
+    const listed: CoolifyApp[] = []
+    for (const name of APP_NAMES) {
+      const uuid = `mock-${name}`
+      const state = await appState(uuid)
+      listed.push({ uuid, name, state })
+    }
+    return listed
   }
 
   async function start(uuid: string) {
@@ -69,5 +80,5 @@ export function createMockCoolify(): Coolify {
     }
   }
 
-  return { mock: true, appState, start, stop, deploy, deployment }
+  return { mock: true, applications, appState, start, stop, deploy, deployment }
 }

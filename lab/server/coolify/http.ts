@@ -1,5 +1,11 @@
 import type { DeploymentView } from '../../shared/types.ts'
-import { parseAppState, parseDeploymentLogs, parseDeploymentStatus } from './parse.ts'
+import {
+  parseApplication,
+  parseAppState,
+  parseDeploymentLogs,
+  parseDeploymentStatus,
+} from './parse.ts'
+import type { RawApplication } from './parse.ts'
 import type { Coolify } from './types.ts'
 
 const TIMEOUT_MS = 10_000
@@ -21,6 +27,11 @@ export function createHttpCoolify(baseUrl: string, token: string): Coolify {
 
   const get = <T>(path: string) => request<T>('GET', path)
   const post = <T>(path: string) => request<T>('POST', path)
+
+  async function applications() {
+    const raw = await get<RawApplication[]>('/applications')
+    return raw.map(parseApplication)
+  }
 
   async function appState(uuid: string) {
     const app = await get<{ status?: string }>(`/applications/${uuid}`)
@@ -56,5 +67,5 @@ export function createHttpCoolify(baseUrl: string, token: string): Coolify {
     }
   }
 
-  return { mock: false, appState, start, stop, deploy, deployment }
+  return { mock: false, applications, appState, start, stop, deploy, deployment }
 }
