@@ -305,6 +305,10 @@
       {
         "label": "Remote",
         "url": "https://github.com/JoaquinCicetti/thesis-remote-control"
+      },
+      {
+        "label": "Thesis PDF",
+        "url": "https://thesis.joaquincicetti.com.ar/thesis.pdf"
       }
     ],
     "tags": ["thesis", "electron", "simulator"],
