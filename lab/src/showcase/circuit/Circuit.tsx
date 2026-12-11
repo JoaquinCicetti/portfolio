@@ -92,10 +92,10 @@ export function Circuit({ projects, progress, selectedId, onSelect }: CircuitPro
             {projects.map((project, index) => (
               <Package
                 key={project.id}
-                project={project}
                 index={index}
                 x={chipX(index)}
                 y={chipY(index)}
+                color={project.color}
               />
             ))}
             {projects.map((project, index) => (
@@ -106,7 +106,6 @@ export function Circuit({ projects, progress, selectedId, onSelect }: CircuitPro
                 position={emblemPosition(index)}
                 facing={0}
                 emblemScale={packageOf(index).emblemScale}
-                revealed={project.id === selectedId}
                 focus={focus}
                 onSelect={onSelect}
                 register={register}
