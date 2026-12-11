@@ -24,11 +24,6 @@ export function Dashboard({ onLogout }: { onLogout: () => void }) {
     })
   }
 
-  async function logout() {
-    await api.logout().catch(() => undefined)
-    onLogout()
-  }
-
   return (
     <>
       {admin.mockCoolify && (
@@ -59,13 +54,6 @@ export function Dashboard({ onLogout }: { onLogout: () => void }) {
           onFinished={admin.refresh}
         />
       )}
-
-      <button
-        onClick={logout}
-        className="mt-10 font-mono text-xs text-ink-muted hover:text-ink"
-      >
-        log out
-      </button>
     </>
   )
 }
