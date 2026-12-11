@@ -3,11 +3,28 @@
     "id": "find-joaqui",
     "name": "Buscando al Joaqui",
     "blurb": "A Where's-Wally game hidden inside 43 aerial 360° panoramas on a globe.",
+    "story": "A Where's-Wally game played inside my own aerial 360° panoramas. Every shot sits on a dark interactive globe: pick one, look around, and tap where you think I'm hiding. The closer the guess, the higher the score, up to 1000 points a round, and the best runs land on a global leaderboard.",
+    "highlights": [
+      "Guesses are scored by angular distance on the sphere",
+      "Runtime CMS: upload a shot, place Joaqui, and it is playable with no redeploy",
+      "Gyroscope look-around on phones"
+    ],
+    "stack": [
+      "TypeScript",
+      "React",
+      "MapLibre GL",
+      "Photo Sphere Viewer",
+      "Hono",
+      "sharp",
+      "Tailwind CSS"
+    ],
+    "color": "#7d9be0",
+    "form": "globe",
     "kind": "app",
     "url": "https://find.joaquincicetti.com.ar",
     "repo": "https://github.com/JoaquinCicetti/find-joaqui",
     "coolifyUuid": "mxcuymupyvbfdu4sltlkvqiu",
-    "tags": ["three.js", "maplibre", "game"],
+    "tags": ["game", "maplibre", "360°"],
     "created": "2026-07-13",
     "enabled": true
   },
@@ -15,10 +32,27 @@
     "id": "lotech",
     "name": "Lotech",
     "blurb": "A machine that doses, weighs and grinds pills, with its control app running as a browser simulator.",
+    "story": "Lotech is a machine that doses pills one at a time, weighs each one, grinds the batch and caps the jar. The hardware was designed and built by Lotec; this project is its Arduino firmware and the desktop app that controls it. The same app runs here in the browser against a simulated controller, so you can start a batch, jam the elevator or hit the emergency stop.",
+    "highlights": [
+      "The real control app, wired to a simulated controller in the browser",
+      "A 3D view of the machine that follows the batch live",
+      "Arduino Mega firmware talking to the app over a serial protocol"
+    ],
+    "stack": [
+      "TypeScript",
+      "Electron",
+      "React",
+      "Three.js",
+      "Zustand",
+      "C++",
+      "PlatformIO"
+    ],
+    "color": "#2fa4dd",
+    "form": "capsule",
     "kind": "static",
     "url": "https://lotech.joaquincicetti.com.ar",
     "repo": "https://github.com/JoaquinCicetti/lotech",
-    "tags": ["three.js", "electron", "arduino"],
+    "tags": ["hardware", "electron", "simulator"],
     "created": "2025-09-07",
     "enabled": true
   },
@@ -26,10 +60,27 @@
     "id": "cultivation-room",
     "name": "Cultivation Room",
     "blurb": "A scroll-driven landing for Growcast: a light 2D page with a floating isometric grow room in 3D.",
+    "story": "A scroll-driven landing for Growcast, a cultivation automation platform. The page itself is light and flat, while an isometric grow room floats beside the copy in 3D and changes as you scroll through the story.",
+    "highlights": [
+      "Isometric 3D room rendered with react-three-fiber and post-processing",
+      "GSAP timelines scrubbed by the scroll position",
+      "Copy translated with react-intl"
+    ],
+    "stack": [
+      "TypeScript",
+      "React",
+      "Three.js",
+      "react-three-fiber",
+      "drei",
+      "GSAP",
+      "react-intl"
+    ],
+    "color": "#c8e06a",
+    "form": "room",
     "kind": "static",
     "url": "https://cultivation-room.joaquincicetti.com.ar",
     "repo": "https://github.com/JoaquinCicetti/cultivation-room",
-    "tags": ["three.js", "react-three-fiber", "gsap"],
+    "tags": ["landing", "3d", "scroll"],
     "created": "2026-06-14",
     "enabled": true
   },
@@ -37,10 +88,19 @@
     "id": "neumorphism",
     "name": "Neumorphism",
     "blurb": "A soft-UI playground: sliders, toggles, inputs and a color picker that reshape the theme live.",
+    "story": "A 2021 playground for soft UI. Sliders, toggles, inputs and a colour picker are all drawn from two shadows and one surface colour, and picking a new colour reshapes the whole theme live.",
+    "highlights": [
+      "Every control is hand-built, with no component library",
+      "The whole theme derives from a single picked colour",
+      "Spring-driven motion with react-spring"
+    ],
+    "stack": ["TypeScript", "React", "Sass", "react-spring", "Create React App"],
+    "color": "#dfe3ee",
+    "form": "soft",
     "kind": "static",
     "url": "https://neumorphism.joaquincicetti.com.ar",
     "repo": "https://github.com/JoaquinCicetti/neumorphism",
-    "tags": ["react", "scss", "react-spring"],
+    "tags": ["ui", "design", "playground"],
     "created": "2021-07-13",
     "enabled": true
   }

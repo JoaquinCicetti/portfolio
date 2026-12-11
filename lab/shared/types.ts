@@ -1,9 +1,19 @@
 export type ProjectKind = 'app' | 'static' | 'link'
 
+export type ProjectForm = 'globe' | 'capsule' | 'room' | 'soft' | 'crystal'
+
 export interface Project {
   id: string
   name: string
   blurb: string
+  /** A paragraph for the project room. */
+  story: string
+  highlights: string[]
+  stack: string[]
+  /** The project's own brand colour, as #rrggbb. */
+  color: string
+  /** The emblem that stands for the project on the helix. */
+  form: ProjectForm
   kind: ProjectKind
   url: string
   repo?: string
