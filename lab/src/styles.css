@@ -1,7 +1,8 @@
 @import 'tailwindcss';
 
 @theme {
-  --font-display: 'Fraunces Variable', Georgia, serif;
+  --font-display: 'Dashford', 'Fraunces Variable', Georgia, serif;
+  --font-script: 'Beachday', 'Fraunces Variable', cursive;
   --font-sans: 'Manrope Variable', ui-sans-serif, system-ui, sans-serif;
   --font-mono: 'IBM Plex Mono', ui-monospace, 'SF Mono', monospace;
 
@@ -36,8 +37,34 @@ body {
 .breathe {
   animation: breathe 4s ease-in-out infinite;
 }
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(0.75rem);
+  }
+}
+.rise {
+  animation: rise 0.5s ease-out both;
+}
+
+.room {
+  opacity: 0;
+  backdrop-filter: blur(6px);
+  transition: opacity 0.2s ease-in;
+}
+.room-open {
+  opacity: 1;
+  transition: opacity 0.6s ease-out 0.55s;
+}
+
 @media (prefers-reduced-motion: reduce) {
-  .breathe {
+  .breathe,
+  .rise {
     animation: none;
+  }
+  .room,
+  .room-open {
+    transition: none;
   }
 }

@@ -1,13 +1,6 @@
 import type { ProjectView } from '../../shared/types.ts'
 import { StatusDot } from '../ui/StatusDot.tsx'
-
-function destinationOf(project: ProjectView) {
-  const isOffline = project.status === 'stopped'
-  if (isOffline && project.repo) {
-    return project.repo
-  }
-  return project.url
-}
+import { destinationOf } from './destination.ts'
 
 export function ProjectRow({ project }: { project: ProjectView }) {
   return (
