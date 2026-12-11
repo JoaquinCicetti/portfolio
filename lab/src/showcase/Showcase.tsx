@@ -1,3 +1,4 @@
+import { useState } from 'react'
 import type { ProjectView } from '../../shared/types.ts'
 import { HelixSection } from './HelixSection.tsx'
 import { MissingNotice } from './MissingNotice.tsx'
@@ -28,7 +29,12 @@ function PlainProjects({ projects }: { projects: ProjectView[] | null }) {
   )
 }
 
-function Projects({ projects }: { projects: ProjectView[] | null }) {
+interface ProjectsProps {
+  projects: ProjectView[] | null
+  onSceneFail: () => void
+}
+
+function Projects({ projects, onSceneFail }: ProjectsProps) {
   if (projects === null || !CAN_RENDER_HELIX) {
     return <PlainProjects projects={projects} />
   }
@@ -38,7 +44,7 @@ function Projects({ projects }: { projects: ProjectView[] | null }) {
     )
   }
   return (
-    <SceneBoundary fallback={<PlainProjects projects={projects} />}>
+    <SceneBoundary fallback={<PlainProjects projects={projects} />} onFail={onSceneFail}>
       <HelixSection projects={projects} />
       <div className="sr-only">
         <ProjectList projects={projects} tabbable={false} />
@@ -50,7 +56,8 @@ function Projects({ projects }: { projects: ProjectView[] | null }) {
 export function Showcase() {
   const { projects, failed } = useProjects()
   const hasProjects = projects !== null && projects.length > 0
-  const showsHelix = CAN_RENDER_HELIX && hasProjects && !failed
+  const [sceneFailed, setSceneFailed] = useState(false)
+  const showsHelix = CAN_RENDER_HELIX && hasProjects && !failed && !sceneFailed
 
   return (
     <main>
@@ -75,7 +82,7 @@ export function Showcase() {
           Couldn’t load projects right now.
         </p>
       ) : (
-        <Projects projects={projects} />
+        <Projects projects={projects} onSceneFail={() => setSceneFailed(true)} />
       )}
 
       <footer className="mx-auto flex max-w-3xl justify-between px-6 py-16 font-mono text-xs text-ink-muted">
