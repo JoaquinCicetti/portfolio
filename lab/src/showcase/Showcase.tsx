@@ -1,26 +1,31 @@
 import type { ProjectView } from '../../shared/types.ts'
 import { HelixSection } from './HelixSection.tsx'
 import { ProjectList } from './ProjectList.tsx'
+import { SceneBoundary } from './SceneBoundary.tsx'
 import { useProjects } from './useProjects.ts'
 import { hasWebGL } from './webgl.ts'
 
 const CAN_RENDER_HELIX = hasWebGL()
 
+function PlainList({ projects }: { projects: ProjectView[] | null }) {
+  return (
+    <div className="mx-auto max-w-3xl px-6">
+      <ProjectList projects={projects} />
+    </div>
+  )
+}
+
 function Projects({ projects }: { projects: ProjectView[] | null }) {
   if (projects === null || !CAN_RENDER_HELIX) {
-    return (
-      <div className="mx-auto max-w-3xl px-6">
-        <ProjectList projects={projects} />
-      </div>
-    )
+    return <PlainList projects={projects} />
   }
   return (
-    <>
+    <SceneBoundary fallback={<PlainList projects={projects} />}>
       <HelixSection projects={projects} />
       <div className="sr-only">
         <ProjectList projects={projects} />
       </div>
-    </>
+    </SceneBoundary>
   )
 }
 
