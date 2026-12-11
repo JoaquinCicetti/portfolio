@@ -26,7 +26,7 @@ function extrudeParts(svg: string, box: MarkBox, tint: string | undefined) {
   const parsed = new SVGLoader().parse(svg)
 
   return parsed.paths.map((path) => {
-    const shapes = SVGLoader.createShapes(path)
+    const shapes = path.toShapes()
     const geometry = new ExtrudeGeometry(shapes, { depth, bevelEnabled: false })
     geometry.translate(-centreX, -centreY, -depth / 2)
     const ownFill = `#${path.color.getHexString()}`
