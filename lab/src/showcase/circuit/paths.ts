@@ -19,3 +19,31 @@ export function filleted(points: Vector3[], radius: number) {
   path.add(new LineCurve3(cursor, points[points.length - 1].clone()))
   return path
 }
+
+export function serpentine(
+  from: Vector3,
+  to: Vector3,
+  amplitude: number,
+  period: number,
+) {
+  const length = from.distanceTo(to)
+  const along = to.clone().sub(from).normalize()
+  const across = new Vector3(-along.y, along.x, 0).multiplyScalar(amplitude)
+  const halfPeriod = period / 2
+  const steps = Math.floor(length / halfPeriod)
+  const margin = (length - steps * halfPeriod) / 2
+  const points = [from.clone()]
+  for (let step = 0; step <= steps; step += 1) {
+    const base = from.clone().addScaledVector(along, margin + step * halfPeriod)
+    const sign = step % 2 === 0 ? 1 : -1
+    const previousSign = -sign
+    if (step > 0) {
+      points.push(base.clone().addScaledVector(across, previousSign))
+    }
+    if (step < steps) {
+      points.push(base.clone().addScaledVector(across, sign))
+    }
+  }
+  points.push(to.clone())
+  return points
+}
