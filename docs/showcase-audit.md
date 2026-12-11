@@ -53,7 +53,7 @@ Priority: **P1** breaks a metric or blocks a user, **P2** noticeable, **P3** pol
 | 5 | P2 | The helix waits on a chain: HTML → JS → `/api/projects` → 3D chunk. | Network order in the trace | Start the chunk download in parallel with the API call (`modulepreload` or call the import early); consider embedding the project list in the HTML. |
 | 6 | P2 | The display fonts ship as `.otf`, about twice the size of `.woff2`, and are not preloaded. | 30 KB and 34 KB | Convert to WOFF2. Beachday's licence allows format conversion; Dashford Demo's read-me does not say, so check before converting it. |
 | 7 | P2 | The origin sends no compression and no `Cache-Control` on `index.html`. | Response headers | Check on the live site that Cloudflare compresses JS and CSS and that HTML is revalidated. If not, add compression in Hono. |
-| 8 | P3 | **Fixed in part.** Fraunces is no longer bundled; the rest stands. Fraunces is still bundled only as a per-glyph fallback, and every font ships all language subsets (they are not downloaded, only built). 13 KiB of CSS is unused. | Build output | Drop Fraunces if the fallback glyphs never appear; low value otherwise. |
+| 8 | P3 | **Fixed.** Fraunces is gone and only the Latin subsets ship; the stylesheet went from 32 KB to 24 KB (9.4 KB to 5.8 KB gzipped). Fraunces is still bundled only as a per-glyph fallback, and every font ships all language subsets (they are not downloaded, only built). 13 KiB of CSS is unused. | Build output | Drop Fraunces if the fallback glyphs never appear; low value otherwise. |
 | 9 | P3 | Device pixel ratio is capped at 2 for every device, and the backdrop shader runs 8 noise lookups per pixel. | `HelixScene.tsx`, `backdropShader.ts` | Cap at 1.5 on small or slow devices. Measure on a real mid-range phone before deciding. |
 
 ### Accessibility
@@ -75,8 +75,8 @@ Priority: **P1** breaks a metric or blocks a user, **P2** noticeable, **P3** pol
 
 | # | P | Finding | Suggested fix |
 | --- | --- | --- | --- |
-| 20 | P1 | **Fixed in part.** A failed scene now falls back to the plain list; there is still no loading state. No loading or failure state for the 3D scene. The `Suspense` fallback is empty, so on a slow connection the label floats over nothing, and if the chunk fails or the GPU context is lost the area stays blank. | Show the plain list (or a quiet placeholder) until the scene is ready, and add an error boundary that falls back to the list. |
-| 21 | P2 | **Fixed.** The address is replaced with `/`; there is still no "not found" message. An unknown room address such as `/p/does-not-exist` shows the home page with no message and keeps the wrong URL. | Replace the URL with `/` and, ideally, say the project was not found. |
+| 20 | P1 | **Fixed.** A placeholder shows while the scene loads and a failed scene falls back to the plain list. No loading or failure state for the 3D scene. The `Suspense` fallback is empty, so on a slow connection the label floats over nothing, and if the chunk fails or the GPU context is lost the area stays blank. | Show the plain list (or a quiet placeholder) until the scene is ready, and add an error boundary that falls back to the list. |
+| 21 | P2 | **Fixed.** The address is replaced with `/` and a dismissible notice says the project is not on show. An unknown room address such as `/p/does-not-exist` shows the home page with no message and keeps the wrong URL. | Replace the URL with `/` and, ideally, say the project was not found. |
 | 22 | P2 | On phones the sticky stage is `100vh`, which is taller than the visible area while the browser's address bar shows, so the bottom of the label can be cut off. | Use `100svh` or `100dvh` for the stage and the travel calculation. |
 | 23 | P2 | Scroll lock uses `overflow: hidden` on `body`, which iOS Safari does not fully respect; the page behind a room may still scroll. Untested on a real device. | Test on an iPhone; if it leaks, make the page `inert` and fix the body in place. |
 | 24 | P2 | Tapping any emblem enters it, including neighbours at the edge of the screen. Easy to trigger by accident on touch while scrolling; untested on a real device. | Let a tap on a neighbour scroll to it, and only enter on a tap of the focused emblem. |
@@ -95,7 +95,7 @@ Priority: **P1** breaks a metric or blocks a user, **P2** noticeable, **P3** pol
 
 ## Fixed since the audit
 
-A code review of the same working tree found ten defects. All ten are fixed, one commit each,
+A code review of the same working tree found ten defects. All ten are fixed, one commit each, followed by five commits that finish what they left half done,
 and checked in a browser at 1440×900 (keyboard walk-through, Back, repeated Escape, bad addresses).
 
 | Commit | What changed | Audit finding |
@@ -110,15 +110,19 @@ and checked in a browser at 1440×900 (keyboard walk-through, Back, repeated Esc
 | `d28be95` | The hidden list is out of the Tab order, Tab cycles inside an open room, and closing returns focus to "Step inside". | 10, 11, 12 |
 | `cb2771e` | Glyphs that Dashford Demo lacks (hyphen, apostrophe, `&`, `/`) now fall back to Manrope instead of the Fraunces serif, and Fraunces is no longer shipped. | 8 (in part) |
 | `ef68689` | "Scroll the strand ↓" only shows when there is a helix to scroll. | new |
+| `12aceed` | A "Growing the strand…" placeholder shows while the 3D chunk loads. | 20 (loading half) |
+| `1b309bf` | A malformed room address is replaced with `/` on load. | new |
+| `514a8f6` | Only the Latin subsets of Manrope and IBM Plex Mono are built and shipped. | 8 (the rest) |
+| `dc49dc2` | A dismissible notice says when the requested project is not on show. | 21 (the message) |
+| `250f342` | The scroll hint disappears if the scene fails after it has started. | new |
 
-Still open from the review's point of view: a malformed room address stays in the address bar
-(the page works, the URL is not cleaned up), and the scroll hint stays if the scene fails after
-it has started.
+Nothing from the code review is still open. Audit findings 8, 10, 11, 12, 20 and 21 are closed;
+the other 25 stand.
 
 ## Suggested order
 
 1. Label the canvas (15); the focus handling it was grouped with is done.
-2. Loading state for the scene (the rest of 20) together with deferring the chunk (1, 5).
+2. Defer the 3D chunk (1, 5); its loading and failure states are done.
 3. Pause the render loop off screen and inside a room (3, 4).
 4. Font preload and metrics to remove the layout shift (2, 6).
 5. Real `robots.txt`, favicon, 404 for missing files, and meta tags (27, 28).
