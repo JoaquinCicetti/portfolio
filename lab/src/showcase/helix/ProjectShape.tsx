@@ -9,7 +9,7 @@ import { clamp01, REDUCED_MOTION } from '../motion.ts'
 import { Emblem } from './emblems/Emblem.tsx'
 import { genomeOf } from './genome.ts'
 import { haloTexture } from './halo.ts'
-import { EMBLEM_RADIUS, RUNG_ANGLE, rungOfProject, strandPoint } from './layout.ts'
+import type { Point } from './layout.ts'
 
 const HIT_RADIUS = 0.95
 const HALO_SIZE = 4.2
@@ -25,16 +25,23 @@ const BREATH_DEPTH = 0.3
 interface Props {
   project: ProjectView
   index: number
+  position: Point
+  facing: number
   focus: RefObject<number>
   onSelect: (id: string) => void
   register: (id: string, object: Object3D | null) => void
 }
 
-export function ProjectShape({ project, index, focus, onSelect, register }: Props) {
+export function ProjectShape({
+  project,
+  index,
+  position,
+  facing,
+  focus,
+  onSelect,
+  register,
+}: Props) {
   const genome = useMemo(() => genomeOf(project), [project])
-  const rung = rungOfProject(index)
-  const position = strandPoint(rung, 0, EMBLEM_RADIUS)
-  const outward = rung * RUNG_ANGLE
   const body = useRef<Group>(null)
   const halo = useRef<SpriteMaterial>(null)
   const [hovered, setHovered] = useState(false)
@@ -82,7 +89,7 @@ export function ProjectShape({ project, index, focus, onSelect, register }: Prop
   return (
     <group
       position={position}
-      rotation={[0, outward, 0]}
+      rotation={[0, facing, 0]}
       ref={(node) => register(project.id, node)}
     >
       <sprite scale={[HALO_SIZE, HALO_SIZE, 1]}>
