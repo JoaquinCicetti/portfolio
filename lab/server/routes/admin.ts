@@ -4,14 +4,20 @@ import type { Coolify } from '../coolify/index.ts'
 import { getProject, listProjects, setEnabled } from '../registry.ts'
 import { setSiteEnabled } from '../static-sites.ts'
 import type { StatusService } from '../status.ts'
+import type { Vitals } from '../vitals/index.ts'
 
-export function adminRoutes(coolify: Coolify, status: StatusService) {
+export function adminRoutes(coolify: Coolify, status: StatusService, vitals: Vitals) {
   const app = new Hono()
   app.use('*', requireAdmin)
 
   app.get('/projects', async (c) => {
     const projects = await status.withStatus(listProjects(), true)
     return c.json({ projects, mockCoolify: coolify.mock })
+  })
+
+  app.get('/vitals', async (c) => {
+    const view = await vitals.view()
+    return c.json(view)
   })
 
   app.post('/projects/:id/enabled', async (c) => {
