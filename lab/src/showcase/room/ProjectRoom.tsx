@@ -3,6 +3,7 @@ import type { ProjectView } from '../../../shared/types.ts'
 import { StatusDot } from '../../ui/StatusDot.tsx'
 import { Chips } from '../Chips.tsx'
 import { destinationOf } from '../destination.ts'
+import { keepTabInside } from './focusTrap.ts'
 import { RoomSection } from './RoomSection.tsx'
 
 interface Props {
@@ -40,6 +41,7 @@ export function ProjectRoom({ project, open, onClose }: Props) {
       aria-label={project.name}
       aria-hidden={!open}
       inert={!open}
+      onKeyDown={keepTabInside}
       className={`room fixed inset-0 z-20 overflow-y-auto ${open ? 'room-open' : ''}`}
       style={{ background: wallOf(color) }}
     >

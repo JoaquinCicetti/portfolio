@@ -41,7 +41,7 @@ function Projects({ projects }: { projects: ProjectView[] | null }) {
     <SceneBoundary fallback={<PlainProjects projects={projects} />}>
       <HelixSection projects={projects} />
       <div className="sr-only">
-        <ProjectList projects={projects} />
+        <ProjectList projects={projects} tabbable={false} />
       </div>
     </SceneBoundary>
   )
