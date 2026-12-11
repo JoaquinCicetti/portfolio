@@ -15,6 +15,7 @@ The project's own repo serves the favicon. Copy the SVG into its public folder a
 | cultivation-room | `public/favicon.svg`                                                       |
 | neumorphism      | `public/favicon.svg`, plus `favicon.ico` and `logo192.png` / `logo512.png` |
 | bunker           | `packages/monitor/public/favicon.svg`, plus `favicon.ico`                  |
+| lab (this repo)  | `lab/public/favicon.svg`, plus `favicon.ico` and `apple-touch-icon.png`    |
 | luminaire        | `apps/web/public/favicon.svg`                                              |
 
 When a new emblem form joins the helix, draw its favicon here too. External (`link`) projects get none.
