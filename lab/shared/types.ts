@@ -1,6 +1,6 @@
 export type ProjectKind = 'app' | 'static' | 'link'
 
-export type ProjectForm = 'globe' | 'capsule' | 'room' | 'soft' | 'crystal'
+export type ProjectForm = 'globe' | 'capsule' | 'room' | 'soft' | 'hub' | 'crystal'
 
 export interface Project {
   id: string
