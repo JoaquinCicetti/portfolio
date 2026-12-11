@@ -20,18 +20,21 @@ function wallOf(color: string) {
 }
 
 export function ProjectRoom({ project, open, onClose }: Props) {
+  const room = useRef<HTMLDivElement>(null)
   const backButton = useRef<HTMLButtonElement>(null)
   const { color } = project
   const year = project.created.slice(0, 4)
 
   useEffect(() => {
     if (open) {
+      room.current?.scrollTo({ top: 0 })
       backButton.current?.focus({ preventScroll: true })
     }
-  }, [open])
+  }, [open, project.id])
 
   return (
     <div
+      ref={room}
       role="dialog"
       aria-modal="true"
       aria-label={project.name}
