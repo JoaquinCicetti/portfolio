@@ -10,6 +10,7 @@ import { Growcast } from './Growcast.tsx'
 import { Hub } from './Hub.tsx'
 import { Rack } from './Rack.tsx'
 import { Room } from './Room.tsx'
+import { Signal } from './Signal.tsx'
 import { Soft } from './Soft.tsx'
 import { Vull } from './Vull.tsx'
 
@@ -39,6 +40,8 @@ export function Emblem({ form, color }: { form: ProjectForm; color: string }) {
       return <Gauge color={color} />
     case 'rack':
       return <Rack color={color} />
+    case 'signal':
+      return <Signal color={color} />
     case 'crystal':
       return <Crystal color={color} />
   }
