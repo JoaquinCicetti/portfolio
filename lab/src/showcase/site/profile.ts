@@ -1,10 +1,11 @@
+import { GITHUB } from '../../../shared/site.ts'
+
 export interface ContactLink {
   label: string
   href: string
 }
 
-export const ROLE =
-  'Engineer working where electronics meet software: firmware, apps and the clouds they run on.'
+export { ROLE } from '../../../shared/site.ts'
 
 export const PLACE = 'Argentina'
 
@@ -14,6 +15,4 @@ export const LANGUAGES = ['Español', 'English']
 
 export const INFRA = ['Oracle Ampere A1', 'Coolify', 'OpenTofu']
 
-export const CONTACT_LINKS: ContactLink[] = [
-  { label: 'GitHub', href: 'https://github.com/JoaquinCicetti' },
-]
+export const CONTACT_LINKS: ContactLink[] = [{ label: 'GitHub', href: GITHUB }]
