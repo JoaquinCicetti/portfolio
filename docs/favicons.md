@@ -17,6 +17,7 @@ The project's own repo serves the favicon. Copy the SVG into its public folder a
 | bunker           | `packages/monitor/public/favicon.svg`, plus `favicon.ico`                  |
 | lab (this repo)  | `lab/public/favicon.svg`, plus `favicon.ico` and `apple-touch-icon.png`    |
 | luminaire        | `apps/web/public/favicon.svg`                                              |
+| thesis           | `docs/public/favicon.svg`                                                  |
 
 When a new emblem form joins the helix, draw its favicon here too. External (`link`) projects get none.
 

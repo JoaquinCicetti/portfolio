@@ -267,5 +267,48 @@
     "tags": ["react", "redux", "2019"],
     "created": "2019-10-16",
     "enabled": false
+  },
+  {
+    "id": "thesis",
+    "name": "Engine Test Bench",
+    "blurb": "My engineering thesis: a combustion engine dynamometer, automated, with its acquisition app running against a simulated bench.",
+    "story": "My final project in electronic engineering, 2019: the automation of a combustion engine test bench. A board around a Freescale KL46Z read a load cell on the brake arm and a Hall sensor on the shaft, and a desktop app replaced the dial scale, the tachometer and the paper. In 2026 the app was rebuilt and now runs here against a simulated engine and eddy-current brake, next to the animated slides of the defence and the phone remote that drove them.",
+    "highlights": [
+      "The real acquisition app, wired to a simulated engine, brake and sensors in the browser",
+      "Records a test and draws the engine's torque and power curves",
+      "Slides driven from the examiners' phones through a socket.io relay"
+    ],
+    "stack": [
+      "TypeScript",
+      "Electron",
+      "React",
+      "Recharts",
+      "Zustand",
+      "socket.io",
+      "VitePress",
+      "Vitest"
+    ],
+    "color": "#4fb3a9",
+    "form": "gauge",
+    "kind": "static",
+    "url": "https://thesis.joaquincicetti.com.ar",
+    "repo": "https://github.com/JoaquinCicetti/thesis",
+    "sources": [
+      {
+        "label": "App",
+        "url": "https://github.com/JoaquinCicetti/thesis"
+      },
+      {
+        "label": "Slides",
+        "url": "https://github.com/JoaquinCicetti/thesis-presentation"
+      },
+      {
+        "label": "Remote",
+        "url": "https://github.com/JoaquinCicetti/thesis-remote-control"
+      }
+    ],
+    "tags": ["thesis", "electron", "simulator"],
+    "created": "2019-06-29",
+    "enabled": false
   }
 ]
