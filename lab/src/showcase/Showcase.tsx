@@ -19,6 +19,11 @@ function Projects({ projects }: { projects: ProjectView[] | null }) {
   if (projects === null || !CAN_RENDER_HELIX) {
     return <PlainList projects={projects} />
   }
+  if (projects.length === 0) {
+    return (
+      <p className="mx-auto max-w-3xl px-6 text-ink-muted">Nothing on show right now.</p>
+    )
+  }
   return (
     <SceneBoundary fallback={<PlainList projects={projects} />}>
       <HelixSection projects={projects} />
