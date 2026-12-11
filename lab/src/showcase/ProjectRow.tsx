@@ -2,13 +2,19 @@ import type { ProjectView } from '../../shared/types.ts'
 import { StatusDot } from '../ui/StatusDot.tsx'
 import { destinationOf } from './destination.ts'
 
-export function ProjectRow({ project }: { project: ProjectView }) {
+interface Props {
+  project: ProjectView
+  tabbable: boolean
+}
+
+export function ProjectRow({ project, tabbable }: Props) {
   return (
     <li>
       <a
         href={destinationOf(project)}
         target="_blank"
         rel="noreferrer"
+        tabIndex={tabbable ? undefined : -1}
         className="group grid grid-cols-[1fr_auto] gap-x-6 gap-y-2 py-8"
       >
         <h2 className="font-display text-3xl font-light tracking-tight transition-colors group-hover:text-accent-soft">

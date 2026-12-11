@@ -12,12 +12,20 @@ function SkeletonRow() {
   )
 }
 
-export function ProjectList({ projects }: { projects: ProjectView[] | null }) {
+interface Props {
+  projects: ProjectView[] | null
+  /** False when the list only backs up the helix for screen readers. */
+  tabbable?: boolean
+}
+
+export function ProjectList({ projects, tabbable = true }: Props) {
   return (
     <ol className="divide-y divide-line border-y border-line">
       {projects === null
         ? SKELETON_ROWS.map((key) => <SkeletonRow key={key} />)
-        : projects.map((project) => <ProjectRow key={project.id} project={project} />)}
+        : projects.map((project) => (
+            <ProjectRow key={project.id} project={project} tabbable={tabbable} />
+          ))}
     </ol>
   )
 }

@@ -13,6 +13,8 @@ export function HelixSection({ projects }: { projects: ProjectView[] }) {
   const sectionRef = useRef<HTMLElement>(null)
   const hasOpenedBefore = useRef(false)
   const lastRoom = useRef<ProjectView | null>(null)
+  const enterButton = useRef<HTMLButtonElement>(null)
+  const wasInside = useRef(false)
 
   const { progress, focused, scrollToIndex } = useHelixScroll(sectionRef, projects.length)
   const { selectedId, select, close } = useSelectedProject()
@@ -50,6 +52,14 @@ export function HelixSection({ projects }: { projects: ProjectView[] }) {
     hasOpenedBefore.current = true
   }, [])
 
+  useEffect(() => {
+    const justLeft = wasInside.current && !isInside
+    if (justLeft) {
+      enterButton.current?.focus({ preventScroll: true })
+    }
+    wasInside.current = isInside
+  }, [isInside])
+
   return (
     <>
       <section
@@ -74,6 +84,7 @@ export function HelixSection({ projects }: { projects: ProjectView[] }) {
                 position={focused + 1}
                 total={projects.length}
                 onEnter={select}
+                enterButton={enterButton}
               />
               <ProgressRail
                 projects={projects}
