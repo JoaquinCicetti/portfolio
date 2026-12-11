@@ -1,6 +1,5 @@
 export type PackageKind = 'qfp' | 'round' | 'dip' | 'plcc' | 'qfn'
 export type Side = 'north' | 'south' | 'east' | 'west'
-export type PadShape = 'strip' | 'ring'
 
 export interface PackageSpec {
   kind: PackageKind
@@ -9,7 +8,6 @@ export interface PackageSpec {
   legLength: number
   legsPerSide: number
   sides: Side[]
-  pad: PadShape
   emblemLift: number
   emblemScale: number
 }
@@ -25,7 +23,6 @@ const SPECS: Record<PackageKind, PackageSpec> = {
     legLength: 0.24,
     legsPerSide: 5,
     sides: ALL_SIDES,
-    pad: 'strip',
     emblemLift: 0.6,
     emblemScale: 0.64,
   },
@@ -36,7 +33,6 @@ const SPECS: Record<PackageKind, PackageSpec> = {
     legLength: 0.22,
     legsPerSide: 3,
     sides: ROWS,
-    pad: 'ring',
     emblemLift: 0.6,
     emblemScale: 0.64,
   },
@@ -47,7 +43,6 @@ const SPECS: Record<PackageKind, PackageSpec> = {
     legLength: 0.26,
     legsPerSide: 7,
     sides: ROWS,
-    pad: 'ring',
     emblemLift: 0.6,
     emblemScale: 0.64,
   },
@@ -58,7 +53,6 @@ const SPECS: Record<PackageKind, PackageSpec> = {
     legLength: 0.2,
     legsPerSide: 5,
     sides: ALL_SIDES,
-    pad: 'strip',
     emblemLift: 0.6,
     emblemScale: 0.62,
   },
@@ -69,7 +63,6 @@ const SPECS: Record<PackageKind, PackageSpec> = {
     legLength: 0.16,
     legsPerSide: 5,
     sides: ALL_SIDES,
-    pad: 'strip',
     emblemLift: 0.6,
     emblemScale: 0.62,
   },
