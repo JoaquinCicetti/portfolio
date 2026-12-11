@@ -1,23 +1,23 @@
 import { lazy, Suspense, useEffect, useRef, useState } from 'react'
 import type { ProjectView } from '../../shared/types.ts'
 import { FocusLabel } from './FocusLabel.tsx'
-import { loadHelixScene } from './loadHelixScene.ts'
+import { loadCircuitScene } from './loadCircuitScene.ts'
 import { ProgressRail } from './ProgressRail.tsx'
 import { MissingNotice } from './MissingNotice.tsx'
 import { REDUCED_MOTION } from './motion.ts'
 import { ProjectRoom } from './room/ProjectRoom.tsx'
 import { SceneLoading } from './SceneLoading.tsx'
-import { useHelixScroll } from './useHelixScroll.ts'
+import { useCircuitScroll } from './useCircuitScroll.ts'
 import { useScrollSteps } from './useScrollSteps.ts'
 import { isRoomAddress, useDeadRoomAddress } from './useDeadRoomAddress.ts'
 import { useSelectedProject } from './useSelectedProject.ts'
 
-const HelixScene = lazy(loadHelixScene)
+const CircuitScene = lazy(loadCircuitScene)
 
 const SEAM_CLASS =
   'pointer-events-none absolute inset-x-0 z-10 h-[30vh] from-paper to-transparent'
 
-export function HelixSection({ projects }: { projects: ProjectView[] }) {
+export function CircuitSection({ projects }: { projects: ProjectView[] }) {
   const sectionRef = useRef<HTMLElement>(null)
   const hasOpenedBefore = useRef(false)
   const lastRoom = useRef<ProjectView | null>(null)
@@ -25,7 +25,10 @@ export function HelixSection({ projects }: { projects: ProjectView[] }) {
   const wasInside = useRef(false)
   const [sceneReady, setSceneReady] = useState(false)
 
-  const { progress, focused, scrollToIndex } = useHelixScroll(sectionRef, projects.length)
+  const { progress, focused, scrollToIndex } = useCircuitScroll(
+    sectionRef,
+    projects.length,
+  )
   const { selectedId, select, close } = useSelectedProject()
   useScrollSteps(sectionRef, projects.length, scrollToIndex)
 
@@ -78,7 +81,7 @@ export function HelixSection({ projects }: { projects: ProjectView[] }) {
           {sceneReady ? null : <SceneLoading />}
           <div className={`scene absolute inset-0 ${sceneReady ? 'scene-ready' : ''}`}>
             <Suspense fallback={null}>
-              <HelixScene
+              <CircuitScene
                 projects={projects}
                 progress={progress}
                 selectedId={isInside ? selectedId : null}

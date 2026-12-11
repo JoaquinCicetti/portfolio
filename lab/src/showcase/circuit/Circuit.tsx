@@ -1,13 +1,14 @@
 import { useCallback, useMemo, useRef } from 'react'
+import type { RefObject } from 'react'
 import { useFrame, useThree } from '@react-three/fiber'
 import { MathUtils } from 'three'
 import type { Group, Object3D } from 'three'
 import { REDUCED_MOTION } from '../motion.ts'
-import { Backdrop } from '../helix/Backdrop.tsx'
-import { CameraRig } from '../helix/CameraRig.tsx'
-import { Dust } from '../helix/Dust.tsx'
-import type { HelixProps } from '../helix/Helix.tsx'
-import { ProjectShape } from '../helix/ProjectShape.tsx'
+import { Backdrop } from '../scene/Backdrop.tsx'
+import { CameraRig } from '../scene/CameraRig.tsx'
+import { Dust } from '../scene/Dust.tsx'
+import type { ProjectView } from '../../../shared/types.ts'
+import { ProjectShape } from '../scene/ProjectShape.tsx'
 import { Board } from './Board.tsx'
 import { chipX, chipY, emblemPosition, SPACING } from './layout.ts'
 import { buildNets } from './nets.ts'
@@ -26,7 +27,14 @@ const SWAY_ANGLE = 0.05
 const SWAY_SPEED = 0.2
 const SCROLL_STIFFNESS = 6
 
-export function Circuit({ projects, progress, selectedId, onSelect }: HelixProps) {
+export interface CircuitProps {
+  projects: ProjectView[]
+  progress: RefObject<number>
+  selectedId: string | null
+  onSelect: (id: string) => void
+}
+
+export function Circuit({ projects, progress, selectedId, onSelect }: CircuitProps) {
   const slide = useRef<Group>(null)
   const board = useRef<Group>(null)
   const eased = useRef(progress.current)

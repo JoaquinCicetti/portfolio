@@ -8,7 +8,7 @@ import { REDUCED_MOTION } from '../motion.ts'
 const BASE_FOV = 40
 const FOV_PUSH = 9
 const FIELD_OF_VIEW_TAN = Math.tan(MathUtils.degToRad(BASE_FOV / 2))
-const HELIX_WIDTH = 5.6
+const BOARD_WIDTH = 5.6
 const MIN_DISTANCE = 9
 const ENTER_SECONDS = 1.6
 const LEAVE_SECONDS = 1.1
@@ -26,8 +26,8 @@ interface Props {
 }
 
 function orbitDistance(aspect: number) {
-  const fitsHelix = HELIX_WIDTH / (2 * FIELD_OF_VIEW_TAN * aspect)
-  return Math.max(MIN_DISTANCE, fitsHelix)
+  const fitsBoard = BOARD_WIDTH / (2 * FIELD_OF_VIEW_TAN * aspect)
+  return Math.max(MIN_DISTANCE, fitsBoard)
 }
 
 function easeInOutCubic(value: number) {

@@ -6,7 +6,10 @@ function travelOf(section: HTMLElement) {
   return section.offsetHeight - window.innerHeight
 }
 
-export function useHelixScroll(sectionRef: RefObject<HTMLElement | null>, count: number) {
+export function useCircuitScroll(
+  sectionRef: RefObject<HTMLElement | null>,
+  count: number,
+) {
   const progress = useRef(0)
   const [focused, setFocused] = useState(0)
   const lastIndex = Math.max(count - 1, 0)

@@ -15,7 +15,7 @@ export class SceneBoundary extends Component<Props, { failed: boolean }> {
   }
 
   componentDidCatch(error: unknown) {
-    console.error('[lab] the helix failed, showing the plain list', error)
+    console.error('[lab] the circuit scene failed, showing the plain list', error)
     this.props.onFail()
   }
 

@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import type { ProjectView } from '../../shared/types.ts'
-import { HelixSection } from './HelixSection.tsx'
-import { loadHelixScene } from './loadHelixScene.ts'
+import { CircuitSection } from './CircuitSection.tsx'
+import { loadCircuitScene } from './loadCircuitScene.ts'
 import { MissingNotice } from './MissingNotice.tsx'
 import { ProjectList } from './ProjectList.tsx'
 import { SceneBoundary } from './SceneBoundary.tsx'
@@ -12,13 +12,13 @@ import { useProjects } from './useProjects.ts'
 import { isRoomAddress, useDeadRoomAddress } from './useDeadRoomAddress.ts'
 import { hasWebGL } from './webgl.ts'
 
-const CAN_RENDER_HELIX = hasWebGL()
+const CAN_RENDER_SCENE = hasWebGL()
 
-if (CAN_RENDER_HELIX) {
-  void loadHelixScene()
+if (CAN_RENDER_SCENE) {
+  void loadCircuitScene()
 }
 
-function HelixPlaceholder() {
+function ScenePlaceholder() {
   return (
     <div className="relative h-screen">
       <SceneLoading />
@@ -51,18 +51,18 @@ interface ProjectsProps {
 }
 
 function Projects({ projects, onSceneFail }: ProjectsProps) {
-  if (!CAN_RENDER_HELIX) {
+  if (!CAN_RENDER_SCENE) {
     return <PlainProjects projects={projects} />
   }
   if (projects === null) {
-    return <HelixPlaceholder />
+    return <ScenePlaceholder />
   }
   if (projects.length === 0) {
     return <p className="px-6 text-ink-muted sm:px-14">Nothing on show right now.</p>
   }
   return (
     <SceneBoundary fallback={<PlainProjects projects={projects} />} onFail={onSceneFail}>
-      <HelixSection projects={projects} />
+      <CircuitSection projects={projects} />
       <div className="sr-only">
         <ProjectList projects={projects} tabbable={false} />
       </div>
@@ -74,11 +74,11 @@ export function Showcase() {
   const { projects, failed } = useProjects()
   const hasProjects = projects !== null && projects.length > 0
   const [sceneFailed, setSceneFailed] = useState(false)
-  const showsHelix = CAN_RENDER_HELIX && hasProjects && !failed && !sceneFailed
+  const showsScene = CAN_RENDER_SCENE && hasProjects && !failed && !sceneFailed
 
   return (
     <main>
-      <SiteHeader showsScrollHint={showsHelix} />
+      <SiteHeader showsScrollHint={showsScene} />
 
       {failed ? (
         <p className="px-6 text-ink-muted sm:px-14">Couldn’t load projects right now.</p>
