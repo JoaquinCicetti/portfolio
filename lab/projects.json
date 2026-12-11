@@ -132,5 +132,25 @@
     "tags": ["typescript", "socket.io", "esp8266"],
     "created": "2020-04-05",
     "enabled": false
+  },
+  {
+    "id": "luminaire",
+    "name": "Luminaire",
+    "blurb": "A local control desk for Tuya lights and smart plugs, with its real core running on simulated devices in the browser.",
+    "story": "Luminaire is a control desk for Tuya lights and smart plugs that talks to them over the local network, with no cloud at runtime. It has scenes, animated effects, schedules that follow the clock or the sun, and an energy page for metering plugs. The demo runs the same core in a browser tab against simulated devices that speak the same raw data points as the hardware, so nothing here touches a real lamp.",
+    "highlights": [
+      "One core behind a driver interface: tuyapi on the server, a simulator in the browser",
+      "Effects, schedules by clock or by sunrise and sunset, and energy history from metering plugs",
+      "Live updates over server-sent events, and a command palette"
+    ],
+    "stack": ["TypeScript", "React", "Express", "tuyapi", "zod", "Vite", "Vitest"],
+    "color": "#f2b84b",
+    "form": "bulb",
+    "kind": "static",
+    "url": "https://luminaire.joaquincicetti.com.ar",
+    "repo": "https://github.com/JoaquinCicetti/luminaire",
+    "tags": ["smart home", "tuya", "simulator"],
+    "created": "2026-07-04",
+    "enabled": false
   }
 ]
