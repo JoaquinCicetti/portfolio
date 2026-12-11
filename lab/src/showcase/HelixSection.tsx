@@ -4,6 +4,7 @@ import { FocusLabel } from './FocusLabel.tsx'
 import { ProgressRail } from './ProgressRail.tsx'
 import { REDUCED_MOTION } from './motion.ts'
 import { ProjectRoom } from './room/ProjectRoom.tsx'
+import { SceneLoading } from './SceneLoading.tsx'
 import { useHelixScroll } from './useHelixScroll.ts'
 import { forgetRoomAddress, useSelectedProject } from './useSelectedProject.ts'
 
@@ -69,7 +70,7 @@ export function HelixSection({ projects }: { projects: ProjectView[] }) {
         style={{ height: `${projects.length * 100}vh` }}
       >
         <div className="sticky top-0 h-screen overflow-hidden">
-          <Suspense fallback={null}>
+          <Suspense fallback={<SceneLoading />}>
             <HelixScene
               projects={projects}
               progress={progress}
