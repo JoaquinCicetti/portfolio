@@ -1,7 +1,10 @@
 import { Canvas } from '@react-three/fiber'
 import { Circuit } from '../circuit/Circuit.tsx'
 import type { CircuitProps } from '../circuit/Circuit.tsx'
+import { silenceFiberClockWarning } from './fiberClockWarning.ts'
 import { FrameDriver } from './FrameDriver.tsx'
+
+silenceFiberClockWarning()
 
 const PAPER = '#0e1116'
 const CAMERA = { fov: 40, near: 0.05, far: 80, position: [0, 0, 9] as const }
