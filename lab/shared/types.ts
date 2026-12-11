@@ -14,6 +14,11 @@ export type ProjectForm =
   | 'gauge'
   | 'crystal'
 
+export interface ProjectSource {
+  label: string
+  url: string
+}
+
 export interface Project {
   id: string
   name: string
@@ -29,6 +34,8 @@ export interface Project {
   kind: ProjectKind
   url: string
   repo?: string
+  /** Extra source links for a project split across repositories. */
+  sources?: ProjectSource[]
   coolifyUuid?: string
   tags: string[]
   /** First commit, YYYY-MM-DD. The showcase lists newest first. */
