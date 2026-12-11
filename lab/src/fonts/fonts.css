@@ -1,0 +1,11 @@
+@font-face {
+  font-family: 'Dashford';
+  src: url('./dashford-demo.otf') format('opentype');
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Beachday';
+  src: url('./beachday.otf') format('opentype');
+  font-display: swap;
+}
