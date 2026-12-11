@@ -10,6 +10,7 @@ import { useRoomSettled } from './room/useRoomSettled.ts'
 import { SceneLoading } from './SceneLoading.tsx'
 import { useCircuitScroll } from './useCircuitScroll.ts'
 import { isRoomAddress, useDeadRoomAddress } from './useDeadRoomAddress.ts'
+import { useSceneStart } from './useSceneStart.ts'
 import { useSelectedProject } from './useSelectedProject.ts'
 import { useStageInView } from './useStageInView.ts'
 
@@ -42,6 +43,7 @@ export function CircuitSection({ projects }: { projects: ProjectView[] }) {
   const roomProject = lastRoom.current ?? focusedProject
 
   const deadAddress = useDeadRoomAddress(isRoomAddress() && !isInside)
+  const sceneStarted = useSceneStart(isRoomAddress())
   const stageInView = useStageInView(sectionRef)
   const roomSettled = useRoomSettled(isInside)
   const isWatched = stageInView && !roomSettled
@@ -84,14 +86,16 @@ export function CircuitSection({ projects }: { projects: ProjectView[] }) {
           {sceneReady ? null : <SceneLoading />}
           <div className={`scene absolute inset-0 ${sceneReady ? 'scene-ready' : ''}`}>
             <Suspense fallback={null}>
-              <CircuitScene
-                projects={projects}
-                progress={progress}
-                selectedId={isInside ? selectedId : null}
-                onSelect={select}
-                active={isWatched}
-                onReady={() => setSceneReady(true)}
-              />
+              {sceneStarted ? (
+                <CircuitScene
+                  projects={projects}
+                  progress={progress}
+                  selectedId={isInside ? selectedId : null}
+                  onSelect={select}
+                  active={isWatched}
+                  onReady={() => setSceneReady(true)}
+                />
+              ) : null}
             </Suspense>
           </div>
           {focusedProject && !isInside ? (
