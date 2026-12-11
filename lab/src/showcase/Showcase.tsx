@@ -6,6 +6,8 @@ import { MissingNotice } from './MissingNotice.tsx'
 import { ProjectList } from './ProjectList.tsx'
 import { SceneBoundary } from './SceneBoundary.tsx'
 import { SceneLoading } from './SceneLoading.tsx'
+import { SiteFooter } from './site/SiteFooter.tsx'
+import { SiteHeader } from './site/SiteHeader.tsx'
 import { useProjects } from './useProjects.ts'
 import { isRoomAddress, useDeadRoomAddress } from './useDeadRoomAddress.ts'
 import { hasWebGL } from './webgl.ts'
@@ -26,7 +28,7 @@ function HelixPlaceholder() {
 
 function PlainList({ projects }: { projects: ProjectView[] | null }) {
   return (
-    <div className="mx-auto max-w-3xl px-6">
+    <div className="max-w-3xl px-6 sm:px-14">
       <ProjectList projects={projects} />
     </div>
   )
@@ -56,9 +58,7 @@ function Projects({ projects, onSceneFail }: ProjectsProps) {
     return <HelixPlaceholder />
   }
   if (projects.length === 0) {
-    return (
-      <p className="mx-auto max-w-3xl px-6 text-ink-muted">Nothing on show right now.</p>
-    )
+    return <p className="px-6 text-ink-muted sm:px-14">Nothing on show right now.</p>
   }
   return (
     <SceneBoundary fallback={<PlainProjects projects={projects} />} onFail={onSceneFail}>
@@ -78,36 +78,15 @@ export function Showcase() {
 
   return (
     <main>
-      <header className="mx-auto flex min-h-[62vh] max-w-3xl flex-col justify-end px-6 pb-16 pt-24">
-        <p className="font-script text-4xl text-accent-soft">Lab</p>
-        <h1 className="mt-2 font-display text-6xl leading-none sm:text-8xl">
-          Joaquín Cicetti
-        </h1>
-        <p className="mt-6 max-w-xl text-lg leading-relaxed text-ink-muted">
-          Things I build, running on a small cloud I also built — one ARM box, a lot of
-          Docker, and Cloudflare in front.
-        </p>
-        {showsHelix ? (
-          <p className="mt-10 font-mono text-xs uppercase tracking-[0.2em] text-ink-muted">
-            Scroll the strand ↓
-          </p>
-        ) : null}
-      </header>
+      <SiteHeader showsScrollHint={showsHelix} />
 
       {failed ? (
-        <p className="mx-auto max-w-3xl px-6 text-ink-muted">
-          Couldn’t load projects right now.
-        </p>
+        <p className="px-6 text-ink-muted sm:px-14">Couldn’t load projects right now.</p>
       ) : (
         <Projects projects={projects} onSceneFail={() => setSceneFailed(true)} />
       )}
 
-      <footer className="mx-auto flex max-w-3xl justify-between px-6 py-16 font-mono text-xs text-ink-muted">
-        <span>Oracle Ampere A1 · Coolify · OpenTofu</span>
-        <a href="https://github.com/JoaquinCicetti" className="hover:text-ink">
-          github ↗
-        </a>
-      </footer>
+      <SiteFooter />
     </main>
   )
 }

@@ -48,6 +48,16 @@ body {
   animation: rise 0.5s ease-out both;
 }
 
+@keyframes draw {
+  from {
+    stroke-dashoffset: 1;
+  }
+}
+.draw {
+  stroke-dasharray: 1;
+  animation: draw 1.4s ease-in-out both;
+}
+
 @keyframes travel {
   from {
     stroke-dashoffset: 1.2;
@@ -59,6 +69,32 @@ body {
 .travel {
   stroke-dasharray: 0.2 1;
   animation: travel 3s linear infinite;
+}
+
+@keyframes pop {
+  from {
+    opacity: 0;
+    transform: scale(0.4);
+  }
+}
+.pop {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: pop 0.6s ease-out both;
+}
+
+@keyframes drift {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(3px);
+  }
+}
+.drift {
+  display: inline-block;
+  animation: drift 3.2s ease-in-out infinite;
 }
 
 .scene {
@@ -82,7 +118,10 @@ body {
 @media (prefers-reduced-motion: reduce) {
   .breathe,
   .rise,
-  .travel {
+  .draw,
+  .travel,
+  .pop,
+  .drift {
     animation: none;
   }
   .scene,
