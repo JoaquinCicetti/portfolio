@@ -1,6 +1,7 @@
-import { lazy, Suspense, useEffect, useRef } from 'react'
+import { lazy, Suspense, useEffect, useRef, useState } from 'react'
 import type { ProjectView } from '../../shared/types.ts'
 import { FocusLabel } from './FocusLabel.tsx'
+import { loadHelixScene } from './loadHelixScene.ts'
 import { ProgressRail } from './ProgressRail.tsx'
 import { MissingNotice } from './MissingNotice.tsx'
 import { REDUCED_MOTION } from './motion.ts'
@@ -10,7 +11,7 @@ import { useHelixScroll } from './useHelixScroll.ts'
 import { isRoomAddress, useDeadRoomAddress } from './useDeadRoomAddress.ts'
 import { useSelectedProject } from './useSelectedProject.ts'
 
-const HelixScene = lazy(() => import('./helix/HelixScene.tsx'))
+const HelixScene = lazy(loadHelixScene)
 
 export function HelixSection({ projects }: { projects: ProjectView[] }) {
   const sectionRef = useRef<HTMLElement>(null)
@@ -18,6 +19,7 @@ export function HelixSection({ projects }: { projects: ProjectView[] }) {
   const lastRoom = useRef<ProjectView | null>(null)
   const enterButton = useRef<HTMLButtonElement>(null)
   const wasInside = useRef(false)
+  const [sceneReady, setSceneReady] = useState(false)
 
   const { progress, focused, scrollToIndex } = useHelixScroll(sectionRef, projects.length)
   const { selectedId, select, close } = useSelectedProject()
@@ -67,14 +69,18 @@ export function HelixSection({ projects }: { projects: ProjectView[] }) {
         style={{ height: `${projects.length * 100}vh` }}
       >
         <div className="sticky top-0 h-screen overflow-hidden">
-          <Suspense fallback={<SceneLoading />}>
-            <HelixScene
-              projects={projects}
-              progress={progress}
-              selectedId={isInside ? selectedId : null}
-              onSelect={select}
-            />
-          </Suspense>
+          {sceneReady ? null : <SceneLoading />}
+          <div className={`scene absolute inset-0 ${sceneReady ? 'scene-ready' : ''}`}>
+            <Suspense fallback={null}>
+              <HelixScene
+                projects={projects}
+                progress={progress}
+                selectedId={isInside ? selectedId : null}
+                onSelect={select}
+                onReady={() => setSceneReady(true)}
+              />
+            </Suspense>
+          </div>
           {focusedProject && !isInside ? (
             <>
               <FocusLabel
