@@ -33,6 +33,14 @@ export function useSelectedProject() {
   const [selectedId, setSelectedId] = useState(idFromLocation)
 
   useEffect(() => {
+    const browserDefault = history.scrollRestoration
+    history.scrollRestoration = 'manual'
+    return () => {
+      history.scrollRestoration = browserDefault
+    }
+  }, [])
+
+  useEffect(() => {
     const syncWithLocation = () => setSelectedId(idFromLocation())
     window.addEventListener('popstate', syncWithLocation)
     return () => window.removeEventListener('popstate', syncWithLocation)
