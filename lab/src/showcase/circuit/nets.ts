@@ -12,6 +12,7 @@ import {
 } from './layout.ts'
 import { between, seeded } from './random.ts'
 import { decorNets } from './decor.ts'
+import { escapeNets } from './escapes.ts'
 import { hasSide, packageOf } from './packages.ts'
 import { net } from './net.ts'
 import type { Net } from './net.ts'
@@ -135,11 +136,11 @@ export function buildNets(count: number): Net[] {
   if (count === 0) {
     return []
   }
-  return [
+  const routed = [
     ...busNets(count),
     ...leadNets(count),
     ...skipNets(count),
     ...stubNets(count),
-    ...decorNets(count),
   ]
+  return [...routed, ...escapeNets(count, routed), ...decorNets(count)]
 }

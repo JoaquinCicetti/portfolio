@@ -4,6 +4,8 @@ import { GlassMaterial } from '../../scene/emblems/GlassMaterial.tsx'
 import type { PackageSpec } from '../packages.ts'
 
 export const SHELL_HEIGHT = 1.2
+export const BASE_HEIGHT = 0.07
+const BASE_COLOR = '#151a22'
 
 export function Shell({ spec, color }: { spec: PackageSpec; color: string }) {
   const size: [number, number, number] = [
@@ -15,13 +17,19 @@ export function Shell({ spec, color }: { spec: PackageSpec; color: string }) {
   const edges = useMemo(() => new EdgesGeometry(box), [box])
 
   return (
-    <group position={[0, 0, SHELL_HEIGHT / 2]}>
-      <mesh geometry={box}>
-        <GlassMaterial color={color} opacity={0.08} glow={0.2} />
+    <>
+      <mesh position={[0, 0, BASE_HEIGHT / 2]}>
+        <boxGeometry args={[size[0], size[1], BASE_HEIGHT]} />
+        <meshStandardMaterial color={BASE_COLOR} roughness={0.55} />
       </mesh>
-      <lineSegments geometry={edges}>
-        <lineBasicMaterial color={color} transparent opacity={0.75} />
-      </lineSegments>
-    </group>
+      <group position={[0, 0, SHELL_HEIGHT / 2]}>
+        <mesh geometry={box}>
+          <GlassMaterial color={color} opacity={0.08} glow={0.2} />
+        </mesh>
+        <lineSegments geometry={edges}>
+          <lineBasicMaterial color={color} transparent opacity={0.75} />
+        </lineSegments>
+      </group>
+    </>
   )
 }
