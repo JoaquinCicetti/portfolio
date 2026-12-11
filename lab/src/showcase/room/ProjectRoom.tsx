@@ -76,7 +76,7 @@ export function ProjectRoom({ project, open, onClose }: Props) {
               rel="noreferrer"
               className={LINK_CLASS}
             >
-              Open site ↗
+              {project.urlLabel ?? 'Open site'} ↗
             </a>
             {sourceLinksOf(project).map((source) => (
               <a
