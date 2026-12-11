@@ -84,3 +84,7 @@ export function packageOf(index: number) {
 export function hasSide(spec: PackageSpec, side: Side) {
   return spec.sides.includes(side)
 }
+
+export function slotReach(spec: PackageSpec) {
+  return Math.floor((spec.legsPerSide - 1) / 2)
+}

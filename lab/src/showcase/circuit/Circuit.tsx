@@ -14,6 +14,7 @@ import { chipX, chipY, emblemPosition, SPACING } from './layout.ts'
 import { buildNets } from './nets.ts'
 import { Package } from './package/Package.tsx'
 import { packageOf } from './packages.ts'
+import { Parts } from './Parts.tsx'
 import { Pulses } from './Pulses.tsx'
 import { Traces } from './Traces.tsx'
 
@@ -88,6 +89,7 @@ export function Circuit({ projects, progress, selectedId, onSelect }: CircuitPro
           <group ref={slide}>
             <Board projectCount={count} />
             <Traces nets={nets} />
+            <Parts nets={nets} />
             <Pulses nets={nets} />
             {projects.map((project, index) => (
               <Package
