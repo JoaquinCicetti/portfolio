@@ -24,7 +24,8 @@ export function staticRoutes() {
     try {
       await publishSite(project.id, limitBytes(body, MAX_ARCHIVE_BYTES))
     } catch (error) {
-      return c.json({ error: (error as Error).message }, 400)
+      console.error('[lab] publish failed', project.id, error)
+      return c.json({ error: 'the archive could not be published' }, 400)
     }
     return c.json({ ok: true, site: project.url })
   })
