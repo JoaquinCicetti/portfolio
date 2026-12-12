@@ -1,6 +1,6 @@
 # Security hardening
 
-What the December 2026 security review changed, where each change lives and how to check it. The reasons are in ADR-0016, ADR-0017 and ADR-0018.
+What the December 2026 security review changed, where each change lives and how to check it. The reasons are in ADR-0016 to ADR-0019.
 
 ## Admin panel
 
@@ -26,6 +26,22 @@ What the December 2026 security review changed, where each change lives and how 
 | 8   | Dependency updates         | `.github/dependabot.yml`                         | Weekly npm pull requests for the lab; monthly for OpenTofu, GitHub Actions and Docker. |
 | 9   | Authenticated origin pulls | `infra/origin-pull.tf`, `infra/origin-pull/`     | Traefik refuses a TLS handshake without this zone's client certificate.                |
 | 10  | Encrypted state            | `infra/versions.tf`, `infra/state-passphrase.sh` | The state and plan files are unreadable without the passphrase.                        |
+
+## Second review
+
+| #   | Change                         | Where                                         | Behaviour                                                                        |
+| --- | ------------------------------ | --------------------------------------------- | -------------------------------------------------------------------------------- |
+| 11  | Backup key limited to a bucket | `infra/backup-user.tf`                        | The key on the VM belongs to `lab-backup` and only reaches the `backups` bucket. |
+| 12  | Extracted archive budget       | `lab/server/static-sites.ts`                  | A site archive is refused above 500 MB or 20,000 entries once extracted.         |
+| 13  | Token per deploy target        | `lab/server/deploy-auth.ts`, `infra/coolify/` | A token publishes or deploys one target only.                                    |
+| 14  | Unprivileged server            | `lab/Dockerfile`, `lab/docker-entrypoint.sh`  | The lab's server runs as `node`, not root.                                       |
+| 15  | TLS 1.2 minimum                | `infra/cloudflare.tf`                         | Cloudflare refuses older TLS versions.                                           |
+| 16  | Pinned workflow actions        | `.github/workflows/deploy.yml`                | Actions are referenced by commit, with the tag in a comment.                     |
+| 17  | Host-only admin cookie         | `lab/server/auth.ts`                          | The cookie is `__Host-lab_admin` in production, so a subdomain cannot set it.    |
+| 18  | Generic publish error          | `lab/server/routes/static.ts`                 | A failed publish answers a fixed message; the detail is logged.                  |
+| 19  | Encoded deployment id          | `lab/server/coolify/http.ts`                  | The id from the URL is encoded before it reaches Coolify.                        |
+
+Two more changes live in the repository's GitHub settings, not in code: `main` only takes pull requests, and Dependabot security updates are on.
 
 ## How to check
 

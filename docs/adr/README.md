@@ -22,3 +22,4 @@ One file per decision: context, decision, consequences. Never edit an accepted A
 | [0016](0016-origin-requires-the-zone-certificate.md)       | The origin requires this zone's client certificate                |
 | [0017](0017-admin-sessions-live-on-the-server.md)          | Admin sessions live on the server, behind a login limit           |
 | [0018](0018-encrypt-the-opentofu-state.md)                 | The OpenTofu state is encrypted with a passphrase                 |
+| [0019](0019-deploy-tokens-and-backup-key-are-scoped.md)    | Deploy tokens and the backup key are scoped to one job            |
