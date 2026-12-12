@@ -52,5 +52,4 @@ The content security policy was checked in a browser against the production buil
 
 ## Still open
 
-- State files written before the encryption (`infra/terraform.tfstate.backup` and the timestamped backups) still hold the keys in plain text until they are deleted.
 - The Origin CA key is also part of the instance user-data.
