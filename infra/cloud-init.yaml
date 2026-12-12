@@ -17,6 +17,20 @@ write_files:
             defaultCertificate:
               certFile: /traefik/certs/origin.pem
               keyFile: /traefik/certs/origin.key
+  - path: /data/coolify/proxy/certs/origin-pull-ca.pem
+    permissions: "0644"
+    content: |
+      ${indent(6, origin_pull_ca)}
+  - path: /data/coolify/proxy/dynamic/origin-pull.yaml
+    permissions: "0644"
+    content: |
+      tls:
+        options:
+          default:
+            clientAuth:
+              caFiles:
+                - /traefik/certs/origin-pull-ca.pem
+              clientAuthType: RequireAndVerifyClientCert
   - path: /etc/ssh/sshd_config.d/10-lab.conf
     content: |
       PasswordAuthentication no
