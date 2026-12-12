@@ -3,7 +3,8 @@ import type { Context, Next } from 'hono'
 import { deleteCookie, getCookie, setCookie } from 'hono/cookie'
 import { matchesSecret } from './secrets.ts'
 
-const COOKIE = 'lab_admin'
+const isProduction = process.env.NODE_ENV === 'production'
+const COOKIE = isProduction ? '__Host-lab_admin' : 'lab_admin'
 const SESSION_MS = 12 * 3600 * 1000
 /** Admin routes only answer requests that carry this header: a page on another origin cannot send it without a CORS preflight, which nothing here grants. */
 const APP_HEADER = 'X-Requested-With'
@@ -37,7 +38,7 @@ export function startSession(c: Context): void {
   sessions.set(token, Date.now() + SESSION_MS)
   setCookie(c, COOKIE, token, {
     httpOnly: true,
-    secure: process.env.NODE_ENV === 'production',
+    secure: isProduction,
     sameSite: 'Strict',
     path: '/',
     maxAge: SESSION_MS / 1000,
@@ -49,7 +50,7 @@ export function endSession(c: Context): void {
   if (token) {
     sessions.delete(token)
   }
-  deleteCookie(c, COOKIE, { path: '/' })
+  deleteCookie(c, COOKIE, { path: '/', secure: isProduction })
 }
 
 export function isAdmin(c: Context): boolean {
