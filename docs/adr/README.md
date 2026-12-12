@@ -19,3 +19,4 @@ One file per decision: context, decision, consequences. Never edit an accepted A
 | [0013](0013-ground-control-reads-the-host-from-the-lab.md) | Ground control reads the host from inside the lab container       |
 | [0014](0014-filter-the-fiber-clock-warning.md)             | The scene filters one three.js warning and precompiles shaders    |
 | [0015](0015-register-only-used-three-classes.md)           | The scene registers only the three.js classes it uses             |
+| [0016](0016-origin-requires-the-zone-certificate.md)       | The origin requires this zone's client certificate                |
