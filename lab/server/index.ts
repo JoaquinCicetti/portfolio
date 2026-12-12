@@ -1,5 +1,8 @@
 import { serve } from '@hono/node-server'
 import { Hono } from 'hono'
+import { HTTPException } from 'hono/http-exception'
+import { secureHeaders } from 'hono/secure-headers'
+import { requireAppHeader } from './auth.ts'
 import { createCoolify } from './coolify/index.ts'
 import { loadRegistry } from './registry.ts'
 import { adminRoutes } from './routes/admin.ts'
@@ -20,15 +23,38 @@ const status = createStatusService(coolify)
 const vitals = createVitals(coolify)
 
 const app = new Hono()
-app.route('/api', publicRoutes(coolify, status))
+app.use(
+  secureHeaders({
+    xFrameOptions: 'DENY',
+    strictTransportSecurity: 'max-age=31536000; includeSubDomains',
+    contentSecurityPolicy: {
+      defaultSrc: ["'self'"],
+      scriptSrc: ["'self'"],
+      styleSrc: ["'self'", "'unsafe-inline'"],
+      imgSrc: ["'self'", 'data:', 'blob:'],
+      fontSrc: ["'self'", 'data:'],
+      connectSrc: ["'self'"],
+      workerSrc: ["'self'", 'blob:'],
+      objectSrc: ["'none'"],
+      baseUri: ["'self'"],
+      formAction: ["'self'"],
+      frameAncestors: ["'none'"],
+    },
+  }),
+)
+app.use('/api/admin/*', requireAppHeader)
+app.route('/api', publicRoutes(status))
 app.route('/api', sessionRoutes())
 app.route('/api/static', staticRoutes())
 app.route('/api/deploy', deployRoutes(coolify))
 app.route('/api/admin', adminRoutes(coolify, status, vitals))
 
 app.onError((error, c) => {
+  if (error instanceof HTTPException) {
+    return error.getResponse()
+  }
   console.error('[lab]', error)
-  return c.json({ error: error.message }, 502)
+  return c.json({ error: 'something went wrong' }, 502)
 })
 
 if (isProduction) {
