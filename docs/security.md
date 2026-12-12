@@ -47,7 +47,8 @@ curl -sk --resolve $D:443:127.0.0.1 https://$D/api/health
 
 It fails during the handshake. `infra/origin-pull/origin-pull.sh probe` checks the Cloudflare side.
 
+The content security policy was checked in a browser against the production build: the showcase, the scene and the admin load with no blocked request. Cloudflare injects no script into the pages today; turning on Web Analytics or Rocket Loader would need a new entry in the policy.
+
 ## Still open
 
 - The Origin CA key and the two origin-pull keys are stored in the OpenTofu state, which is a plain file. Encrypting the state needs a passphrase kept outside the repo.
-- The content security policy has not been checked in a browser against scripts Cloudflare may inject.
