@@ -13,8 +13,13 @@
 ```sh
 cd infra
 cp terraform.tfvars.example terraform.tfvars   # fill in
+. ./state-passphrase.sh
 tofu init
 tofu apply
+```
+The state is encrypted (ADR-0018). `state-passphrase.sh` reads the passphrase from the macOS Keychain; run it in every shell before `tofu`. On a new machine, store the passphrase first:
+```sh
+security add-generic-password -a "$USER" -s lab-tofu-state -w
 ```
 `Out of host capacity` on the A1 instance is normal in busy regions. Bump `availability_domain_index`, or simply re-run `tofu apply` later.
 
@@ -39,7 +44,7 @@ export AWS_ACCESS_KEY_ID=$(tofu output -raw s3_access_key_id)
 export AWS_SECRET_ACCESS_KEY=$(tofu output -raw s3_secret_access_key)
 tofu init -migrate-state
 ```
-Note: the Origin CA private key is part of the state and the instance user-data. Keep the state private.
+Note: the Origin CA private key is also part of the instance user-data.
 
 ## 2. Coolify (first login)
 cloud-init installs Coolify in about 5 minutes after the VM boots (`ssh ubuntu@<ip> 'sudo tail -f /var/log/cloud-init-output.log'`).
