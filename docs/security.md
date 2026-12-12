@@ -1,6 +1,6 @@
 # Security hardening
 
-What the December 2026 security review changed, where each change lives and how to check it. The reasons are in ADR-0016 and ADR-0017.
+What the December 2026 security review changed, where each change lives and how to check it. The reasons are in ADR-0016, ADR-0017 and ADR-0018.
 
 ## Admin panel
 
@@ -21,10 +21,11 @@ What the December 2026 security review changed, where each change lives and how 
 
 ## Infrastructure
 
-| #   | Change                     | Where                                        | Behaviour                                                                              |
-| --- | -------------------------- | -------------------------------------------- | -------------------------------------------------------------------------------------- |
-| 8   | Dependency updates         | `.github/dependabot.yml`                     | Weekly npm pull requests for the lab; monthly for OpenTofu, GitHub Actions and Docker. |
-| 9   | Authenticated origin pulls | `infra/origin-pull.tf`, `infra/origin-pull/` | Traefik refuses a TLS handshake without this zone's client certificate.                |
+| #   | Change                     | Where                                            | Behaviour                                                                              |
+| --- | -------------------------- | ------------------------------------------------ | -------------------------------------------------------------------------------------- |
+| 8   | Dependency updates         | `.github/dependabot.yml`                         | Weekly npm pull requests for the lab; monthly for OpenTofu, GitHub Actions and Docker. |
+| 9   | Authenticated origin pulls | `infra/origin-pull.tf`, `infra/origin-pull/`     | Traefik refuses a TLS handshake without this zone's client certificate.                |
+| 10  | Encrypted state            | `infra/versions.tf`, `infra/state-passphrase.sh` | The state and plan files are unreadable without the passphrase.                        |
 
 ## How to check
 
@@ -51,4 +52,5 @@ The content security policy was checked in a browser against the production buil
 
 ## Still open
 
-- The Origin CA key and the two origin-pull keys are stored in the OpenTofu state, which is a plain file. Encrypting the state needs a passphrase kept outside the repo.
+- State files written before the encryption (`infra/terraform.tfstate.backup` and the timestamped backups) still hold the keys in plain text until they are deleted.
+- The Origin CA key is also part of the instance user-data.
