@@ -4,6 +4,7 @@ set -euo pipefail
 
 HERE="$(cd "$(dirname "$0")" && pwd)"
 cd "$HERE/.."
+. ./state-passphrase.sh
 HOST="ubuntu@$(tofu output -raw public_ip)"
 
 rclone_env() {
