@@ -37,8 +37,9 @@ resource "oci_core_instance" "lab" {
   metadata = {
     ssh_authorized_keys = file(pathexpand(var.ssh_public_key_path))
     user_data = base64encode(templatefile("${path.module}/cloud-init.yaml", {
-      origin_cert = cloudflare_origin_ca_certificate.lab.certificate
-      origin_key  = tls_private_key.origin.private_key_pem
+      origin_cert    = cloudflare_origin_ca_certificate.lab.certificate
+      origin_key     = tls_private_key.origin.private_key_pem
+      origin_pull_ca = tls_self_signed_cert.origin_pull_ca.cert_pem
     }))
   }
 
