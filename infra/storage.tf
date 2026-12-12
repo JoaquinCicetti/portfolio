@@ -35,7 +35,7 @@ resource "oci_objectstorage_object_lifecycle_policy" "backups" {
 }
 
 resource "oci_identity_customer_secret_key" "s3" {
-  user_id      = var.user_ocid
+  user_id      = oci_identity_user.backup.id
   display_name = "lab-s3"
 }
 
