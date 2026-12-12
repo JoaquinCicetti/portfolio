@@ -37,13 +37,17 @@ jobs:
     runs-on: ubuntu-latest
     strategy:
       matrix:
-        app: [lab, static-host]
+        include:
+          - app: lab
+            token: LAB_DEPLOY_TOKEN
+          - app: static-host
+            token: STATIC_HOST_DEPLOY_TOKEN
     steps:
       - name: Deploy ${{ matrix.app }}
         if: needs.changes.outputs[matrix.app] == 'true' || github.event_name == 'workflow_dispatch'
         env:
-          LAB_DEPLOY_TOKEN: ${{ secrets.LAB_DEPLOY_TOKEN }}
+          DEPLOY_TOKEN: ${{ secrets[matrix.token] }}
         run: |
           curl --fail-with-body -X POST \
-            -H "Authorization: Bearer $LAB_DEPLOY_TOKEN" \
+            -H "Authorization: Bearer $DEPLOY_TOKEN" \
             https://joaquincicetti.com.ar/api/deploy/${{ matrix.app }}

@@ -1,5 +1,5 @@
 import { Hono } from 'hono'
-import { requireDeployToken } from '../deploy-auth.ts'
+import { requireDeployTokenFor } from '../deploy-auth.ts'
 import { getProject } from '../registry.ts'
 import { publishSite } from '../static-sites.ts'
 import { limitBytes } from '../streams.ts'
@@ -8,7 +8,7 @@ const MAX_ARCHIVE_BYTES = 95 * 1024 * 1024
 
 export function staticRoutes() {
   const app = new Hono()
-  app.use('*', requireDeployToken)
+  app.use('/:name', requireDeployTokenFor('name'))
 
   app.put('/:name', async (c) => {
     const project = getProject(c.req.param('name'))

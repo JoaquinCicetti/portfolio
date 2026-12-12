@@ -1,3 +1,4 @@
+import { createHmac } from 'node:crypto'
 import type { Context, Next } from 'hono'
 import { matchesSecret } from './secrets.ts'
 
@@ -10,10 +11,20 @@ function bearerToken(header: string | undefined) {
   return header.slice('Bearer '.length)
 }
 
-export async function requireDeployToken(c: Context, next: Next) {
-  const token = bearerToken(c.req.header('Authorization'))
-  if (!matchesSecret(token, deployToken)) {
-    return c.json({ error: 'unauthorized' }, 401)
+function tokenFor(target: string) {
+  if (!deployToken) {
+    return ''
   }
-  await next()
+  return createHmac('sha256', deployToken).update(target).digest('hex')
+}
+
+export function requireDeployTokenFor(targetParam: string) {
+  return async (c: Context, next: Next) => {
+    const target = c.req.param(targetParam) ?? ''
+    const token = bearerToken(c.req.header('Authorization'))
+    if (!matchesSecret(token, tokenFor(target))) {
+      return c.json({ error: 'unauthorized' }, 401)
+    }
+    await next()
+  }
 }
