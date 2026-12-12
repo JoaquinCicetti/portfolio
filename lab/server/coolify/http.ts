@@ -59,7 +59,8 @@ export function createHttpCoolify(baseUrl: string, token: string): Coolify {
   }
 
   async function deployment(uuid: string): Promise<DeploymentView> {
-    const raw = await get<{ status: string; logs?: string }>(`/deployments/${uuid}`)
+    const path = `/deployments/${encodeURIComponent(uuid)}`
+    const raw = await get<{ status: string; logs?: string }>(path)
     return {
       uuid,
       status: parseDeploymentStatus(raw.status),
