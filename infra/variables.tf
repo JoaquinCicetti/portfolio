@@ -67,3 +67,9 @@ variable "budget_alert_email" {
   default     = ""
   description = "Who gets an email when the free-tier budget sees any spend."
 }
+
+variable "state_passphrase" {
+  type        = string
+  sensitive   = true
+  description = "Encrypts the state and plan files (ADR-0018). Set it through TF_VAR_state_passphrase, never in terraform.tfvars."
+}
