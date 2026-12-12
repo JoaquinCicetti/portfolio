@@ -86,7 +86,13 @@ sudo bash -c 'set -a; . /etc/lab-backup.env; set +a
 ```
 Then restart the app from Coolify.
 
-## 6. Adding a project
+## 6. Origin pulls
+```sh
+cd infra && origin-pull/origin-pull.sh enforce
+```
+Makes Traefik refuse any request that does not carry this zone's client certificate (ADR-0016). Run it after `tofu apply` on a VM that was running before the change; a new VM enforces from first boot. `probe` only checks that Cloudflare presents the certificate, and `rollback` lifts the requirement.
+
+## 7. Adding a project
 1. Hosted app: write a script like `infra/coolify/find-joaqui.sh` (helpers in `lib.sh`), run it, and put the app's UUID in `lab/projects.json`.
 2. Add an entry to `lab/projects.json` (`kind`: `app` | `static` | `link`) and push. Coolify redeploys the lab.
 3. Turn it on or off and deploy it from `https://<domain>/admin`.
