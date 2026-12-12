@@ -1,5 +1,11 @@
 import { Hono } from 'hono'
 import { checkPassword, endSession, isAdmin, startSession } from '../auth.ts'
+import {
+  clearLoginAttempts,
+  clientKey,
+  retryAfterSeconds,
+  takeLoginAttempt,
+} from '../login-limit.ts'
 
 const FAILED_LOGIN_DELAY_MS = 600
 
@@ -17,17 +23,24 @@ async function readPassword(body: Promise<unknown>): Promise<unknown> {
 export function sessionRoutes() {
   const app = new Hono()
 
-  app.get('/session', async (c) => {
-    return c.json({ admin: await isAdmin(c) })
+  app.get('/session', (c) => {
+    return c.json({ admin: isAdmin(c) })
   })
 
   app.post('/admin/login', async (c) => {
+    const client = clientKey(c)
+    if (!takeLoginAttempt(client)) {
+      c.header('Retry-After', String(retryAfterSeconds(client)))
+      return c.json({ error: 'too many attempts, try again later' }, 429)
+    }
+
     const password = await readPassword(c.req.json())
     if (!checkPassword(password)) {
       await sleep(FAILED_LOGIN_DELAY_MS)
       return c.json({ error: 'wrong password' }, 401)
     }
-    await startSession(c)
+    clearLoginAttempts(client)
+    startSession(c)
     return c.json({ ok: true })
   })
 
