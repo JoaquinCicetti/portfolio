@@ -50,7 +50,7 @@ Note: the Origin CA private key is also part of the instance user-data.
 cloud-init installs Coolify in about 5 minutes after the VM boots (`ssh ubuntu@<ip> 'sudo tail -f /var/log/cloud-init-output.log'`).
 1. Open a tunnel with `tofu output -raw coolify_tunnel`, then browse to http://localhost:8000 and create the root user.
 2. Sources → GitHub App → connect (gives access to private repos).
-3. Settings → Backup: S3 = the `objectstorage_s3_endpoint` output, bucket `backups`, plus the keys from `tofu output`.
+3. Settings → Backup: S3 = the `objectstorage_s3_endpoint` output, bucket `backups`, plus the keys from `tofu output`. The keys belong to the `lab-backup` user, which can only use that bucket.
 4. Keys & Tokens → API token for the lab (`COOLIFY_TOKEN`).
 
 The Origin CA cert is already in place as Traefik's default certificate (`/data/coolify/proxy/dynamic/origin-cert.yaml`). Cloudflare is in Full (strict), so Let's Encrypt isn't needed.
@@ -63,9 +63,14 @@ infra/coolify/bootstrap.sh
 ```
 The script is idempotent. It creates the `lab` project, the `static-host` and `lab` apps, their volumes and the `/data/lab/sites` bind mount, and the lab's environment. It generates `ADMIN_PASSWORD` and `DEPLOY_TOKEN` into `.env.coolify` the first time, then deploys both apps.
 
-After that, pushes to `main` deploy through `.github/workflows/deploy.yml`. Each repo that deploys needs the token as a secret:
+After that, pushes to `main` deploy through `.github/workflows/deploy.yml`. Each target has its own token (ADR-0019), and each repo that deploys stores the token of its target as a secret:
 ```sh
-gh secret set LAB_DEPLOY_TOKEN -R <owner>/<repo> < <(sed -n 's/^DEPLOY_TOKEN=//p' .env.coolify)
+gh secret set LAB_DEPLOY_TOKEN -R <owner>/<repo> < <(infra/coolify/deploy-token.sh <name>)
+```
+This repository deploys two targets, so it holds two secrets:
+```sh
+gh secret set LAB_DEPLOY_TOKEN < <(infra/coolify/deploy-token.sh lab)
+gh secret set STATIC_HOST_DEPLOY_TOKEN < <(infra/coolify/deploy-token.sh static-host)
 ```
 
 The static host has no domain. Its Traefik rule matches any `<name>.<domain>` with the lowest priority, so app domains always win (ADR-0004).
