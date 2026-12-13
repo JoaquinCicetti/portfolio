@@ -67,6 +67,8 @@ After that, pushes to `main` deploy through `.github/workflows/deploy.yml`. Each
 ```sh
 gh secret set LAB_DEPLOY_TOKEN -R <owner>/<repo> < <(infra/coolify/deploy-token.sh <name>)
 ```
+`infra/coolify/deploy-secrets.sh` does that for every app and static project in `lab/projects.json`; run it after adding a project or rotating `DEPLOY_TOKEN`.
+
 This repository deploys two targets, so it holds two secrets:
 ```sh
 gh secret set LAB_DEPLOY_TOKEN < <(infra/coolify/deploy-token.sh lab)
