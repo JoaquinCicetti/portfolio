@@ -1,15 +1,12 @@
 import { useRef } from 'react'
 import type { RefObject } from 'react'
 import { useFrame } from '@react-three/fiber'
-import { Fog, MathUtils, PerspectiveCamera, Quaternion, Vector3 } from 'three'
+import { Fog, PerspectiveCamera, Quaternion, Vector3 } from 'three'
 import type { Object3D } from 'three'
+import { BASE_FOV, orbitDistance } from '../framing.ts'
 import { REDUCED_MOTION } from '../motion.ts'
 
-const BASE_FOV = 40
 const FOV_PUSH = 9
-const FIELD_OF_VIEW_TAN = Math.tan(MathUtils.degToRad(BASE_FOV / 2))
-const BOARD_WIDTH = 5.6
-const MIN_DISTANCE = 9
 const ENTER_SECONDS = 1.6
 const LEAVE_SECONDS = 1.1
 const SWING_DISTANCE = 4
@@ -23,11 +20,6 @@ const FORWARD = new Vector3(0, 0, 1)
 interface Props {
   shapes: RefObject<Map<string, Object3D>>
   selectedId: string | null
-}
-
-function orbitDistance(aspect: number) {
-  const fitsBoard = BOARD_WIDTH / (2 * FIELD_OF_VIEW_TAN * aspect)
-  return Math.max(MIN_DISTANCE, fitsBoard)
 }
 
 function easeInOutCubic(value: number) {

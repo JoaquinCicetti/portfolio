@@ -3,21 +3,21 @@ import type { RefObject } from 'react'
 import { useFrame, useThree } from '@react-three/fiber'
 import { MathUtils } from 'three'
 import type { Group, Object3D } from 'three'
-import { REDUCED_MOTION } from '../motion.ts'
+import { BOARD_TILT, SPACING } from '../framing.ts'
+import { REDUCED_MOTION, TOUCH_SCROLL } from '../motion.ts'
 import { Backdrop } from '../scene/Backdrop.tsx'
 import { CameraRig } from '../scene/CameraRig.tsx'
 import { Dust } from '../scene/Dust.tsx'
 import type { ProjectView } from '../../../shared/types.ts'
 import { ProjectShape } from '../scene/ProjectShape.tsx'
 import { Board } from './Board.tsx'
-import { chipX, chipY, emblemPosition, SPACING } from './layout.ts'
+import { chipX, chipY, emblemPosition } from './layout.ts'
 import { buildNets } from './nets.ts'
 import { Package } from './package/Package.tsx'
 import { packageOf } from './packages.ts'
 import { Pulses } from './Pulses.tsx'
 import { Traces } from './Traces.tsx'
 
-const BOARD_TILT = -0.42
 const TWIST = 0.1
 const WIDE_ASPECT = 1.15
 const SIDE_OFFSET = 1.9
@@ -25,7 +25,8 @@ const NARROW_ASPECT = 0.8
 const NARROW_LIFT = 1.2
 const SWAY_ANGLE = 0.05
 const SWAY_SPEED = 0.2
-const SCROLL_STIFFNESS = 6
+const SCROLL_STIFFNESS = 12
+const FOLLOWS_SCROLL_EXACTLY = REDUCED_MOTION || TOUCH_SCROLL
 
 export interface CircuitProps {
   projects: ProjectView[]
@@ -66,7 +67,7 @@ export function Circuit({ projects, progress, selectedId, onSelect }: CircuitPro
       SCROLL_STIFFNESS,
       delta,
     )
-    eased.current = REDUCED_MOTION ? progress.current : damped
+    eased.current = FOLLOWS_SCROLL_EXACTLY ? progress.current : damped
     focus.current = eased.current * Math.max(count - 1, 0)
     group.position.y = focus.current * SPACING
 

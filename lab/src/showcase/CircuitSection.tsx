@@ -1,12 +1,14 @@
 import { lazy, Suspense, useCallback, useEffect, useRef, useState } from 'react'
 import type { ProjectView } from '../../shared/types.ts'
 import { FocusLabel } from './FocusLabel.tsx'
+import { scrollStepOf } from './framing.ts'
 import { loadCircuitScene } from './loadCircuitScene.ts'
 import { ProgressRail } from './ProgressRail.tsx'
 import { MissingNotice } from './MissingNotice.tsx'
 import { REDUCED_MOTION } from './motion.ts'
 import { ProjectRoom } from './room/ProjectRoom.tsx'
 import { useRoomSettled } from './room/useRoomSettled.ts'
+import { useElementSize } from './scene/useElementSize.ts'
 import { SceneLoading } from './SceneLoading.tsx'
 import { useCircuitScroll } from './useCircuitScroll.ts'
 import { isRoomAddress, useDeadRoomAddress } from './useDeadRoomAddress.ts'
@@ -21,6 +23,7 @@ const SEAM_CLASS =
 
 export function CircuitSection({ projects }: { projects: ProjectView[] }) {
   const sectionRef = useRef<HTMLElement>(null)
+  const stageRef = useRef<HTMLDivElement>(null)
   const hasOpenedBefore = useRef(false)
   const lastRoom = useRef<ProjectView | null>(null)
   const enterButton = useRef<HTMLButtonElement>(null)
@@ -28,10 +31,17 @@ export function CircuitSection({ projects }: { projects: ProjectView[] }) {
   const [sceneReady, setSceneReady] = useState(false)
   const markSceneReady = useCallback(() => setSceneReady(true), [])
 
-  const { progress, focused, scrollToIndex } = useCircuitScroll(
+  const stageSize = useElementSize(stageRef)
+  const isMeasured = stageSize !== null
+  const step = stageSize ? scrollStepOf(stageSize) : 0
+  const travel = step * (projects.length - 1)
+  const sectionHeight = stageSize ? `${stageSize.height + travel}px` : '100vh'
+  const { progress, focused, scrollToIndex } = useCircuitScroll({
     sectionRef,
-    projects.length,
-  )
+    stageRef,
+    count: projects.length,
+    step,
+  })
   const { selectedId, select, close } = useSelectedProject()
 
   const selectedIndex = projects.findIndex((project) => project.id === selectedId)
@@ -50,7 +60,7 @@ export function CircuitSection({ projects }: { projects: ProjectView[] }) {
   const isWatched = stageInView && !roomSettled
 
   useEffect(() => {
-    if (selectedIndex < 0) {
+    if (selectedIndex < 0 || !isMeasured) {
       return
     }
     const shouldGlide = hasOpenedBefore.current && !REDUCED_MOTION
@@ -60,7 +70,7 @@ export function CircuitSection({ projects }: { projects: ProjectView[] }) {
     return () => {
       document.body.style.overflow = ''
     }
-  }, [selectedIndex, scrollToIndex])
+  }, [selectedIndex, isMeasured, scrollToIndex])
 
   useEffect(() => {
     hasOpenedBefore.current = true
@@ -80,10 +90,10 @@ export function CircuitSection({ projects }: { projects: ProjectView[] }) {
         ref={sectionRef}
         aria-label="Projects"
         className="relative"
-        style={{ height: `${projects.length * 100}vh` }}
+        style={{ height: sectionHeight }}
       >
         <div aria-hidden="true" className={`${SEAM_CLASS} top-0 bg-linear-to-b`} />
-        <div className="sticky top-0 h-screen overflow-hidden">
+        <div ref={stageRef} className="sticky top-0 h-screen overflow-hidden">
           {sceneReady ? null : <SceneLoading />}
           <div className={`scene absolute inset-0 ${sceneReady ? 'scene-ready' : ''}`}>
             <Suspense fallback={null}>

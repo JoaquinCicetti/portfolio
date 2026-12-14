@@ -1,8 +1,8 @@
 import { Vector3 } from 'three'
+import { SPACING } from '../framing.ts'
 import { packageOf } from './packages.ts'
 import type { Side } from './packages.ts'
 
-export const SPACING = 5.2
 export const SIDE = 1.3
 export const PIN_PITCH = 0.24
 export const PIN_SLOTS = [-2, -1, 0, 1, 2]
