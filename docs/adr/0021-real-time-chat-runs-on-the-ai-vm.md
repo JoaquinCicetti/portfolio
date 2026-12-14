@@ -13,13 +13,14 @@ real-time-chat became a chat with a small model that remembers each visitor. Its
 
 ## Decision
 
-- The app is a Coolify app on `ai-vm`, built from its Dockerfile (`infra/coolify/real-time-chat.sh`). It reaches Postgres by its container name and the model server by the VM's private IP.
+- The app is a Coolify app on `ai-vm`, built from its Dockerfile (`infra/coolify/real-time-chat.sh`). It reaches Postgres by its container name and the model server as `ollama`, a network alias Coolify gives that app.
 - The app's port is published on the `ai` VM as 8788, and the security list lets only the lab subnet reach it.
 - The lab's Traefik has one dynamic file that sends `real-time-chat.<domain>` to that port. It wins over the static host's wildcard rule, which has the lowest priority (ADR-0004).
 - The chat model is `qwen3.5:2b` and the embedding model is `embeddinggemma:300m`. The script pulls both.
 
 ## Consequences
 
+- A container on the `ai` VM cannot reach the VM's own private IP: the host firewall refuses it. That is why the model server has an alias.
 - TLS, the origin certificate and the Cloudflare-only rule stay on the lab; traffic between the two VMs is plain HTTP inside the VCN.
 - The app sees the lab's proxy as its client. It reads the visitor's address from `CF-Connecting-IP` for its rate limit.
 - The route file holds the `ai` VM's private IP. If the VM is recreated, run the script again.

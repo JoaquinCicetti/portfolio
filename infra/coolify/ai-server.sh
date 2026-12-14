@@ -7,6 +7,7 @@ MODEL_IMAGE="ollama/ollama"
 MODEL_PORT="11434"
 MODELS_PATH="/root/.ollama"
 SERVER_NAME="ai-vm"
+MODEL_ALIAS="ollama"
 
 on_ai() {
   ssh -J "$LAB_HOST" "ubuntu@$AI_IP" "$@"
@@ -77,6 +78,13 @@ ensure_model_server() {
   echo "$uuid"
 }
 
+name_model_server() {
+  local app="$1"
+  local body
+  body="$(jq -n --arg alias "$MODEL_ALIAS" '{custom_network_aliases: $alias}')"
+  api PATCH "/applications/$app" "$body" > /dev/null
+}
+
 main() {
   read_env
   read_hosts
@@ -87,10 +95,11 @@ main() {
   validate_server "$server"
   project="$(ensure_project)"
   app="$(ensure_model_server "$project" "$server")"
+  name_model_server "$app"
 
   echo "server  $server"
   echo "ollama  $app  deployment $(deploy "$app")"
-  echo "models  http://$AI_IP:$MODEL_PORT (from the lab only)"
+  echo "models  http://$AI_IP:$MODEL_PORT from the lab, http://$MODEL_ALIAS:$MODEL_PORT from apps on the ai VM"
 }
 
 main "$@"

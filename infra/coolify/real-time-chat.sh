@@ -9,6 +9,7 @@ BRANCH="${REAL_TIME_CHAT_BRANCH:-master}"
 HOST="real-time-chat.$DOMAIN"
 APP_PORT="8080"
 MODEL_PORT="11434"
+MODEL_ALIAS="ollama"
 MODELS="qwen3.5:2b embeddinggemma:300m"
 ROUTE_ON_LAB="/data/coolify/proxy/dynamic/real-time-chat.yaml"
 
@@ -55,7 +56,7 @@ set_env() {
   local database="$2"
   local database_url body
   database_url="$(api GET "/databases/$database" | jq -r .internal_db_url)"
-  body="$(jq -n --arg database "$database_url" --arg model "http://$AI_IP:$MODEL_PORT" '{data: [
+  body="$(jq -n --arg database "$database_url" --arg model "http://$MODEL_ALIAS:$MODEL_PORT" '{data: [
       {key: "DATABASE_URL", value: $database},
       {key: "OLLAMA_URL", value: $model}
     ]}')"
