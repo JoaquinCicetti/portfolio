@@ -116,3 +116,20 @@ curl --fail -X PUT --data-binary @site.tgz \
   -H "Authorization: Bearer $LAB_DEPLOY_TOKEN" \
   https://<domain>/api/static/<name>
 ```
+
+## 8. Models
+With the tunnel open:
+```sh
+infra/coolify/ai-server.sh
+```
+It adds the `ai` VM to Coolify as the `ai-vm` server and deploys Ollama on it (ADR-0020). The script is idempotent. The model server only answers inside the VCN, so pull and call models from the lab:
+```sh
+ssh ubuntu@<ip> 'curl -s http://<ai_private_ip>:11434/api/pull -d "{\"model\":\"llama3.2:3b\"}"'
+```
+`tofu output -raw ai_ssh` prints the command that reaches the `ai` VM through the lab.
+
+Agents on the `ai` VM keep their state in a Postgres with pgvector:
+```sh
+infra/coolify/ai-postgres.sh
+```
+It is not public. Apps that Coolify runs on the `ai` VM reach it by the host the script prints; the password is in Coolify, under the database.
