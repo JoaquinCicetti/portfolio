@@ -270,7 +270,7 @@
     "repo": "https://github.com/JoaquinCicetti/luminaire",
     "tags": ["smart home", "tuya", "simulator"],
     "created": "2026-07-04",
-    "enabled": false
+    "enabled": true
   },
   {
     "id": "thesis",
@@ -317,7 +317,7 @@
     ],
     "tags": ["thesis", "electron", "simulator"],
     "created": "2019-06-29",
-    "enabled": false
+    "enabled": true
   },
   {
     "id": "bunker",
@@ -346,7 +346,7 @@
     "repo": "https://github.com/JoaquinCicetti/bunker",
     "tags": ["typescript", "socket.io", "esp8266"],
     "created": "2020-04-05",
-    "enabled": false
+    "enabled": true
   },
   {
     "id": "cocktail-finder",
@@ -375,6 +375,6 @@
     "repo": "https://github.com/JoaquinCicetti/cocktail-finder",
     "tags": ["react", "redux", "2019"],
     "created": "2019-10-16",
-    "enabled": false
+    "enabled": true
   }
 ]
