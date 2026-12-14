@@ -1,5 +1,74 @@
 [
   {
+    "id": "lab",
+    "name": "The Lab",
+    "blurb": "The small cloud this page runs on: one ARM box, a lot of Docker and Cloudflare in front, all written as code.",
+    "story": "Every project here is served by one Oracle Ampere A1 machine that I set up as code. OpenTofu creates the network, the VM, the storage bucket and the Cloudflare records; Coolify runs the apps in Docker; and this lab is both the showcase you are scrolling and the admin I use to switch projects on and off and redeploy them. The decisions behind it are written down as short ADRs, linked below.",
+    "highlights": [
+      "The whole box, network, DNS and certificates come from one OpenTofu apply",
+      "The origin only answers Cloudflare, and SSH only answers me",
+      "Nightly backups of every app volume to object storage, on a systemd timer"
+    ],
+    "stack": [
+      "OpenTofu",
+      "Oracle Cloud",
+      "Coolify",
+      "Docker",
+      "Cloudflare",
+      "Traefik",
+      "Hono",
+      "React",
+      "react-three-fiber"
+    ],
+    "color": "#8f7ce0",
+    "form": "rack",
+    "kind": "link",
+    "url": "https://github.com/JoaquinCicetti/portfolio/tree/main/infra",
+    "urlLabel": "Read the code",
+    "sources": [
+      {
+        "label": "Decisions",
+        "url": "https://github.com/JoaquinCicetti/portfolio/tree/main/docs/adr"
+      },
+      {
+        "label": "Bootstrap guide",
+        "url": "https://github.com/JoaquinCicetti/portfolio/blob/main/docs/bootstrap.md"
+      }
+    ],
+    "tags": ["infra", "opentofu", "self-hosted"],
+    "created": "2026-12-09",
+    "enabled": true
+  },
+  {
+    "id": "growcast",
+    "name": "Growcast",
+    "blurb": "The landing page of Growcast, which began as a particle experiment called particles and now runs in production at growcast.io.",
+    "story": "This started in June 2026 as particles, an experiment: streams of particles flowing along paths and settling into a circuit board, for a landing about grain silos. It grew into the real Growcast site, with a 3D designer for grow rooms, silos and ripening chambers, and moved to growcast.io, where it is the production landing. The link here goes there; the source still lives in the particles repository.",
+    "highlights": [
+      "Particle streams that follow paths and settle into the logo and a circuit board",
+      "A 3D designer for rooms, silos and ripening chambers that exports a PDF",
+      "Began as an experiment and became the production site"
+    ],
+    "stack": [
+      "TypeScript",
+      "React",
+      "Three.js",
+      "react-three-fiber",
+      "drei",
+      "Tailwind CSS",
+      "Zustand",
+      "react-intl"
+    ],
+    "color": "#cad86e",
+    "form": "growcast",
+    "kind": "link",
+    "url": "https://growcast.io",
+    "repo": "https://github.com/JoaquinCicetti/particles",
+    "tags": ["landing", "3d", "production"],
+    "created": "2026-06-12",
+    "enabled": true
+  },
+  {
     "id": "find-joaqui",
     "name": "Buscando al Joaqui",
     "blurb": "A Where's-Wally game hidden inside 43 aerial 360° panoramas on a globe.",
@@ -26,6 +95,65 @@
     "coolifyUuid": "mxcuymupyvbfdu4sltlkvqiu",
     "tags": ["game", "maplibre", "360°"],
     "created": "2026-07-13",
+    "enabled": true
+  },
+  {
+    "id": "real-time-chat",
+    "name": "Real-time chat",
+    "blurb": "A 2019 Firebase chat, now answered by a small open model on my own server that remembers who it talks to.",
+    "story": "In October 2019 I wanted to try Firebase's real-time database, so I built a small chat on it: every message was a Firestore document and every open window heard about it without a refresh. The Firebase project was later shut down and the chat went dark. In 2026 I rebuilt it, and now there is someone on the other side again: Eco, a small open model running on the lab's second machine. It keeps what you tell it under your browser's fingerprint, and when you come back another day it brings it up.",
+    "highlights": [
+      "Come back another day and the bot greets you with what you told it last time",
+      "Every message is embedded and stored in Postgres with pgvector, and the nearest ones are recalled for each reply",
+      "A 2B model on two ARM cores, streamed token by token; \\forget erases you"
+    ],
+    "stack": [
+      "TypeScript",
+      "React",
+      "Hono",
+      "Postgres",
+      "pgvector",
+      "Ollama",
+      "Motion",
+      "Vite",
+      "Vitest"
+    ],
+    "color": "#e74c3c",
+    "form": "bubble",
+    "kind": "app",
+    "url": "https://real-time-chat.joaquincicetti.com.ar",
+    "repo": "https://github.com/JoaquinCicetti/real-time-chat",
+    "coolifyUuid": "jwqw6lasyjbg0iaqs26sz33i",
+    "tags": ["react", "real-time", "2019"],
+    "created": "2019-10-28",
+    "enabled": true
+  },
+  {
+    "id": "vull",
+    "name": "VULL",
+    "blurb": "Online booking and payments for a sports-recovery and pilates centre in Rosario, built to run with zero fixed monthly cost.",
+    "story": "VULL is a sports-recovery and pilates centre in Rosario. This is its booking system: clients see the plans, pick a real open slot, pay by bank transfer and get confirmed automatically, while the team runs the agenda, clients and stats from an admin panel. The one rule behind every decision was zero fixed monthly cost. It is live at vull.com.ar; the source is private, so the link here goes straight to the site.",
+    "highlights": [
+      "Pick a plan, sign in with an email code, hold a slot and pay, with the payment webhook confirming the booking",
+      "Runs on free tiers: a Cloudflare Worker in front of Supabase, placed in the same region as the database",
+      "3D scenes of the recovery room and the pilates studio on the landing"
+    ],
+    "stack": [
+      "TypeScript",
+      "Next.js",
+      "React",
+      "Tailwind CSS",
+      "Cloudflare Workers",
+      "Supabase",
+      "Three.js",
+      "GSAP"
+    ],
+    "color": "#61b33b",
+    "form": "vull",
+    "kind": "link",
+    "url": "https://vull.com.ar",
+    "tags": ["booking", "payments", "production"],
+    "created": "2026-06-10",
     "enabled": true
   },
   {
@@ -85,6 +213,26 @@
     "enabled": true
   },
   {
+    "id": "wiz",
+    "name": "WiZ over UDP",
+    "blurb": "Control WiZ smart bulbs from code, over a local protocol I worked out with Wireshark before there was an API.",
+    "story": "In 2023 WiZ bulbs could only be driven from the phone app. To script mine, I watched the app talk to them in Wireshark and found small JSON messages over UDP: a broadcast to register, a heartbeat from every bulb with its state, and one message to change it. This package turns those findings into a typed client and a wiz command that finds the bulbs, reads them and sets their brightness, white temperature, colour and scenes, with no cloud in between.",
+    "highlights": [
+      "Protocol decoded from packet captures: ports, message shapes and 32 scene ids",
+      "Finds every bulb with one UDP broadcast and follows their heartbeats live",
+      "Tested against a fake bulb, so it runs without any hardware"
+    ],
+    "stack": ["TypeScript", "Node.js", "UDP", "Wireshark"],
+    "color": "#ff9e64",
+    "form": "signal",
+    "kind": "link",
+    "url": "https://github.com/JoaquinCicetti/wiz-udp-controller",
+    "urlLabel": "Read the code",
+    "tags": ["reverse engineering", "iot", "cli"],
+    "created": "2023-09-17",
+    "enabled": true
+  },
+  {
     "id": "neumorphism",
     "name": "Neumorphism",
     "blurb": "A soft-UI playground: sliders, toggles, inputs and a color picker that reshape the theme live.",
@@ -105,35 +253,6 @@
     "enabled": true
   },
   {
-    "id": "bunker",
-    "name": "Bunker",
-    "blurb": "The home automation hub that ran my flat, with its real orchestrator running in a browser simulator.",
-    "story": "Bunker is the home automation hub that ran my flat in 2020 and 2021: ESP8266 boards, Wiz bulbs and a web UI behind one orchestrator, where every command is a typed, validated, acknowledged promise. The simulator runs that same orchestrator in a browser tab with virtual devices, so you can unplug one or lose an acknowledgement and watch what the system does. Built with Ivo Elbert, Mauricio Muratori and Tomás López.",
-    "highlights": [
-      "A protocol the compiler checks: a command with the wrong payload does not build",
-      "Commands are promises that resolve on the device's acknowledgement and reject on a timeout",
-      "The real orchestrator in a browser, with a live log of every message"
-    ],
-    "stack": [
-      "TypeScript",
-      "socket.io",
-      "React",
-      "Redux Toolkit",
-      "Sass",
-      "Arduino",
-      "VitePress",
-      "Vitest"
-    ],
-    "color": "#cf6f6f",
-    "form": "hub",
-    "kind": "static",
-    "url": "https://bunker.joaquincicetti.com.ar",
-    "repo": "https://github.com/JoaquinCicetti/bunker",
-    "tags": ["typescript", "socket.io", "esp8266"],
-    "created": "2020-04-05",
-    "enabled": false
-  },
-  {
     "id": "luminaire",
     "name": "Luminaire",
     "blurb": "A local control desk for Tuya lights and smart plugs, with its real core running on simulated devices in the browser.",
@@ -151,123 +270,6 @@
     "repo": "https://github.com/JoaquinCicetti/luminaire",
     "tags": ["smart home", "tuya", "simulator"],
     "created": "2026-07-04",
-    "enabled": false
-  },
-  {
-    "id": "growcast",
-    "name": "Growcast",
-    "blurb": "The landing page of Growcast, which began as a particle experiment called particles and now runs in production at growcast.io.",
-    "story": "This started in June 2026 as particles, an experiment: streams of particles flowing along paths and settling into a circuit board, for a landing about grain silos. It grew into the real Growcast site, with a 3D designer for grow rooms, silos and ripening chambers, and moved to growcast.io, where it is the production landing. The link here goes there; the source still lives in the particles repository.",
-    "highlights": [
-      "Particle streams that follow paths and settle into the logo and a circuit board",
-      "A 3D designer for rooms, silos and ripening chambers that exports a PDF",
-      "Began as an experiment and became the production site"
-    ],
-    "stack": [
-      "TypeScript",
-      "React",
-      "Three.js",
-      "react-three-fiber",
-      "drei",
-      "Tailwind CSS",
-      "Zustand",
-      "react-intl"
-    ],
-    "color": "#cad86e",
-    "form": "growcast",
-    "kind": "link",
-    "url": "https://growcast.io",
-    "repo": "https://github.com/JoaquinCicetti/particles",
-    "tags": ["landing", "3d", "production"],
-    "created": "2026-06-12",
-    "enabled": true
-  },
-  {
-    "id": "vull",
-    "name": "VULL",
-    "blurb": "Online booking and payments for a sports-recovery and pilates centre in Rosario, built to run with zero fixed monthly cost.",
-    "story": "VULL is a sports-recovery and pilates centre in Rosario. This is its booking system: clients see the plans, pick a real open slot, pay by bank transfer and get confirmed automatically, while the team runs the agenda, clients and stats from an admin panel. The one rule behind every decision was zero fixed monthly cost. It is live at vull.com.ar; the source is private, so the link here goes straight to the site.",
-    "highlights": [
-      "Pick a plan, sign in with an email code, hold a slot and pay, with the payment webhook confirming the booking",
-      "Runs on free tiers: a Cloudflare Worker in front of Supabase, placed in the same region as the database",
-      "3D scenes of the recovery room and the pilates studio on the landing"
-    ],
-    "stack": [
-      "TypeScript",
-      "Next.js",
-      "React",
-      "Tailwind CSS",
-      "Cloudflare Workers",
-      "Supabase",
-      "Three.js",
-      "GSAP"
-    ],
-    "color": "#61b33b",
-    "form": "vull",
-    "kind": "link",
-    "url": "https://vull.com.ar",
-    "tags": ["booking", "payments", "production"],
-    "created": "2026-06-10",
-    "enabled": true
-  },
-  {
-    "id": "real-time-chat",
-    "name": "Real-time chat",
-    "blurb": "A 2019 Firebase chat, now answered by a small open model on my own server that remembers who it talks to.",
-    "story": "In October 2019 I wanted to try Firebase's real-time database, so I built a small chat on it: every message was a Firestore document and every open window heard about it without a refresh. The Firebase project was later shut down and the chat went dark. In 2026 I rebuilt it, and now there is someone on the other side again: Eco, a small open model running on the lab's second machine. It keeps what you tell it under your browser's fingerprint, and when you come back another day it brings it up.",
-    "highlights": [
-      "Come back another day and the bot greets you with what you told it last time",
-      "Every message is embedded and stored in Postgres with pgvector, and the nearest ones are recalled for each reply",
-      "A 2B model on two ARM cores, streamed token by token; \\forget erases you"
-    ],
-    "stack": [
-      "TypeScript",
-      "React",
-      "Hono",
-      "Postgres",
-      "pgvector",
-      "Ollama",
-      "Motion",
-      "Vite",
-      "Vitest"
-    ],
-    "color": "#e74c3c",
-    "form": "bubble",
-    "kind": "app",
-    "url": "https://real-time-chat.joaquincicetti.com.ar",
-    "repo": "https://github.com/JoaquinCicetti/real-time-chat",
-    "coolifyUuid": "jwqw6lasyjbg0iaqs26sz33i",
-    "tags": ["react", "real-time", "2019"],
-    "created": "2019-10-28",
-    "enabled": true
-  },
-  {
-    "id": "cocktail-finder",
-    "name": "Cocktail finder",
-    "blurb": "A 2019 React and Redux hiring challenge: search cocktails as you type and keep your favourites.",
-    "story": "A three-day hiring challenge from October 2019: an auto-suggest search over TheCocktailDB with React, Redux and Thunk. As an extra I added favourites shared by every visitor through Firebase, which later broke the app when that project was shut down. In 2026 I rebuilt it on Redux Toolkit, kept the favourites in the browser and fixed what the 2019 version got wrong: it searched on every keystroke and could show an old answer over a newer one.",
-    "highlights": [
-      "The search waits until you stop typing and drops answers that arrive out of order",
-      "Favourites survive a reload, with no account and no backend",
-      "The same morphing icons and light and dark themes as the chat, written the same week"
-    ],
-    "stack": [
-      "TypeScript",
-      "React",
-      "Redux Toolkit",
-      "Motion",
-      "Flubber",
-      "Sass",
-      "Vite",
-      "Vitest"
-    ],
-    "color": "#ed5e93",
-    "form": "cocktail",
-    "kind": "static",
-    "url": "https://cocktail-finder.joaquincicetti.com.ar",
-    "repo": "https://github.com/JoaquinCicetti/cocktail-finder",
-    "tags": ["react", "redux", "2019"],
-    "created": "2019-10-16",
     "enabled": false
   },
   {
@@ -318,63 +320,61 @@
     "enabled": false
   },
   {
-    "id": "lab",
-    "name": "The Lab",
-    "blurb": "The small cloud this page runs on: one ARM box, a lot of Docker and Cloudflare in front, all written as code.",
-    "story": "Every project here is served by one Oracle Ampere A1 machine that I set up as code. OpenTofu creates the network, the VM, the storage bucket and the Cloudflare records; Coolify runs the apps in Docker; and this lab is both the showcase you are scrolling and the admin I use to switch projects on and off and redeploy them. The decisions behind it are written down as short ADRs, linked below.",
+    "id": "bunker",
+    "name": "Bunker",
+    "blurb": "The home automation hub that ran my flat, with its real orchestrator running in a browser simulator.",
+    "story": "Bunker is the home automation hub that ran my flat in 2020 and 2021: ESP8266 boards, Wiz bulbs and a web UI behind one orchestrator, where every command is a typed, validated, acknowledged promise. The simulator runs that same orchestrator in a browser tab with virtual devices, so you can unplug one or lose an acknowledgement and watch what the system does. Built with Ivo Elbert, Mauricio Muratori and Tomás López.",
     "highlights": [
-      "The whole box, network, DNS and certificates come from one OpenTofu apply",
-      "The origin only answers Cloudflare, and SSH only answers me",
-      "Nightly backups of every app volume to object storage, on a systemd timer"
+      "A protocol the compiler checks: a command with the wrong payload does not build",
+      "Commands are promises that resolve on the device's acknowledgement and reject on a timeout",
+      "The real orchestrator in a browser, with a live log of every message"
     ],
     "stack": [
-      "OpenTofu",
-      "Oracle Cloud",
-      "Coolify",
-      "Docker",
-      "Cloudflare",
-      "Traefik",
-      "Hono",
+      "TypeScript",
+      "socket.io",
       "React",
-      "react-three-fiber"
+      "Redux Toolkit",
+      "Sass",
+      "Arduino",
+      "VitePress",
+      "Vitest"
     ],
-    "color": "#8f7ce0",
-    "form": "rack",
-    "kind": "link",
-    "url": "https://github.com/JoaquinCicetti/portfolio/tree/main/infra",
-    "urlLabel": "Read the code",
-    "sources": [
-      {
-        "label": "Decisions",
-        "url": "https://github.com/JoaquinCicetti/portfolio/tree/main/docs/adr"
-      },
-      {
-        "label": "Bootstrap guide",
-        "url": "https://github.com/JoaquinCicetti/portfolio/blob/main/docs/bootstrap.md"
-      }
-    ],
-    "tags": ["infra", "opentofu", "self-hosted"],
-    "created": "2026-12-09",
-    "enabled": true
+    "color": "#cf6f6f",
+    "form": "hub",
+    "kind": "static",
+    "url": "https://bunker.joaquincicetti.com.ar",
+    "repo": "https://github.com/JoaquinCicetti/bunker",
+    "tags": ["typescript", "socket.io", "esp8266"],
+    "created": "2020-04-05",
+    "enabled": false
   },
   {
-    "id": "wiz",
-    "name": "WiZ over UDP",
-    "blurb": "Control WiZ smart bulbs from code, over a local protocol I worked out with Wireshark before there was an API.",
-    "story": "In 2023 WiZ bulbs could only be driven from the phone app. To script mine, I watched the app talk to them in Wireshark and found small JSON messages over UDP: a broadcast to register, a heartbeat from every bulb with its state, and one message to change it. This package turns those findings into a typed client and a wiz command that finds the bulbs, reads them and sets their brightness, white temperature, colour and scenes, with no cloud in between.",
+    "id": "cocktail-finder",
+    "name": "Cocktail finder",
+    "blurb": "A 2019 React and Redux hiring challenge: search cocktails as you type and keep your favourites.",
+    "story": "A three-day hiring challenge from October 2019: an auto-suggest search over TheCocktailDB with React, Redux and Thunk. As an extra I added favourites shared by every visitor through Firebase, which later broke the app when that project was shut down. In 2026 I rebuilt it on Redux Toolkit, kept the favourites in the browser and fixed what the 2019 version got wrong: it searched on every keystroke and could show an old answer over a newer one.",
     "highlights": [
-      "Protocol decoded from packet captures: ports, message shapes and 32 scene ids",
-      "Finds every bulb with one UDP broadcast and follows their heartbeats live",
-      "Tested against a fake bulb, so it runs without any hardware"
+      "The search waits until you stop typing and drops answers that arrive out of order",
+      "Favourites survive a reload, with no account and no backend",
+      "The same morphing icons and light and dark themes as the chat, written the same week"
     ],
-    "stack": ["TypeScript", "Node.js", "UDP", "Wireshark"],
-    "color": "#ff9e64",
-    "form": "signal",
-    "kind": "link",
-    "url": "https://github.com/JoaquinCicetti/wiz-udp-controller",
-    "urlLabel": "Read the code",
-    "tags": ["reverse engineering", "iot", "cli"],
-    "created": "2023-09-17",
-    "enabled": true
+    "stack": [
+      "TypeScript",
+      "React",
+      "Redux Toolkit",
+      "Motion",
+      "Flubber",
+      "Sass",
+      "Vite",
+      "Vitest"
+    ],
+    "color": "#ed5e93",
+    "form": "cocktail",
+    "kind": "static",
+    "url": "https://cocktail-finder.joaquincicetti.com.ar",
+    "repo": "https://github.com/JoaquinCicetti/cocktail-finder",
+    "tags": ["react", "redux", "2019"],
+    "created": "2019-10-16",
+    "enabled": false
   }
 ]
