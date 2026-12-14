@@ -7,10 +7,10 @@ const TRACE_COLOR = '#4d6cae'
 const VIA_COLOR = '#c9a45c'
 
 const LOOK: Record<NetKind, { radius: number; opacity: number }> = {
-  bus: { radius: 0.022, opacity: 1 },
-  skip: { radius: 0.017, opacity: 0.9 },
-  stub: { radius: 0.016, opacity: 0.8 },
-  decor: { radius: 0.01, opacity: 0.18 },
+  bus: { radius: 0.034, opacity: 1 },
+  skip: { radius: 0.026, opacity: 0.9 },
+  stub: { radius: 0.024, opacity: 0.8 },
+  decor: { radius: 0.015, opacity: 0.18 },
 }
 
 function tubeOf(trace: Net) {
@@ -44,7 +44,7 @@ export function Traces({ nets }: { nets: Net[] }) {
       ))}
       {vias.map((via) => (
         <mesh key={via.toArray().join()} position={via}>
-          <torusGeometry args={[0.05, 0.018, 8, 20]} />
+          <torusGeometry args={[0.07, 0.026, 8, 20]} />
           <meshStandardMaterial
             color={VIA_COLOR}
             emissive={VIA_COLOR}

@@ -6,7 +6,7 @@ import type { Net } from './net.ts'
 import { filleted } from './paths.ts'
 
 const PULSE_SPEED = 0.3
-const PULSE_RADIUS = 0.04
+const PULSE_RADIUS = 0.055
 
 export function Pulses({ nets }: { nets: Net[] }) {
   const pulses = useRef<Group>(null)
