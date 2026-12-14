@@ -133,3 +133,10 @@ Agents on the `ai` VM keep their state in a Postgres with pgvector:
 infra/coolify/ai-postgres.sh
 ```
 It is not public. Apps that Coolify runs on the `ai` VM reach it by the host the script prints; the password is in Coolify, under the database.
+
+## 9. real-time-chat
+After `tofu apply` (it opens the chat's port to the lab subnet) and with the tunnel open:
+```sh
+infra/coolify/real-time-chat.sh
+```
+It pulls the chat and embedding models, creates the `real-time-chat` app on the `ai` VM, points it at `ai-postgres` and the model server, and makes the lab's proxy send `real-time-chat.<domain>` to it (ADR-0021). Put the app's UUID in `lab/projects.json`.

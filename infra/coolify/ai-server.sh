@@ -8,18 +8,6 @@ MODEL_PORT="11434"
 MODELS_PATH="/root/.ollama"
 SERVER_NAME="ai-vm"
 
-read_hosts() {
-  cd "$ROOT/infra"
-  . ./state-passphrase.sh
-  LAB_HOST="ubuntu@$(tofu output -raw public_ip)"
-  AI_IP="$(tofu output -raw ai_private_ip)"
-  cd "$ROOT"
-}
-
-on_lab() {
-  ssh "$LAB_HOST" "$@"
-}
-
 on_ai() {
   ssh -J "$LAB_HOST" "ubuntu@$AI_IP" "$@"
 }

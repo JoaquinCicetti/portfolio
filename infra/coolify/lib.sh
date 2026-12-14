@@ -75,3 +75,15 @@ deploy() {
   local app="$1"
   api POST "/deploy?uuid=$app&force=false" | jq -r '.deployments[0].deployment_uuid'
 }
+
+read_hosts() {
+  cd "$ROOT/infra"
+  . ./state-passphrase.sh
+  LAB_HOST="ubuntu@$(tofu output -raw public_ip)"
+  AI_IP="$(tofu output -raw ai_private_ip)"
+  cd "$ROOT"
+}
+
+on_lab() {
+  ssh "$LAB_HOST" "$@"
+}
