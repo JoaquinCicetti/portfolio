@@ -25,3 +25,4 @@ One file per decision: context, decision, consequences. Never edit an accepted A
 | [0019](0019-deploy-tokens-and-backup-key-are-scoped.md)    | Deploy tokens and the backup key are scoped to one job            |
 | [0020](0020-a-second-vm-runs-models.md)                    | A second VM runs models, managed by the same Coolify              |
 | [0021](0021-real-time-chat-runs-on-the-ai-vm.md)           | real-time-chat runs on the ai VM, behind the lab's proxy          |
+| [0022](0022-the-board-moves-with-the-page.md)              | The board moves with the page, one to one                         |

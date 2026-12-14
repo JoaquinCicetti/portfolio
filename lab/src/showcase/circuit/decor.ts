@@ -1,5 +1,6 @@
 import { Vector3 } from 'three'
-import { chipY, LEAD, SPACING } from './layout.ts'
+import { SPACING } from '../framing.ts'
+import { chipY, LEAD } from './layout.ts'
 import { net } from './net.ts'
 import type { Net } from './net.ts'
 import { between, seeded } from './random.ts'
