@@ -40,13 +40,16 @@ resource "oci_core_security_list" "lab" {
     protocol    = "all"
   }
 
-  ingress_security_rules {
-    description = "SSH from admin"
-    source      = var.admin_cidr
-    protocol    = "6"
-    tcp_options {
-      min = 22
-      max = 22
+  dynamic "ingress_security_rules" {
+    for_each = toset(var.admin_cidrs)
+    content {
+      description = "SSH from admin"
+      source      = ingress_security_rules.value
+      protocol    = "6"
+      tcp_options {
+        min = 22
+        max = 22
+      }
     }
   }
 

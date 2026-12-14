@@ -17,9 +17,9 @@ variable "ssh_public_key_path" {
   default = "~/.ssh/id_ed25519.pub"
 }
 
-variable "admin_cidr" {
-  type        = string
-  description = "Your public IP as a /32 — the only source allowed to SSH."
+variable "admin_cidrs" {
+  type        = list(string)
+  description = "Your public IPs, each as a /32. The only sources allowed to SSH."
 }
 
 variable "ocpus" {
