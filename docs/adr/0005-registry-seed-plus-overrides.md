@@ -7,6 +7,7 @@ Project content (names, blurbs, links) changes rarely and benefits from review i
 
 ## Decision
 - `lab/projects.json` is the seed, versioned in git.
+- The order of the seed is the order of the showcase: best work first, not newest first.
 - The admin's `enabled` choices are stored in `DATA_DIR/registry.json` on a volume and win over the seed.
 - Writes go to a temporary file and are renamed into place.
 - A JSON file instead of SQLite: one small map, one writer.
