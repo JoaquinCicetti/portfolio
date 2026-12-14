@@ -98,37 +98,6 @@
     "enabled": true
   },
   {
-    "id": "real-time-chat",
-    "name": "Real-time chat",
-    "blurb": "A 2019 Firebase chat, now answered by a small open model on my own server that remembers who it talks to.",
-    "story": "In October 2019 I wanted to try Firebase's real-time database, so I built a small chat on it: every message was a Firestore document and every open window heard about it without a refresh. The Firebase project was later shut down and the chat went dark. In 2026 I rebuilt it, and now there is someone on the other side again: Eco, a small open model running on the lab's second machine. It keeps what you tell it under your browser's fingerprint, and when you come back another day it brings it up.",
-    "highlights": [
-      "Come back another day and the bot greets you with what you told it last time",
-      "Every message is embedded and stored in Postgres with pgvector, and the nearest ones are recalled for each reply",
-      "A 2B model on two ARM cores, streamed token by token; \\forget erases you"
-    ],
-    "stack": [
-      "TypeScript",
-      "React",
-      "Hono",
-      "Postgres",
-      "pgvector",
-      "Ollama",
-      "Motion",
-      "Vite",
-      "Vitest"
-    ],
-    "color": "#e74c3c",
-    "form": "bubble",
-    "kind": "app",
-    "url": "https://real-time-chat.joaquincicetti.com.ar",
-    "repo": "https://github.com/JoaquinCicetti/real-time-chat",
-    "coolifyUuid": "jwqw6lasyjbg0iaqs26sz33i",
-    "tags": ["react", "real-time", "2019"],
-    "created": "2019-10-28",
-    "enabled": true
-  },
-  {
     "id": "vull",
     "name": "VULL",
     "blurb": "Online booking and payments for a sports-recovery and pilates centre in Rosario, built to run with zero fixed monthly cost.",
@@ -396,6 +365,37 @@
     "repo": "https://github.com/JoaquinCicetti/cocktail-finder",
     "tags": ["react", "redux", "2019"],
     "created": "2019-10-16",
+    "enabled": true
+  },
+  {
+    "id": "real-time-chat",
+    "name": "Real-time chat",
+    "blurb": "A 2019 Firebase chat, now answered by a small open model on my own server that remembers who it talks to.",
+    "story": "In October 2019 I wanted to try Firebase's real-time database, so I built a small chat on it: every message was a Firestore document and every open window heard about it without a refresh. The Firebase project was later shut down and the chat went dark. In 2026 I rebuilt it, and now there is someone on the other side again: Eco, a small open model running on the lab's second machine. It keeps what you tell it under your browser's fingerprint, and when you come back another day it brings it up.",
+    "highlights": [
+      "Come back another day and the bot greets you with what you told it last time",
+      "Every message is embedded and stored in Postgres with pgvector, and the nearest ones are recalled for each reply",
+      "A 2B model on two ARM cores, streamed token by token; \\forget erases you"
+    ],
+    "stack": [
+      "TypeScript",
+      "React",
+      "Hono",
+      "Postgres",
+      "pgvector",
+      "Ollama",
+      "Motion",
+      "Vite",
+      "Vitest"
+    ],
+    "color": "#e74c3c",
+    "form": "bubble",
+    "kind": "app",
+    "url": "https://real-time-chat.joaquincicetti.com.ar",
+    "repo": "https://github.com/JoaquinCicetti/real-time-chat",
+    "coolifyUuid": "jwqw6lasyjbg0iaqs26sz33i",
+    "tags": ["react", "real-time", "2019"],
+    "created": "2019-10-28",
     "enabled": true
   }
 ]
