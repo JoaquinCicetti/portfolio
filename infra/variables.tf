@@ -24,23 +24,45 @@ variable "admin_cidr" {
 
 variable "ocpus" {
   type    = number
-  default = 4 # Always Free ceiling for A1
+  default = 2 # Always Free gives A1 4 in total, shared with the ai VM
 }
 
 variable "memory_gb" {
   type    = number
-  default = 24 # Always Free ceiling for A1
+  default = 8 # Always Free gives A1 24 in total, shared with the ai VM
 }
 
 variable "boot_volume_gb" {
   type    = number
-  default = 200 # Always Free ceiling for block storage (all volumes combined)
+  default = 150 # Always Free gives 200 for every volume combined, shared with the ai VM
 }
 
 variable "availability_domain_index" {
   type        = number
   default     = 0
   description = "Bump this if A1 says 'Out of host capacity' in the current AD."
+}
+
+# ---- AI VM ----
+variable "ai_ocpus" {
+  type    = number
+  default = 2
+}
+
+variable "ai_memory_gb" {
+  type    = number
+  default = 16
+}
+
+variable "ai_boot_volume_gb" {
+  type    = number
+  default = 50 # The smallest boot volume OCI accepts
+}
+
+variable "ai_model_port" {
+  type        = number
+  default     = 11434
+  description = "Where the model server listens. Only the lab subnet reaches it."
 }
 
 # ---- Cloudflare ----

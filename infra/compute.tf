@@ -2,6 +2,10 @@ data "oci_identity_availability_domains" "ads" {
   compartment_id = var.tenancy_ocid
 }
 
+locals {
+  availability_domain = data.oci_identity_availability_domains.ads.availability_domains[var.availability_domain_index].name
+}
+
 data "oci_core_images" "ubuntu_arm" {
   compartment_id           = local.compartment
   operating_system         = "Canonical Ubuntu"
@@ -13,7 +17,7 @@ data "oci_core_images" "ubuntu_arm" {
 
 resource "oci_core_instance" "lab" {
   compartment_id      = local.compartment
-  availability_domain = data.oci_identity_availability_domains.ads.availability_domains[var.availability_domain_index].name
+  availability_domain = local.availability_domain
   display_name        = "lab"
   shape               = "VM.Standard.A1.Flex"
 
@@ -45,7 +49,7 @@ resource "oci_core_instance" "lab" {
 
   lifecycle {
     # ADR-0002: never recreate the VM implicitly
-    ignore_changes = [source_details[0].source_id, metadata["user_data"]]
+    ignore_changes = [source_details, metadata["user_data"]]
   }
 }
 

@@ -56,13 +56,19 @@ find_app() {
   api GET /applications | jq -r --arg name "$name" '.[] | select(.name == $name) | .uuid'
 }
 
+find_database() {
+  local name="$1"
+  api GET /databases | jq -r --arg name "$name" '.[] | select(.name == $name) | .uuid'
+}
+
 create_app() {
   local body="$1"
   api POST /applications/public "$body" | jq -r .uuid
 }
 
 find_server() {
-  api GET /servers | jq -r '.[] | select(.name == "localhost") | .uuid'
+  local name="${1:-localhost}"
+  api GET /servers | jq -r --arg name "$name" '.[] | select(.name == $name) | .uuid'
 }
 
 deploy() {

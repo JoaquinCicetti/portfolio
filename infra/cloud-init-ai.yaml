@@ -1,0 +1,31 @@
+#cloud-config
+write_files:
+  - path: /etc/ssh/sshd_config.d/10-lab.conf
+    content: |
+      PasswordAuthentication no
+      PermitRootLogin prohibit-password
+  - path: /etc/fail2ban/jail.d/lab.local
+    content: |
+      [DEFAULT]
+      ignoreip = 127.0.0.1/8 ::1 10.0.0.0/16
+  # Docker's networks must stay outside the VCN, or the lab becomes unreachable.
+  - path: /etc/docker/daemon.json
+    content: |
+      {
+        "default-address-pools": [{ "base": "10.200.0.0/16", "size": 24 }],
+        "log-driver": "json-file",
+        "log-opts": { "max-file": "3", "max-size": "10m" }
+      }
+  - path: /etc/apt/apt.conf.d/20auto-upgrades
+    content: |
+      APT::Periodic::Update-Package-Lists "1";
+      APT::Periodic::Unattended-Upgrade "1";
+
+runcmd:
+  - DEBIAN_FRONTEND=noninteractive apt-get update
+  - DEBIAN_FRONTEND=noninteractive apt-get upgrade -y
+  - DEBIAN_FRONTEND=noninteractive apt-get install -y unattended-upgrades fail2ban jq
+  - systemctl restart ssh
+  - systemctl enable --now fail2ban
+  # Coolify manages this host over SSH but expects Docker to be there.
+  - curl -fsSL https://get.docker.com | sh

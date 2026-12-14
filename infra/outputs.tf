@@ -30,3 +30,11 @@ output "s3_secret_access_key" {
 output "region" {
   value = var.region
 }
+
+output "ai_private_ip" {
+  value = oci_core_instance.ai.private_ip
+}
+
+output "ai_ssh" {
+  value = "ssh -J ubuntu@${oci_core_public_ip.lab.ip_address} ubuntu@${oci_core_instance.ai.private_ip}"
+}
