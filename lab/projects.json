@@ -233,12 +233,13 @@
     ],
     "color": "#e74c3c",
     "form": "bubble",
-    "kind": "static",
+    "kind": "app",
     "url": "https://real-time-chat.joaquincicetti.com.ar",
     "repo": "https://github.com/JoaquinCicetti/real-time-chat",
+    "coolifyUuid": "jwqw6lasyjbg0iaqs26sz33i",
     "tags": ["react", "real-time", "2019"],
     "created": "2019-10-28",
-    "enabled": false
+    "enabled": true
   },
   {
     "id": "cocktail-finder",
