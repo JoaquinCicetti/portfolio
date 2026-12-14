@@ -1,5 +1,5 @@
 locals {
-  ai_ports_from_lab = [22, var.ai_model_port]
+  ai_ports_from_lab = [22, var.ai_model_port, var.ai_chat_port]
 }
 
 resource "oci_core_nat_gateway" "ai" {

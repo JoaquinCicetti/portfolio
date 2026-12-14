@@ -65,6 +65,12 @@ variable "ai_model_port" {
   description = "Where the model server listens. Only the lab subnet reaches it."
 }
 
+variable "ai_chat_port" {
+  type        = number
+  default     = 8788
+  description = "Where real-time-chat listens on the ai VM. The lab's proxy forwards to it."
+}
+
 # ---- Cloudflare ----
 variable "cloudflare_api_token" {
   type      = string

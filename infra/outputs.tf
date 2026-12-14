@@ -38,3 +38,7 @@ output "ai_private_ip" {
 output "ai_ssh" {
   value = "ssh -J ubuntu@${oci_core_public_ip.lab.ip_address} ubuntu@${oci_core_instance.ai.private_ip}"
 }
+
+output "ai_chat_port" {
+  value = var.ai_chat_port
+}

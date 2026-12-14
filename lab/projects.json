@@ -213,20 +213,21 @@
   {
     "id": "real-time-chat",
     "name": "Real-time chat",
-    "blurb": "A 2019 chat built to try Firebase's real-time database, rebuilt to sync between your own tabs.",
-    "story": "In October 2019 I wanted to try Firebase's real-time database, so I built a small chat on it: every message was a Firestore document and every open window heard about it without a refresh. The Firebase project was later shut down and the chat went dark. In 2026 I rebuilt it on current tooling with the backend behind one small interface; for now messages live in your browser and sync between your own tabs.",
+    "blurb": "A 2019 Firebase chat, now answered by a small open model on my own server that remembers who it talks to.",
+    "story": "In October 2019 I wanted to try Firebase's real-time database, so I built a small chat on it: every message was a Firestore document and every open window heard about it without a refresh. The Firebase project was later shut down and the chat went dark. In 2026 I rebuilt it, and now there is someone on the other side again: Eco, a small open model running on the lab's second machine. It keeps what you tell it under your browser's fingerprint, and when you come back another day it brings it up.",
     "highlights": [
-      "Open it in two windows: messages, deletions and a typing notice arrive without a refresh",
-      "The backend is one interface, filled by Firestore in 2019 and by BroadcastChannel today",
-      "Icons morph into each other, from a hand-picked set of SVG paths"
+      "Come back another day and the bot greets you with what you told it last time",
+      "Every message is embedded and stored in Postgres with pgvector, and the nearest ones are recalled for each reply",
+      "A 2B model on two ARM cores, streamed token by token; \\forget erases you"
     ],
     "stack": [
       "TypeScript",
       "React",
-      "React Router",
+      "Hono",
+      "Postgres",
+      "pgvector",
+      "Ollama",
       "Motion",
-      "Flubber",
-      "Sass",
       "Vite",
       "Vitest"
     ],
