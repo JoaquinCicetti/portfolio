@@ -1,3 +1,4 @@
+import { AiPanel } from './AiPanel.tsx'
 import { InstancePanel } from './InstancePanel.tsx'
 import { ServicePanel } from './ServicePanel.tsx'
 import { useVitals } from './useVitals.ts'
@@ -24,6 +25,7 @@ export function GroundControl({ onUnauthorized }: { onUnauthorized: () => void }
       {vitals && (
         <>
           <InstancePanel instance={vitals.instance} history={vitals.history} />
+          <AiPanel reading={vitals.ai} />
           <ServicePanel services={vitals.services} />
         </>
       )}

@@ -36,11 +36,37 @@ export interface ServiceVital {
   status: ProjectStatus
   url?: string
   latencyMs?: number
+  usage?: ServiceUsage
 }
+
+export interface ServiceUsage {
+  /** Share of its host's processor time, 0 to 1. */
+  cpu: number
+  memoryBytes: number
+}
+
+export interface LoadedModel {
+  name: string
+  memoryBytes: number
+}
+
+export interface AiVitals {
+  cores: number
+  containers: number
+  /** Share of processor time its containers use, 0 to 1. */
+  cpu: number
+  /** Memory its containers hold, out of the machine's total. */
+  memory: Capacity
+  models: LoadedModel[]
+}
+
+export type AiReading =
+  { state: 'off' } | { state: 'down' } | { state: 'up'; vitals: AiVitals }
 
 export interface VitalsView {
   instance: InstanceVitals
   history: VitalsSample[]
   services: ServiceVital[]
+  ai: AiReading
   mockCoolify: boolean
 }
