@@ -19,6 +19,7 @@ The project's own repo serves the favicon. Copy the SVG into its public folder a
 | luminaire        | `apps/web/public/favicon.svg`                                                                          |
 | thesis           | `docs/public/favicon.svg`, `app/src/renderer/public/favicon.svg`, and the slides' `public/favicon.svg` |
 | wiz              | `icon.svg`, shown at the top of the README                                                             |
+| rag              | `docs/public/favicon.svg`                                                                              |
 
 When a new emblem form joins the helix, draw its favicon here too. External (`link`) projects get none, unless their repo shows it, as wiz does in its README.
 

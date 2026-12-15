@@ -273,6 +273,27 @@
     "enabled": true
   },
   {
+    "id": "rag",
+    "name": "RAG, by hand",
+    "blurb": "A retrieval-augmented generation system built without frameworks, where every search change is measured and written up.",
+    "story": "A question-answering system over documents that I am building one piece at a time, with no LangChain or LlamaIndex, to understand what each piece does. It reads PDFs and web pages, splits them into passages, embeds them, searches them and answers with citations. Before changing how it searches, I built a way to score the search, so better is a number and not a feeling. The site is the notebook: each step lists the options, the decision and the result, and some pages run the project's own code in your browser.",
+    "highlights": [
+      "A question set scores every search change: recall, precision, MRR and nDCG",
+      "Four chunking strategies you can try on your own text in the browser",
+      "An agent that finds open-access papers and indexes them"
+    ],
+    "stack": ["TypeScript", "Bun", "Hono", "Qdrant", "Ollama", "VitePress", "Vue"],
+    "color": "#c77dff",
+    "form": "pages",
+    "kind": "static",
+    "url": "https://rag.joaquincicetti.com.ar",
+    "urlLabel": "Read the notebook",
+    "repo": "https://github.com/JoaquinCicetti/rag",
+    "tags": ["ai", "retrieval", "evaluation"],
+    "created": "2026-09-07",
+    "enabled": true
+  },
+  {
     "id": "thesis",
     "name": "Engine Test Bench",
     "blurb": "My engineering thesis: a combustion engine dynamometer, automated, with its acquisition app running against a simulated bench.",
