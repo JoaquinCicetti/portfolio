@@ -20,6 +20,48 @@ export function filleted(points: Vector3[], radius: number) {
   return path
 }
 
+function crossOf(a: Vector3, b: Vector3) {
+  return a.x * b.y - a.y * b.x
+}
+
+function sideStepOf(from: Vector3, to: Vector3, distance: number) {
+  const along = to.clone().sub(from).normalize()
+  return new Vector3(-along.y, along.x, 0).multiplyScalar(distance)
+}
+
+function meetingPoint(
+  first: Vector3,
+  firstAlong: Vector3,
+  second: Vector3,
+  secondAlong: Vector3,
+) {
+  const turn = crossOf(firstAlong, secondAlong)
+  if (Math.abs(turn) < 1e-6) {
+    return second.clone()
+  }
+  const gap = second.clone().sub(first)
+  const reach = crossOf(gap, secondAlong) / turn
+  return first.clone().addScaledVector(firstAlong, reach)
+}
+
+export function parallelTo(points: Vector3[], distance: number) {
+  const shifted = points.slice(0, -1).map((from, index) => {
+    const to = points[index + 1]
+    const step = sideStepOf(from, to, distance)
+    return { start: from.clone().add(step), along: to.clone().sub(from) }
+  })
+  const first = shifted[0]
+  const last = shifted[shifted.length - 1]
+  const lane = [first.start.clone()]
+  for (let index = 1; index < shifted.length; index += 1) {
+    const before = shifted[index - 1]
+    const after = shifted[index]
+    lane.push(meetingPoint(before.start, before.along, after.start, after.along))
+  }
+  lane.push(last.start.clone().add(last.along))
+  return lane
+}
+
 export function serpentine(
   from: Vector3,
   to: Vector3,
