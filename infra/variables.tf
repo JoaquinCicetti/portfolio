@@ -77,6 +77,12 @@ variable "ai_rag_port" {
   description = "Where the rag app listens on the ai VM. The lab's proxy forwards to it."
 }
 
+variable "ai_stats_port" {
+  type        = number
+  default     = 2375
+  description = "Where the read-only Docker proxy listens on the ai VM. Ground control reads container load from it."
+}
+
 # ---- Cloudflare ----
 variable "cloudflare_api_token" {
   type      = string

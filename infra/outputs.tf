@@ -46,3 +46,7 @@ output "ai_chat_port" {
 output "ai_rag_port" {
   value = var.ai_rag_port
 }
+
+output "ai_stats_port" {
+  value = var.ai_stats_port
+}
