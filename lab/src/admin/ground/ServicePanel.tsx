@@ -1,4 +1,5 @@
 import type { ServiceKind, ServiceVital } from '../../../shared/vitals.ts'
+import { formatGigabytes, formatPercent } from './format.ts'
 import { StatusDot } from '../../ui/StatusDot.tsx'
 
 const KIND_LABEL: Record<ServiceKind, string> = {
@@ -12,6 +13,7 @@ const KIND_LABEL: Record<ServiceKind, string> = {
 function ServiceRow({ service }: { service: ServiceVital }) {
   const shortUrl = service.url?.replace(/^https?:\/\//, '')
   const hasLatency = service.latencyMs !== undefined
+  const { usage } = service
 
   return (
     <li className="flex items-center gap-4 bg-paper px-5 py-3.5">
@@ -33,6 +35,11 @@ function ServiceRow({ service }: { service: ServiceVital }) {
           </a>
         )}
       </div>
+      {usage && (
+        <span className="font-mono text-[11px] tabular-nums text-ink-muted">
+          {formatPercent(usage.cpu)} cpu · {formatGigabytes(usage.memoryBytes)} GB
+        </span>
+      )}
       {hasLatency && (
         <span className="font-mono text-[11px] tabular-nums text-ink-muted">
           {service.latencyMs} ms
