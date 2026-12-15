@@ -1,5 +1,5 @@
 import type { Project } from '../../shared/types.ts'
-import type { ServiceVital } from '../../shared/vitals.ts'
+import type { ServiceKind, ServiceVital } from '../../shared/vitals.ts'
 import type { Coolify, CoolifyApp } from '../coolify/index.ts'
 import { probeUrl } from '../probe.ts'
 import { listProjects } from '../registry.ts'
@@ -12,8 +12,14 @@ interface Cached {
   services: ServiceVital[]
 }
 
-function appService(app: CoolifyApp): ServiceVital {
-  return { id: app.uuid, name: app.name, kind: 'app', status: app.state, url: app.url }
+function managedService(kind: ServiceKind) {
+  return (app: CoolifyApp): ServiceVital => ({
+    id: app.uuid,
+    name: app.name,
+    kind,
+    status: app.state,
+    url: app.url,
+  })
 }
 
 async function staticService(project: Project): Promise<ServiceVital> {
@@ -43,7 +49,20 @@ function staticSites(): Promise<ServiceVital[]> {
 export function createServiceWatch(coolify: Coolify) {
   let cached: Cached | null = null
 
-  async function controlPlaneAndApps(): Promise<ServiceVital[]> {
+  async function serversAndDatabases(): Promise<ServiceVital[]> {
+    try {
+      const servers = await coolify.servers()
+      const databases = await coolify.databases()
+      return [
+        ...servers.map(managedService('server')),
+        ...databases.map(managedService('database')),
+      ]
+    } catch {
+      return []
+    }
+  }
+
+  async function controlPlaneAndManaged(): Promise<ServiceVital[]> {
     const startedAt = performance.now()
     let apps: CoolifyApp[]
     try {
@@ -53,7 +72,8 @@ export function createServiceWatch(coolify: Coolify) {
     }
     const latencyMs = Math.round(performance.now() - startedAt)
     const controlPlane: ServiceVital = { ...CONTROL_PLANE, status: 'running', latencyMs }
-    return [controlPlane, ...apps.map(appService)]
+    const infrastructure = await serversAndDatabases()
+    return [controlPlane, ...infrastructure, ...apps.map(managedService('app'))]
   }
 
   async function list(): Promise<ServiceVital[]> {
@@ -61,7 +81,7 @@ export function createServiceWatch(coolify: Coolify) {
     if (cached && isFresh) {
       return cached.services
     }
-    const [managed, sites] = await Promise.all([controlPlaneAndApps(), staticSites()])
+    const [managed, sites] = await Promise.all([controlPlaneAndManaged(), staticSites()])
     const services = [...managed, ...sites]
     cached = { at: Date.now(), services }
     return services

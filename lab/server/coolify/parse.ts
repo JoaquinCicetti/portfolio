@@ -33,6 +33,43 @@ export function parseApplication(raw: RawApplication): CoolifyApp {
   }
 }
 
+export interface RawDatabase {
+  uuid: string
+  name: string
+  status?: string
+}
+
+export function parseDatabase(raw: RawDatabase): CoolifyApp {
+  return { uuid: raw.uuid, name: raw.name, state: parseAppState(raw.status) }
+}
+
+interface RawServerHealth {
+  is_reachable?: boolean
+  is_usable?: boolean
+}
+
+export interface RawServer extends RawServerHealth {
+  uuid: string
+  name: string
+  settings?: RawServerHealth
+}
+
+function serverState(raw: RawServer): AppState {
+  const reachable = raw.is_reachable ?? raw.settings?.is_reachable
+  const usable = raw.is_usable ?? raw.settings?.is_usable
+  if (reachable === undefined) {
+    return 'unknown'
+  }
+  if (!reachable) {
+    return 'stopped'
+  }
+  return usable === false ? 'degraded' : 'running'
+}
+
+export function parseServer(raw: RawServer): CoolifyApp {
+  return { uuid: raw.uuid, name: raw.name, state: serverState(raw) }
+}
+
 interface LogLine {
   output: string
   hidden?: boolean
