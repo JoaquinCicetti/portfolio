@@ -21,7 +21,7 @@ The admin could switch projects on and off, but said nothing about the machine t
 - History is lost when the lab restarts, and there is none from before the page was opened beyond 15 minutes.
 - Nothing alerts. Ground control only shows a problem to someone looking at it.
 - If the lab container is ever given a memory or processor limit, the readings stay those of the host.
-- Per-container usage is not shown. That needs the Docker socket, which the lab does not mount.
+- Per-container usage is not shown for the lab VM. That needs the Docker socket, which the lab does not mount. The `ai` VM's is read through a proxy (ADR-0024).
 - If the lab's Coolify token cannot read servers or databases, those rows are left out and the rest still shows.
 - Coolify's own database, proxy and realtime containers are not listed one by one; they show only through Coolify answering or not.
 - With the mock client the apps are stand-ins, and the instance readings are the development machine.

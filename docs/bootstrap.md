@@ -147,3 +147,12 @@ After `tofu apply` (it opens the app's port to the lab subnet) and with the tunn
 infra/coolify/rag.sh
 ```
 It pulls the models, creates a Qdrant and the `rag` app on the `ai` VM, and makes the lab's proxy send `rag.<domain>` to it, except `/docs`, which stays with the static host (ADR-0023). The script generates `RAG_ADMIN_PASSWORD` in `.env.coolify`; the app's admin panel asks for it before it ingests links. Run the script again to redeploy after the rag repository changes.
+
+## 11. ai server load
+
+```bash
+cd infra && tofu apply
+infra/coolify/ai-stats.sh
+```
+
+`tofu apply` opens the proxy's port to the lab subnet. The script starts a read-only Docker proxy on the `ai` VM and tells the lab where it and the model server are, so ground control shows that machine's load (ADR-0024). It needs the tunnel.
