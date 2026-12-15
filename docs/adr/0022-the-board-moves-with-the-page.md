@@ -15,9 +15,10 @@ The projects section was one window tall per project, and the board travelled on
 
 - The section's height comes from the camera: one project takes as many pixels of scroll as a chip spacing covers on screen at the focused chip (`lab/src/showcase/framing.ts`). The board then moves with the page, like something printed on it.
 - The numbers both sides need (field of view, board tilt, chip spacing, camera distance) live in `framing.ts`, which does not import three.js, so the page can size the section before the scene chunk loads.
-- On touch screens the board follows the scroll position with no smoothing; native touch scrolling is already continuous. With a mouse or trackpad a short smoothing stays, to soften wheel steps.
+- The board follows the scroll position with no smoothing, on every device. A short smoothing was tried for mouse wheels and read as lag next to the rest of the page, which scrolls natively.
 - Scroll progress is measured against the sticky stage, not the window, so a phone's collapsing address bar does not shift it.
 - Wires, vias and pulses are about 1.5 times thicker.
+- Bus wires run at 45 degrees between chips, in parallel lanes that keep their spacing through every bend, and one lane per group carries a length-matching meander. The outer wires jog inward between chips.
 
 ## Consequences
 
