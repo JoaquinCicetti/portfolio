@@ -20,6 +20,7 @@ VECTORS_TAG="v1.19.0"
 VECTORS_PORT="6333"
 VECTORS_PATH="/qdrant/storage"
 ROUTE_ON_LAB="/data/coolify/proxy/dynamic/rag.yaml"
+DATA_PATH="/data"
 
 read_rag_port() {
   cd "$ROOT/infra"
@@ -92,6 +93,21 @@ ensure_app() {
   create_app "$body"
 }
 
+ensure_data_volume() {
+  local app="$1"
+  local mounted
+  mounted="$(api GET "/applications/$app/storages" \
+    | jq --arg path "$DATA_PATH" '[.. | objects | select(.mount_path? == $path)] | length')"
+  if [ "$mounted" != "0" ]; then
+    return
+  fi
+
+  local storage
+  storage="$(jq -n --arg path "$DATA_PATH" \
+    '{type: "persistent", name: "rag-data", mount_path: $path}')"
+  api POST "/applications/$app/storages" "$storage" > /dev/null
+}
+
 set_env() {
   local app="$1"
   local body
@@ -105,7 +121,8 @@ set_env() {
       {key: "EMBED_MODEL", value: $embed},
       {key: "EMBED_DIM", value: $dim},
       {key: "TRACES_ENABLED", value: "false"},
-      {key: "ADMIN_PASSWORD", value: env.RAG_ADMIN_PASSWORD}
+      {key: "ADMIN_PASSWORD", value: env.RAG_ADMIN_PASSWORD},
+      {key: "OPENROUTER_API_KEY", value: (env.OPENROUTER_API_KEY // "")}
     ]}')"
   api PATCH "/applications/$app/envs/bulk" "$body" > /dev/null
 }
@@ -140,6 +157,7 @@ main() {
   echo "qdrant    $vectors  deployment $(deploy "$vectors")"
 
   app="$(ensure_app "$project" "$server")"
+  ensure_data_volume "$app"
   set_env "$app"
   route_config | on_lab "sudo install -m 644 /dev/stdin $ROUTE_ON_LAB"
 
