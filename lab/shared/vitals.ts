@@ -27,7 +27,7 @@ export interface InstanceVitals {
   disk: Capacity
 }
 
-export type ServiceKind = 'control' | 'app' | 'static'
+export type ServiceKind = 'control' | 'server' | 'database' | 'app' | 'static'
 
 export interface ServiceVital {
   id: string

@@ -18,6 +18,14 @@ interface MockDeployment {
   startedAt: number
 }
 
+async function databases(): Promise<CoolifyApp[]> {
+  return [{ uuid: 'mock-postgres', name: 'postgres', state: 'running' }]
+}
+
+async function servers(): Promise<CoolifyApp[]> {
+  return [{ uuid: 'mock-server', name: 'localhost', state: 'running' }]
+}
+
 export function createMockCoolify(): Coolify {
   const apps = new Map<string, AppState>()
   const deployments = new Map<string, MockDeployment>()
@@ -80,5 +88,15 @@ export function createMockCoolify(): Coolify {
     }
   }
 
-  return { mock: true, applications, appState, start, stop, deploy, deployment }
+  return {
+    mock: true,
+    applications,
+    databases,
+    servers,
+    appState,
+    start,
+    stop,
+    deploy,
+    deployment,
+  }
 }

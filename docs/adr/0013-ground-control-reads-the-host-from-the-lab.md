@@ -11,7 +11,8 @@ The admin could switch projects on and off, but said nothing about the machine t
 - The lab server reads the instance itself. A container without resource limits sees the host's `/proc`, so processor times, load, uptime and `/proc/meminfo` are the host's. Disk is the filesystem behind `DATA_DIR`, a Docker volume on the host's root disk.
 - Memory in use is `MemTotal - MemAvailable`, so the page cache does not count as used.
 - A sampler takes a reading every 5 s and keeps the last 180 in memory (15 minutes). Nothing is written to disk.
-- Services are: Coolify (up when its API answers, with the response time), every Coolify application as the API lists it, and every static project in the registry, probed over its public address.
+- Services are: Coolify (up when its API answers, with the response time), every server, database and application as the Coolify API lists it, and every static project in the registry, probed over its public address. The model server and the vector database are Coolify applications, so they are in that list.
+- A server reads `running` when Coolify can reach and use it, `degraded` when it is reachable but not usable, and `stopped` when it is not reachable.
 - A static project that is switched off reads `offline`. One that is switched on but does not answer reads `degraded`.
 - `GET /api/admin/vitals` returns all of it behind the admin session. The admin opens on this view.
 
@@ -21,5 +22,6 @@ The admin could switch projects on and off, but said nothing about the machine t
 - Nothing alerts. Ground control only shows a problem to someone looking at it.
 - If the lab container is ever given a memory or processor limit, the readings stay those of the host.
 - Per-container usage is not shown. That needs the Docker socket, which the lab does not mount.
+- If the lab's Coolify token cannot read servers or databases, those rows are left out and the rest still shows.
 - Coolify's own database, proxy and realtime containers are not listed one by one; they show only through Coolify answering or not.
 - With the mock client the apps are stand-ins, and the instance readings are the development machine.

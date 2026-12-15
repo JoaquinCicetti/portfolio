@@ -12,6 +12,8 @@ export interface CoolifyApp {
 export interface Coolify {
   readonly mock: boolean
   applications(): Promise<CoolifyApp[]>
+  databases(): Promise<CoolifyApp[]>
+  servers(): Promise<CoolifyApp[]>
   appState(uuid: string): Promise<AppState>
   start(uuid: string): Promise<void>
   stop(uuid: string): Promise<void>

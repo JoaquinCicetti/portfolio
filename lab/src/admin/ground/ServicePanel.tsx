@@ -3,6 +3,8 @@ import { StatusDot } from '../../ui/StatusDot.tsx'
 
 const KIND_LABEL: Record<ServiceKind, string> = {
   control: 'control plane',
+  server: 'server',
+  database: 'database',
   app: 'app',
   static: 'static',
 }
