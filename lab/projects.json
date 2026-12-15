@@ -147,34 +147,6 @@
     "enabled": true
   },
   {
-    "id": "lotech",
-    "name": "Lotech",
-    "blurb": "A machine that doses, weighs and grinds pills, with its control app running as a browser simulator.",
-    "story": "Lotech is a machine that doses pills one at a time, weighs each one, grinds the batch and caps the jar. The hardware was designed and built by Lotec; this project is its Arduino firmware and the desktop app that controls it. The same app runs here in the browser against a simulated controller, so you can start a batch, jam the elevator or hit the emergency stop.",
-    "highlights": [
-      "The real control app, wired to a simulated controller in the browser",
-      "A 3D view of the machine that follows the batch live",
-      "Arduino Mega firmware talking to the app over a serial protocol"
-    ],
-    "stack": [
-      "TypeScript",
-      "Electron",
-      "React",
-      "Three.js",
-      "Zustand",
-      "C++",
-      "PlatformIO"
-    ],
-    "color": "#2fa4dd",
-    "form": "capsule",
-    "kind": "static",
-    "url": "https://lotech.joaquincicetti.com.ar",
-    "repo": "https://github.com/JoaquinCicetti/lotech",
-    "tags": ["hardware", "electron", "simulator"],
-    "created": "2025-09-07",
-    "enabled": true
-  },
-  {
     "id": "cultivation-room",
     "name": "Cultivation Room",
     "blurb": "A scroll-driven landing for Growcast: a light 2D page with a floating isometric grow room in 3D.",
@@ -200,6 +172,54 @@
     "repo": "https://github.com/JoaquinCicetti/cultivation-room",
     "tags": ["landing", "3d", "scroll"],
     "created": "2026-06-14",
+    "enabled": true
+  },
+  {
+    "id": "luminaire",
+    "name": "Luminaire",
+    "blurb": "A local control desk for Tuya lights and smart plugs, with its real core running on simulated devices in the browser.",
+    "story": "Luminaire is a control desk for Tuya lights and smart plugs that talks to them over the local network, with no cloud at runtime. It has scenes, animated effects, schedules that follow the clock or the sun, and an energy page for metering plugs. The demo runs the same core in a browser tab against simulated devices that speak the same raw data points as the hardware, so nothing here touches a real lamp.",
+    "highlights": [
+      "One core behind a driver interface: tuyapi on the server, a simulator in the browser",
+      "Effects, schedules by clock or by sunrise and sunset, and energy history from metering plugs",
+      "Live updates over server-sent events, and a command palette"
+    ],
+    "stack": ["TypeScript", "React", "Express", "tuyapi", "zod", "Vite", "Vitest"],
+    "color": "#f2b84b",
+    "form": "bulb",
+    "kind": "static",
+    "url": "https://luminaire.joaquincicetti.com.ar",
+    "repo": "https://github.com/JoaquinCicetti/luminaire",
+    "tags": ["smart home", "tuya", "simulator"],
+    "created": "2026-07-04",
+    "enabled": true
+  },
+  {
+    "id": "lotech",
+    "name": "Lotech",
+    "blurb": "A machine that doses, weighs and grinds pills, with its control app running as a browser simulator.",
+    "story": "Lotech is a machine that doses pills one at a time, weighs each one, grinds the batch and caps the jar. The hardware was designed and built by Lotec; this project is its Arduino firmware and the desktop app that controls it. The same app runs here in the browser against a simulated controller, so you can start a batch, jam the elevator or hit the emergency stop.",
+    "highlights": [
+      "The real control app, wired to a simulated controller in the browser",
+      "A 3D view of the machine that follows the batch live",
+      "Arduino Mega firmware talking to the app over a serial protocol"
+    ],
+    "stack": [
+      "TypeScript",
+      "Electron",
+      "React",
+      "Three.js",
+      "Zustand",
+      "C++",
+      "PlatformIO"
+    ],
+    "color": "#2fa4dd",
+    "form": "capsule",
+    "kind": "static",
+    "url": "https://lotech.joaquincicetti.com.ar",
+    "repo": "https://github.com/JoaquinCicetti/lotech",
+    "tags": ["hardware", "electron", "simulator"],
+    "created": "2025-09-07",
     "enabled": true
   },
   {
@@ -243,23 +263,92 @@
     "enabled": true
   },
   {
-    "id": "luminaire",
-    "name": "Luminaire",
-    "blurb": "A local control desk for Tuya lights and smart plugs, with its real core running on simulated devices in the browser.",
-    "story": "Luminaire is a control desk for Tuya lights and smart plugs that talks to them over the local network, with no cloud at runtime. It has scenes, animated effects, schedules that follow the clock or the sun, and an energy page for metering plugs. The demo runs the same core in a browser tab against simulated devices that speak the same raw data points as the hardware, so nothing here touches a real lamp.",
+    "id": "bunker",
+    "name": "Bunker",
+    "blurb": "The home automation hub that ran my flat, with its real orchestrator running in a browser simulator.",
+    "story": "Bunker is the home automation hub that ran my flat in 2020 and 2021: ESP8266 boards, Wiz bulbs and a web UI behind one orchestrator, where every command is a typed, validated, acknowledged promise. The simulator runs that same orchestrator in a browser tab with virtual devices, so you can unplug one or lose an acknowledgement and watch what the system does. Built with Ivo Elbert, Mauricio Muratori and Tomás López.",
     "highlights": [
-      "One core behind a driver interface: tuyapi on the server, a simulator in the browser",
-      "Effects, schedules by clock or by sunrise and sunset, and energy history from metering plugs",
-      "Live updates over server-sent events, and a command palette"
+      "A protocol the compiler checks: a command with the wrong payload does not build",
+      "Commands are promises that resolve on the device's acknowledgement and reject on a timeout",
+      "The real orchestrator in a browser, with a live log of every message"
     ],
-    "stack": ["TypeScript", "React", "Express", "tuyapi", "zod", "Vite", "Vitest"],
-    "color": "#f2b84b",
-    "form": "bulb",
+    "stack": [
+      "TypeScript",
+      "socket.io",
+      "React",
+      "Redux Toolkit",
+      "Sass",
+      "Arduino",
+      "VitePress",
+      "Vitest"
+    ],
+    "color": "#cf6f6f",
+    "form": "hub",
     "kind": "static",
-    "url": "https://luminaire.joaquincicetti.com.ar",
-    "repo": "https://github.com/JoaquinCicetti/luminaire",
-    "tags": ["smart home", "tuya", "simulator"],
-    "created": "2026-07-04",
+    "url": "https://bunker.joaquincicetti.com.ar",
+    "repo": "https://github.com/JoaquinCicetti/bunker",
+    "tags": ["typescript", "socket.io", "esp8266"],
+    "created": "2020-04-05",
+    "enabled": true
+  },
+  {
+    "id": "real-time-chat",
+    "name": "Real-time chat",
+    "blurb": "A 2019 Firebase chat, now answered by a small open model on my own server that remembers who it talks to.",
+    "story": "In October 2019 I wanted to try Firebase's real-time database, so I built a small chat on it: every message was a Firestore document and every open window heard about it without a refresh. The Firebase project was later shut down and the chat went dark. In 2026 I rebuilt it, and now there is someone on the other side again: Eco, a small open model running on the lab's second machine. It keeps what you tell it under your browser's fingerprint, and when you come back another day it brings it up.",
+    "highlights": [
+      "Come back another day and the bot greets you with what you told it last time",
+      "Every message is embedded and stored in Postgres with pgvector, and the nearest ones are recalled for each reply",
+      "A 2B model on two ARM cores, streamed token by token; \\forget erases you"
+    ],
+    "stack": [
+      "TypeScript",
+      "React",
+      "Hono",
+      "Postgres",
+      "pgvector",
+      "Ollama",
+      "Motion",
+      "Vite",
+      "Vitest"
+    ],
+    "color": "#e74c3c",
+    "form": "bubble",
+    "kind": "app",
+    "url": "https://real-time-chat.joaquincicetti.com.ar",
+    "repo": "https://github.com/JoaquinCicetti/real-time-chat",
+    "coolifyUuid": "jwqw6lasyjbg0iaqs26sz33i",
+    "tags": ["react", "real-time", "2019"],
+    "created": "2019-10-28",
+    "enabled": true
+  },
+  {
+    "id": "cocktail-finder",
+    "name": "Cocktail finder",
+    "blurb": "A 2019 React and Redux hiring challenge: search cocktails as you type and keep your favourites.",
+    "story": "A three-day hiring challenge from October 2019: an auto-suggest search over TheCocktailDB with React, Redux and Thunk. As an extra I added favourites shared by every visitor through Firebase, which later broke the app when that project was shut down. In 2026 I rebuilt it on Redux Toolkit, kept the favourites in the browser and fixed what the 2019 version got wrong: it searched on every keystroke and could show an old answer over a newer one.",
+    "highlights": [
+      "The search waits until you stop typing and drops answers that arrive out of order",
+      "Favourites survive a reload, with no account and no backend",
+      "The same morphing icons and light and dark themes as the chat, written the same week"
+    ],
+    "stack": [
+      "TypeScript",
+      "React",
+      "Redux Toolkit",
+      "Motion",
+      "Flubber",
+      "Sass",
+      "Vite",
+      "Vitest"
+    ],
+    "color": "#ed5e93",
+    "form": "cocktail",
+    "kind": "static",
+    "url": "https://cocktail-finder.joaquincicetti.com.ar",
+    "repo": "https://github.com/JoaquinCicetti/cocktail-finder",
+    "tags": ["react", "redux", "2019"],
+    "created": "2019-10-16",
     "enabled": true
   },
   {
@@ -307,95 +396,6 @@
     ],
     "tags": ["thesis", "electron", "simulator"],
     "created": "2019-06-29",
-    "enabled": true
-  },
-  {
-    "id": "bunker",
-    "name": "Bunker",
-    "blurb": "The home automation hub that ran my flat, with its real orchestrator running in a browser simulator.",
-    "story": "Bunker is the home automation hub that ran my flat in 2020 and 2021: ESP8266 boards, Wiz bulbs and a web UI behind one orchestrator, where every command is a typed, validated, acknowledged promise. The simulator runs that same orchestrator in a browser tab with virtual devices, so you can unplug one or lose an acknowledgement and watch what the system does. Built with Ivo Elbert, Mauricio Muratori and Tomás López.",
-    "highlights": [
-      "A protocol the compiler checks: a command with the wrong payload does not build",
-      "Commands are promises that resolve on the device's acknowledgement and reject on a timeout",
-      "The real orchestrator in a browser, with a live log of every message"
-    ],
-    "stack": [
-      "TypeScript",
-      "socket.io",
-      "React",
-      "Redux Toolkit",
-      "Sass",
-      "Arduino",
-      "VitePress",
-      "Vitest"
-    ],
-    "color": "#cf6f6f",
-    "form": "hub",
-    "kind": "static",
-    "url": "https://bunker.joaquincicetti.com.ar",
-    "repo": "https://github.com/JoaquinCicetti/bunker",
-    "tags": ["typescript", "socket.io", "esp8266"],
-    "created": "2020-04-05",
-    "enabled": true
-  },
-  {
-    "id": "cocktail-finder",
-    "name": "Cocktail finder",
-    "blurb": "A 2019 React and Redux hiring challenge: search cocktails as you type and keep your favourites.",
-    "story": "A three-day hiring challenge from October 2019: an auto-suggest search over TheCocktailDB with React, Redux and Thunk. As an extra I added favourites shared by every visitor through Firebase, which later broke the app when that project was shut down. In 2026 I rebuilt it on Redux Toolkit, kept the favourites in the browser and fixed what the 2019 version got wrong: it searched on every keystroke and could show an old answer over a newer one.",
-    "highlights": [
-      "The search waits until you stop typing and drops answers that arrive out of order",
-      "Favourites survive a reload, with no account and no backend",
-      "The same morphing icons and light and dark themes as the chat, written the same week"
-    ],
-    "stack": [
-      "TypeScript",
-      "React",
-      "Redux Toolkit",
-      "Motion",
-      "Flubber",
-      "Sass",
-      "Vite",
-      "Vitest"
-    ],
-    "color": "#ed5e93",
-    "form": "cocktail",
-    "kind": "static",
-    "url": "https://cocktail-finder.joaquincicetti.com.ar",
-    "repo": "https://github.com/JoaquinCicetti/cocktail-finder",
-    "tags": ["react", "redux", "2019"],
-    "created": "2019-10-16",
-    "enabled": true
-  },
-  {
-    "id": "real-time-chat",
-    "name": "Real-time chat",
-    "blurb": "A 2019 Firebase chat, now answered by a small open model on my own server that remembers who it talks to.",
-    "story": "In October 2019 I wanted to try Firebase's real-time database, so I built a small chat on it: every message was a Firestore document and every open window heard about it without a refresh. The Firebase project was later shut down and the chat went dark. In 2026 I rebuilt it, and now there is someone on the other side again: Eco, a small open model running on the lab's second machine. It keeps what you tell it under your browser's fingerprint, and when you come back another day it brings it up.",
-    "highlights": [
-      "Come back another day and the bot greets you with what you told it last time",
-      "Every message is embedded and stored in Postgres with pgvector, and the nearest ones are recalled for each reply",
-      "A 2B model on two ARM cores, streamed token by token; \\forget erases you"
-    ],
-    "stack": [
-      "TypeScript",
-      "React",
-      "Hono",
-      "Postgres",
-      "pgvector",
-      "Ollama",
-      "Motion",
-      "Vite",
-      "Vitest"
-    ],
-    "color": "#e74c3c",
-    "form": "bubble",
-    "kind": "app",
-    "url": "https://real-time-chat.joaquincicetti.com.ar",
-    "repo": "https://github.com/JoaquinCicetti/real-time-chat",
-    "coolifyUuid": "jwqw6lasyjbg0iaqs26sz33i",
-    "tags": ["react", "real-time", "2019"],
-    "created": "2019-10-28",
     "enabled": true
   }
 ]
