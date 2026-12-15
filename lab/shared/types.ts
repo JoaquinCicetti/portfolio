@@ -15,6 +15,7 @@ export type ProjectForm =
   | 'rack'
   | 'signal'
   | 'crystal'
+  | 'pages'
 
 export interface ProjectSource {
   label: string
