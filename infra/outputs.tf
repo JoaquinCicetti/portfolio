@@ -42,3 +42,7 @@ output "ai_ssh" {
 output "ai_chat_port" {
   value = var.ai_chat_port
 }
+
+output "ai_rag_port" {
+  value = var.ai_rag_port
+}

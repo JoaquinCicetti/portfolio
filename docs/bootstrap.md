@@ -140,3 +140,10 @@ After `tofu apply` (it opens the chat's port to the lab subnet) and with the tun
 infra/coolify/real-time-chat.sh
 ```
 It pulls the chat and embedding models, creates the `real-time-chat` app on the `ai` VM, points it at `ai-postgres` and the model server, and makes the lab's proxy send `real-time-chat.<domain>` to it (ADR-0021). Put the app's UUID in `lab/projects.json`.
+
+## 10. rag app
+After `tofu apply` (it opens the app's port to the lab subnet) and with the tunnel open:
+```sh
+infra/coolify/rag.sh
+```
+It pulls the models, creates a Qdrant and the `rag` app on the `ai` VM, and makes the lab's proxy send `rag.<domain>` to it, except `/docs`, which stays with the static host (ADR-0023). The script generates `RAG_ADMIN_PASSWORD` in `.env.coolify`; the app's admin panel asks for it before it ingests links. Run the script again to redeploy after the rag repository changes.

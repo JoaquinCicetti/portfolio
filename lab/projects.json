@@ -83,8 +83,14 @@
     "form": "pages",
     "kind": "static",
     "url": "https://rag.joaquincicetti.com.ar",
-    "urlLabel": "Read the notebook",
+    "urlLabel": "Open the app",
     "repo": "https://github.com/JoaquinCicetti/rag",
+    "sources": [
+      {
+        "label": "Notebook",
+        "url": "https://rag.joaquincicetti.com.ar/docs/"
+      }
+    ],
     "tags": ["ai", "retrieval", "evaluation"],
     "created": "2026-09-07",
     "enabled": true
