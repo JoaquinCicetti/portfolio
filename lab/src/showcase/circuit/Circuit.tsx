@@ -1,10 +1,9 @@
 import { useCallback, useMemo, useRef } from 'react'
 import type { RefObject } from 'react'
 import { useFrame, useThree } from '@react-three/fiber'
-import { MathUtils } from 'three'
 import type { Group, Object3D } from 'three'
 import { BOARD_TILT, SPACING } from '../framing.ts'
-import { REDUCED_MOTION, TOUCH_SCROLL } from '../motion.ts'
+import { REDUCED_MOTION } from '../motion.ts'
 import { Backdrop } from '../scene/Backdrop.tsx'
 import { CameraRig } from '../scene/CameraRig.tsx'
 import { Dust } from '../scene/Dust.tsx'
@@ -25,8 +24,6 @@ const NARROW_ASPECT = 0.8
 const NARROW_LIFT = 1.2
 const SWAY_ANGLE = 0.05
 const SWAY_SPEED = 0.2
-const SCROLL_STIFFNESS = 12
-const FOLLOWS_SCROLL_EXACTLY = REDUCED_MOTION || TOUCH_SCROLL
 
 export interface CircuitProps {
   projects: ProjectView[]
@@ -38,7 +35,6 @@ export interface CircuitProps {
 export function Circuit({ projects, progress, selectedId, onSelect }: CircuitProps) {
   const slide = useRef<Group>(null)
   const board = useRef<Group>(null)
-  const eased = useRef(progress.current)
   const focus = useRef(0)
   const shapes = useRef(new Map<string, Object3D>())
   const aspect = useThree((state) => state.viewport.aspect)
@@ -55,20 +51,13 @@ export function Circuit({ projects, progress, selectedId, onSelect }: CircuitPro
     shapes.current.delete(id)
   }, [])
 
-  useFrame(({ clock }, delta) => {
+  useFrame(({ clock }) => {
     const group = slide.current
     const tilt = board.current
     if (!group || !tilt) {
       return
     }
-    const damped = MathUtils.damp(
-      eased.current,
-      progress.current,
-      SCROLL_STIFFNESS,
-      delta,
-    )
-    eased.current = FOLLOWS_SCROLL_EXACTLY ? progress.current : damped
-    focus.current = eased.current * Math.max(count - 1, 0)
+    focus.current = progress.current * Math.max(count - 1, 0)
     group.position.y = focus.current * SPACING
 
     const sway = REDUCED_MOTION
@@ -79,8 +68,8 @@ export function Circuit({ projects, progress, selectedId, onSelect }: CircuitPro
 
   return (
     <>
-      <Backdrop projects={projects} progress={eased} />
-      <Dust projects={projects} progress={eased} />
+      <Backdrop projects={projects} progress={progress} />
+      <Dust projects={projects} progress={progress} />
       <ambientLight intensity={0.55} />
       <directionalLight position={[3, 4, 6]} intensity={1.7} />
       <directionalLight position={[-5, -2, 3]} intensity={0.6} color="#7d9be0" />
