@@ -71,6 +71,12 @@ variable "ai_chat_port" {
   description = "Where real-time-chat listens on the ai VM. The lab's proxy forwards to it."
 }
 
+variable "ai_rag_port" {
+  type        = number
+  default     = 8789
+  description = "Where the rag app listens on the ai VM. The lab's proxy forwards to it."
+}
+
 # ---- Cloudflare ----
 variable "cloudflare_api_token" {
   type      = string
