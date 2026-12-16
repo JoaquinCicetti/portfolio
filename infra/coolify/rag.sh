@@ -12,8 +12,11 @@ APP_PORT="8080"
 MODEL_PORT="11434"
 MODEL_ALIAS="ollama"
 CHAT_MODEL="qwen3.5:2b"
-EMBED_MODEL="embeddinggemma:300m"
-EMBED_DIM="768"
+EMBED_PROVIDER="openrouter"
+EMBED_MODEL="nvidia/nemotron-3.5-embed-1b:free"
+EMBED_DIM="2048"
+EMBED_BATCH_SIZE="64"
+VECTORS_COLLECTION="documents-nemotron"
 VECTORS_NAME="rag-qdrant"
 VECTORS_IMAGE="qdrant/qdrant"
 VECTORS_TAG="v1.19.0"
@@ -28,13 +31,18 @@ read_rag_port() {
   cd "$ROOT"
 }
 
-pull_models() {
-  local model body
-  for model in $CHAT_MODEL $EMBED_MODEL; do
-    body="$(jq -n --arg model "$model" '{model: $model, stream: false}')"
-    on_lab "curl -sS --fail-with-body http://$AI_IP:$MODEL_PORT/api/pull -d '$body'" > /dev/null
-    echo "model     $model"
-  done
+require_openrouter_key() {
+  if [ -z "${OPENROUTER_API_KEY:-}" ]; then
+    echo "OPENROUTER_API_KEY is missing from .env.coolify: the rag app embeds on OpenRouter" >&2
+    exit 1
+  fi
+}
+
+pull_chat_model() {
+  local body
+  body="$(jq -n --arg model "$CHAT_MODEL" '{model: $model, stream: false}')"
+  on_lab "curl -sS --fail-with-body http://$AI_IP:$MODEL_PORT/api/pull -d '$body'" > /dev/null
+  echo "model     $CHAT_MODEL"
 }
 
 ensure_vectors() {
@@ -114,15 +122,20 @@ set_env() {
   body="$(jq -n \
     --arg vectors "http://$VECTORS_NAME:$VECTORS_PORT" \
     --arg models "http://$MODEL_ALIAS:$MODEL_PORT" \
-    --arg chat "$CHAT_MODEL" --arg embed "$EMBED_MODEL" --arg dim "$EMBED_DIM" '{data: [
+    --arg collection "$VECTORS_COLLECTION" --arg chat "$CHAT_MODEL" \
+    --arg embedder "$EMBED_PROVIDER" --arg embed "$EMBED_MODEL" \
+    --arg dim "$EMBED_DIM" --arg batch "$EMBED_BATCH_SIZE" '{data: [
       {key: "QDRANT_URL", value: $vectors},
+      {key: "QDRANT_COLLECTION", value: $collection},
       {key: "OLLAMA_URL", value: $models},
       {key: "LLM_MODEL", value: $chat},
+      {key: "EMBED_PROVIDER", value: $embedder},
       {key: "EMBED_MODEL", value: $embed},
       {key: "EMBED_DIM", value: $dim},
+      {key: "EMBED_BATCH_SIZE", value: $batch},
       {key: "TRACES_ENABLED", value: "false"},
       {key: "ADMIN_PASSWORD", value: env.RAG_ADMIN_PASSWORD},
-      {key: "OPENROUTER_API_KEY", value: (env.OPENROUTER_API_KEY // "")}
+      {key: "OPENROUTER_API_KEY", value: env.OPENROUTER_API_KEY}
     ]}')"
   api PATCH "/applications/$app/envs/bulk" "$body" > /dev/null
 }
@@ -145,9 +158,10 @@ route_config() {
 main() {
   ensure_secret RAG_ADMIN_PASSWORD
   read_env
+  require_openrouter_key
   read_hosts
   read_rag_port
-  pull_models
+  pull_chat_model
 
   local project server vectors app
   project="$(ensure_project)"
