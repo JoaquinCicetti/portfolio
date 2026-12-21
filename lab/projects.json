@@ -125,6 +125,35 @@
     "enabled": true
   },
   {
+    "id": "esphome-lab",
+    "name": "ESPHome Lab",
+    "blurb": "ESPHome devices for my smart home, each with its config, schematic, hand-solderable board and 3D printed case.",
+    "story": "A home for the small devices I build for my smart home. Each one is a plain ESPHome config with its own hardware, and they talk to Home Assistant over ESPHome's native API, with no MQTT. The first is a water tank filler: an ESP32 reads a resistive level sensor and drives a 5 V solenoid valve, keeping the tank between two marks. If filling takes too long, the chip closes the valve on its own and stops until someone resets it.",
+    "highlights": [
+      "The failsafe runs on the chip: the valve closes after a maximum fill time and after every reboot",
+      "The level sensor is powered only while it is read, which slows the corrosion of its traces",
+      "Every hole of the perfboard is documented, and the printed case is a parametric model"
+    ],
+    "stack": [
+      "ESPHome",
+      "ESP32",
+      "YAML",
+      "C++",
+      "Home Assistant",
+      "OpenSCAD",
+      "VitePress"
+    ],
+    "color": "#2a9d8f",
+    "form": "drop",
+    "kind": "link",
+    "url": "https://joaquincicetti.github.io/esphome-lab/",
+    "urlLabel": "Read the docs",
+    "repo": "https://github.com/JoaquinCicetti/esphome-lab",
+    "tags": ["smart home", "esp32", "hardware"],
+    "created": "2026-12-21",
+    "enabled": true
+  },
+  {
     "id": "vull",
     "name": "VULL",
     "blurb": "Online booking and payments for a sports-recovery and pilates centre in Rosario, built to run with zero fixed monthly cost.",
