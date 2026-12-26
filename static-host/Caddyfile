@@ -24,6 +24,19 @@
 		Referrer-Policy "strict-origin-when-cross-origin"
 	}
 	header /assets/* Cache-Control "public, max-age=31536000, immutable"
+
+	# ADR-0025. The lotech simulator brings its own content security policy, which refuses the tracker.
+	@tracked not {
+		host lotech.joaquincicetti.com.ar
+		path /simulator/*
+	}
+	replace @tracked {
+		match {
+			header Content-Type text/html*
+		}
+		"</head>" `<script type="module" async src="https://joaquincicetti.com.ar/analytics.js"></script></head>`
+	}
+
 	try_files {path} {path}/ /index.html
 	file_server
 }
