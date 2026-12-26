@@ -1,8 +1,9 @@
 import { useEffect, useRef } from 'react'
 import type { ProjectView } from '../../../shared/types.ts'
+import { reportEvent } from '../../analytics/reportEvent.ts'
 import { StatusDot } from '../../ui/StatusDot.tsx'
 import { Chips } from '../Chips.tsx'
-import { destinationOf } from '../destination.ts'
+import { destinationOf, tagged } from '../destination.ts'
 import { keepTabInside } from './focusTrap.ts'
 import { RoomSection } from './RoomSection.tsx'
 import { sourceLinksOf } from './sourceLinks.ts'
@@ -72,6 +73,7 @@ export function ProjectRoom({ project, open, onClose }: Props) {
           <div className="mt-10 flex flex-wrap gap-8" style={{ color }}>
             <a
               href={destinationOf(project)}
+              onClick={() => reportEvent('open-project', { project: project.id })}
               target="_blank"
               rel="noreferrer"
               className={LINK_CLASS}
@@ -81,7 +83,13 @@ export function ProjectRoom({ project, open, onClose }: Props) {
             {sourceLinksOf(project).map((source) => (
               <a
                 key={source.url}
-                href={source.url}
+                href={tagged(source.url)}
+                onClick={() =>
+                  reportEvent('open-source', {
+                    project: project.id,
+                    source: source.label,
+                  })
+                }
                 target="_blank"
                 rel="noreferrer"
                 className={LINK_CLASS}

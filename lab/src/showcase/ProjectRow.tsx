@@ -1,4 +1,5 @@
 import type { ProjectView } from '../../shared/types.ts'
+import { reportEvent } from '../analytics/reportEvent.ts'
 import { StatusDot } from '../ui/StatusDot.tsx'
 import { destinationOf } from './destination.ts'
 
@@ -12,6 +13,7 @@ export function ProjectRow({ project, tabbable }: Props) {
     <li>
       <a
         href={destinationOf(project)}
+        onClick={() => reportEvent('open-project', { project: project.id })}
         target="_blank"
         rel="noreferrer"
         tabIndex={tabbable ? undefined : -1}

@@ -9,6 +9,8 @@ export interface Page {
   description: string
   path: string
   indexable: boolean
+  /** Whether visits are counted. The admin's are not. */
+  tracked: boolean
   structuredData: object[]
   heading: string
   intro: string
@@ -33,6 +35,7 @@ function homePage(): Page {
     description: SUMMARY,
     path: '/',
     indexable: true,
+    tracked: true,
     structuredData: homeData(projects),
     heading: NAME,
     intro: ROLE,
@@ -48,6 +51,7 @@ function projectPage(project: Project): Page {
     description: project.blurb,
     path: roomPath(project),
     indexable: true,
+    tracked: true,
     structuredData: projectData(project),
     heading: project.name,
     intro: project.story,
@@ -65,6 +69,7 @@ function missingPage(path: string): Page {
     description: SUMMARY,
     path,
     indexable: false,
+    tracked: true,
     structuredData: [],
     heading: 'Not found',
     intro: 'There is nothing at this address.',
@@ -76,6 +81,7 @@ function adminPage(): Page {
   return {
     ...missingPage('/admin'),
     status: 200,
+    tracked: false,
     title: `Admin · ${NAME}`,
     heading: 'Admin',
   }
