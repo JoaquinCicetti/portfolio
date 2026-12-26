@@ -16,7 +16,7 @@ What the December 2026 security review changed, where each change lives and how 
 
 | #   | Change                      | Where                   | Behaviour                                                                                  |
 | --- | --------------------------- | ----------------------- | ------------------------------------------------------------------------------------------ |
-| 6   | Security headers on the lab | `lab/server/index.ts`   | Content security policy limited to the lab's own origin, HSTS, `X-Frame-Options: DENY`.    |
+| 6   | Security headers on the lab | `lab/server/index.ts`   | Content security policy limited to the lab's own origin, HSTS, `X-Frame-Options: DENY`. It may also send visits to `stats.<domain>` (ADR-0025). |
 | 7   | Headers on hosted sites     | `static-host/Caddyfile` | HSTS, `X-Content-Type-Options: nosniff`, `X-Frame-Options: SAMEORIGIN`, a referrer policy. |
 
 ## Infrastructure
@@ -65,6 +65,8 @@ curl -sk --resolve $D:443:127.0.0.1 https://$D/api/health
 It fails during the handshake. `infra/origin-pull/origin-pull.sh probe` checks the Cloudflare side.
 
 The content security policy was checked in a browser against the production build: the showcase, the scene and the admin load with no blocked request. Cloudflare injects no script into the pages today; turning on Web Analytics or Rocket Loader would need a new entry in the policy.
+
+The analytics tracker is the lab's own script, so `script-src` stays `'self'`; only `connect-src` gained an entry (ADR-0025). That change was checked against the response headers, not yet in a browser.
 
 ## Still open
 
