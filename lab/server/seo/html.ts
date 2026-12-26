@@ -4,6 +4,8 @@ import { absolute } from './origin.ts'
 
 const OG_IMAGE = '/og.png'
 
+export const ANALYTICS_SCRIPT = '/analytics.js'
+
 export function escapeHtml(text: string) {
   return text
     .replaceAll('&', '&amp;')
@@ -37,6 +39,7 @@ export function headTags(page: Page) {
     meta('property', 'og:image', image),
     meta('name', 'twitter:card', 'summary_large_image'),
     ...page.structuredData.map(jsonLd),
+    page.tracked ? `<script type="module" async src="${ANALYTICS_SCRIPT}"></script>` : '',
   ]
   return tags.filter(Boolean).join('\n    ')
 }

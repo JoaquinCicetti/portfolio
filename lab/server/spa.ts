@@ -2,11 +2,12 @@ import { readFileSync } from 'node:fs'
 import { serveStatic } from '@hono/node-server/serve-static'
 import type { Context, Hono } from 'hono'
 import { robotsTxt, sitemapXml } from './seo/files.ts'
-import { renderPage } from './seo/html.ts'
+import { ANALYTICS_SCRIPT, renderPage } from './seo/html.ts'
 import { pageFor } from './seo/pages.ts'
 
 const IMMUTABLE = 'public, max-age=31536000, immutable'
 const SHORT_CACHE = 'public, max-age=0, s-maxage=300'
+const ANALYTICS_CACHE = 'public, max-age=3600'
 
 /** Never answer a missing asset with index.html: caches would keep HTML under a .js URL. */
 function missingAsset(c: Context) {
@@ -42,6 +43,16 @@ export function serveSpa(app: Hono) {
     }),
   )
   app.get('/assets/*', missingAsset)
+  app.use(
+    ANALYTICS_SCRIPT,
+    serveStatic({
+      root: './dist',
+      onFound: (_path, c) => {
+        c.header('Access-Control-Allow-Origin', '*')
+        c.header('Cache-Control', ANALYTICS_CACHE)
+      },
+    }),
+  )
   app.use('*', serveStatic({ root: './dist' }))
   app.get('*', servePage)
 }
