@@ -106,7 +106,7 @@ Makes Traefik refuse any request that does not carry this zone's client certific
 
 ## 7. Adding a project
 1. Hosted app: write a script like `infra/coolify/find-joaqui.sh` (helpers in `lib.sh`), run it, and put the app's UUID in `lab/projects.json`.
-2. Add an entry to `lab/projects.json` (`kind`: `app` | `static` | `link`) and push. Coolify redeploys the lab.
+2. Add an entry to `lab/projects.json` (`kind`: `app` | `static` | `link`) and push. Coolify redeploys the lab. To count its visits, also add its host and a new UUID to `lab/shared/websites.json`, then run `infra/coolify/umami.sh` (section 12). An app adds the tracker's tag to its own HTML.
 3. Turn it on or off and deploy it from `https://<domain>/admin`.
 
 Static sites publish from CI:
@@ -156,3 +156,13 @@ infra/coolify/ai-stats.sh
 ```
 
 `tofu apply` opens the proxy's port to the lab subnet. The script starts a read-only Docker proxy on the `ai` VM and tells the lab where it and the model server are, so ground control shows that machine's load (ADR-0024). It needs the tunnel.
+
+## 12. Analytics
+
+With the tunnel open:
+```sh
+infra/coolify/umami.sh
+```
+It creates Umami and its Postgres on the lab VM, replaces the password Umami ships with, registers every host in `lab/shared/websites.json` and only then gives it `stats.<domain>` (ADR-0025). Sign in as `admin` with `UMAMI_ADMIN_PASSWORD` from `.env.coolify`.
+
+Run it before deploying the lab and the static host with the tracker; until then the tracker's requests fail quietly. Run it again after adding a host to the list or changing `TAG` to update Umami.
