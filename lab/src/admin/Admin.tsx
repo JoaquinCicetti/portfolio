@@ -5,11 +5,15 @@ import { Login } from './Login.tsx'
 
 export function Admin() {
   const [loggedIn, setLoggedIn] = useState<boolean | null>(null)
+  const [twoFactor, setTwoFactor] = useState(false)
 
   useEffect(() => {
     api
       .session()
-      .then((session) => setLoggedIn(session.admin))
+      .then((session) => {
+        setTwoFactor(session.twoFactor)
+        setLoggedIn(session.admin)
+      })
       .catch(() => setLoggedIn(false))
   }, [])
 
@@ -28,7 +32,9 @@ export function Admin() {
       </header>
 
       {loggedIn === true && <Console onLogout={() => setLoggedIn(false)} />}
-      {loggedIn === false && <Login onSuccess={() => setLoggedIn(true)} />}
+      {loggedIn === false && (
+        <Login twoFactor={twoFactor} onSuccess={() => setLoggedIn(true)} />
+      )}
     </main>
   )
 }

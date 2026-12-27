@@ -170,3 +170,20 @@ infra/coolify/umami.sh
 It creates Umami and its Postgres on the lab VM, replaces the password Umami ships with, registers every host in `lab/shared/websites.json` and only then gives it `stats.<domain>` (ADR-0025). Sign in as `admin` with `UMAMI_ADMIN_PASSWORD` from `.env.coolify`.
 
 Run it before deploying the lab and the static host with the tracker; until then the tracker's requests fail quietly. Run it again after adding a host to the list or changing `TAG` to update Umami.
+
+## 13. Admin logins
+Every public admin login allows five attempts in fifteen minutes. Umami's limit lives in the lab's proxy. With the tunnel open:
+```sh
+infra/coolify/umami-login-limit.sh
+```
+The lab, rag and find-joaqui can also ask for a code from an authenticator app. It is optional and off by default (ADR-0026). Deploy the panel first, then:
+```sh
+infra/coolify/two-factor.sh lab      # or rag, or find-joaqui
+```
+It prints a key for the app, asks for the code the app shows, and only then turns it on. `brew install qrencode` makes it print a QR code too. It needs Node 22.18 or later.
+
+Lost the phone? Run the same command to read the key into another one, or turn it off:
+```sh
+infra/coolify/two-factor.sh lab off
+```
+Umami's own two-factor is in its settings, and Coolify's is in **Profile**.

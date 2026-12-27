@@ -2,6 +2,7 @@ import { randomBytes } from 'node:crypto'
 import type { Context, Next } from 'hono'
 import { deleteCookie, getCookie, setCookie } from 'hono/cookie'
 import { matchesSecret } from './secrets.ts'
+import { createTwoFactor } from './two-factor.ts'
 
 const isProduction = process.env.NODE_ENV === 'production'
 const COOKIE = isProduction ? '__Host-lab_admin' : 'lab_admin'
@@ -11,6 +12,9 @@ const APP_HEADER = 'X-Requested-With'
 const APP_HEADER_VALUE = 'lab'
 
 const password = process.env.ADMIN_PASSWORD ?? ''
+
+/** Off until ADMIN_TOTP_SECRET is set (ADR-0026). */
+export const twoFactor = createTwoFactor(process.env.ADMIN_TOTP_SECRET ?? '')
 
 /** Live sessions by token, held in memory: logging out or restarting the server ends them. */
 const sessions = new Map<string, number>()
@@ -28,8 +32,9 @@ function dropExpiredSessions() {
   }
 }
 
-export function checkPassword(candidate: unknown): boolean {
-  return matchesSecret(candidate, password)
+/** The code is only looked at after the right password, so a guess cannot use one up. */
+export function checkLogin(candidate: unknown, code: unknown): boolean {
+  return matchesSecret(candidate, password) && twoFactor.accepts(code)
 }
 
 export function startSession(c: Context): void {
