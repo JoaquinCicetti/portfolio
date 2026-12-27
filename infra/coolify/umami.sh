@@ -15,6 +15,9 @@ WEBSITES="$ROOT/lab/shared/websites.json"
 ADMIN="admin"
 FACTORY_PASSWORD="umami"
 START_ATTEMPTS="60"
+APP_MEMORY="1g"
+DATABASE_MEMORY="512m"
+TWO_FACTOR_KEY_BYTES="32"
 
 ensure_database() {
   local project="$1"
@@ -53,7 +56,8 @@ ensure_app() {
     --arg image "$IMAGE" --arg tag "$TAG" --arg port "$PORT" '{
       project_uuid: $project, server_uuid: $server, environment_name: "production",
       name: $name, docker_registry_image_name: $image, docker_registry_image_tag: $tag,
-      ports_exposes: $port, health_check_enabled: true, health_check_path: "/api/heartbeat"
+      ports_exposes: $port, health_check_enabled: true, health_check_path: "/api/heartbeat",
+      autogenerate_domain: false
     }')"
   api POST /applications/dockerimage "$body" | jq -r .uuid
 }
@@ -66,9 +70,28 @@ set_env() {
   body="$(jq -n --arg database "$database_url" '{data: [
       {key: "DATABASE_URL", value: $database},
       {key: "APP_SECRET", value: env.UMAMI_APP_SECRET},
+      {key: "TWO_FACTOR_ENCRYPTION_KEY", value: env.UMAMI_TWO_FACTOR_KEY},
       {key: "DISABLE_TELEMETRY", value: "1"}
     ]}')"
   api PATCH "/applications/$app/envs/bulk" "$body" > /dev/null
+}
+
+memory_limits() {
+  local memory="$1"
+  jq -n --arg memory "$memory" '{limits_memory: $memory, limits_memory_swap: $memory}'
+}
+
+# Coolify applies it on the next deploy.
+limit_app() {
+  local app="$1"
+  api PATCH "/applications/$app" "$(memory_limits "$APP_MEMORY")" > /dev/null
+}
+
+# Coolify only applies it when the database restarts, so the running container gets it here.
+limit_database() {
+  local database="$1"
+  api PATCH "/databases/$database" "$(memory_limits "$DATABASE_MEMORY")" > /dev/null
+  on_lab "sudo docker update --memory $DATABASE_MEMORY --memory-swap $DATABASE_MEMORY $database" < /dev/null > /dev/null
 }
 
 # Calls Umami from inside its own container, so it works before the domain exists.
@@ -100,19 +123,44 @@ login() {
   local password="$1"
   local body
   body="$(jq -n --arg user "$ADMIN" --arg password "$password" '{username: $user, password: $password}')"
-  umami POST /auth/login "$body" 2> /dev/null | jq -r '.token // empty'
+  umami POST /auth/login "$body" 2> /dev/null
+}
+
+token_in() {
+  local answer="$1"
+  jq -r '.token // empty' <<< "$answer"
+}
+
+# With two-factor on, the password only earns a token that is good for sending the code.
+send_code() {
+  local answer="$1"
+  local code
+  UMAMI_TOKEN="$(jq -r .partialToken <<< "$answer")"
+  read -r -p "Two-factor code for $ADMIN: " code
+  if ! answer="$(umami POST /2fa/verify "$(jq -n --arg code "$code" '{token: $code}')" 2> /dev/null)"; then
+    echo "umami refused the code; run the script again with a new one" >&2
+    exit 1
+  fi
+  UMAMI_TOKEN="$(token_in "$answer")"
 }
 
 sign_in() {
-  if UMAMI_TOKEN="$(login "$UMAMI_ADMIN_PASSWORD")"; then
+  local answer
+  if answer="$(login "$UMAMI_ADMIN_PASSWORD")"; then
+    UMAMI_TOKEN="$(token_in "$answer")"
+    if [ -z "$UMAMI_TOKEN" ]; then
+      send_code "$answer"
+    fi
     return
   fi
-  UMAMI_TOKEN="$(login "$FACTORY_PASSWORD")"
+  answer="$(login "$FACTORY_PASSWORD")"
+  UMAMI_TOKEN="$(token_in "$answer")"
   local body
   body="$(jq -n --arg current "$FACTORY_PASSWORD" \
     '{currentPassword: $current, newPassword: env.UMAMI_ADMIN_PASSWORD}')"
   umami POST /me/password "$body" > /dev/null
-  UMAMI_TOKEN="$(login "$UMAMI_ADMIN_PASSWORD")"
+  answer="$(login "$UMAMI_ADMIN_PASSWORD")"
+  UMAMI_TOKEN="$(token_in "$answer")"
 }
 
 register_websites() {
@@ -140,6 +188,7 @@ publish() {
 main() {
   ensure_secret UMAMI_APP_SECRET
   ensure_secret UMAMI_ADMIN_PASSWORD
+  ensure_secret UMAMI_TWO_FACTOR_KEY "$TWO_FACTOR_KEY_BYTES"
   read_env
   read_hosts
 
@@ -149,8 +198,10 @@ main() {
   database="$(ensure_database "$project" "$server")"
   APP="$(ensure_app "$project" "$server")"
   set_env "$APP" "$database"
+  limit_app "$APP"
   deploy "$APP" > /dev/null
   wait_until_up
+  limit_database "$database"
   sign_in
   register_websites
   publish "$APP"

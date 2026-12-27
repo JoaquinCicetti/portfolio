@@ -35,4 +35,5 @@ Nothing counted visits: not on the lab, not on the projects, not on find-joaqui'
 - Since 2026-12-27 esphome-lab is one of the static sites, so Caddy adds its tag too. Its old GitHub Pages address redirects.
 - The tracker must stay a single file. If it shared a module with the app, the bundler would split it and other sites could not load the piece.
 - Visits are not covered by the nightly backup (ADR-0009).
-- The statistics have a public login page, protected by a generated password.
+- The statistics have a public login page, protected by a generated password and, once turned on in Umami, two-factor. The key that encrypts its secret is `UMAMI_TWO_FACTOR_KEY` in `.env.coolify`.
+- Umami may use up to 1 GB of memory and its Postgres up to 512 MB. Past that, the container is killed and started again, and the other sites keep their memory.

@@ -169,4 +169,8 @@ infra/coolify/umami.sh
 ```
 It creates Umami and its Postgres on the lab VM, replaces the password Umami ships with, registers every host in `lab/shared/websites.json` and only then gives it `stats.<domain>` (ADR-0025). Sign in as `admin` with `UMAMI_ADMIN_PASSWORD` from `.env.coolify`.
 
+Then turn on two-factor in Umami, under Settings → Security, and keep the backup codes. Umami encrypts the two-factor secret with `UMAMI_TWO_FACTOR_KEY` from `.env.coolify`: if that line is lost, the script generates another key and the codes stop working. Once two-factor is on, the script asks for a code each time it runs.
+
+The script also caps memory, at 1 GB for Umami and 512 MB for its Postgres, so a burst of visits cannot take the VM's memory from the other sites.
+
 Run it before deploying the lab and the static host with the tracker; until then the tracker's requests fail quietly. Run it again after adding a host to the list or changing `TAG` to update Umami.
