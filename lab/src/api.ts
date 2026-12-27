@@ -1,6 +1,11 @@
 import type { DeploymentView, ProjectView } from '../shared/types.ts'
 import type { VitalsView } from '../shared/vitals.ts'
 
+interface SessionView {
+  admin: boolean
+  twoFactor: boolean
+}
+
 async function call<T>(path: string, init?: RequestInit): Promise<T> {
   const res = await fetch(path, {
     ...init,
@@ -18,9 +23,12 @@ async function call<T>(path: string, init?: RequestInit): Promise<T> {
 
 export const api = {
   projects: () => call<{ projects: ProjectView[] }>('/api/projects'),
-  session: () => call<{ admin: boolean }>('/api/session'),
-  login: (password: string) =>
-    call('/api/admin/login', { method: 'POST', body: JSON.stringify({ password }) }),
+  session: () => call<SessionView>('/api/session'),
+  login: (password: string, code: string) =>
+    call('/api/admin/login', {
+      method: 'POST',
+      body: JSON.stringify({ password, code }),
+    }),
   logout: () => call('/api/admin/logout', { method: 'POST' }),
   adminProjects: () =>
     call<{ projects: ProjectView[]; mockCoolify: boolean }>('/api/admin/projects'),

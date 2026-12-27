@@ -43,6 +43,13 @@ What the December 2026 security review changed, where each change lives and how 
 
 Two more changes live in the repository's GitHub settings, not in code: `main` only takes pull requests, and Dependabot security updates are on.
 
+## Admin logins
+
+| #   | Change                       | Where                                                             | Behaviour                                                                                         |
+| --- | ---------------------------- | ----------------------------------------------------------------- | ------------------------------------------------------------------------------------------------- |
+| 20  | Limit on Umami's login       | `infra/coolify/umami-login-limit.sh`                              | Traefik answers `429` after five sign-ins from one address, then allows one every fifteen minutes. |
+| 21  | Optional two-factor          | `lab/server/two-factor.ts`, `infra/coolify/two-factor.sh`         | Off by default. Once on, the login needs a code from an authenticator app too (ADR-0026).         |
+
 ## How to check
 
 Against the running site, with `D=joaquincicetti.com.ar`:

@@ -29,3 +29,4 @@ One file per decision: context, decision, consequences. Never edit an accepted A
 | [0023](0023-the-rag-app-shares-the-notebooks-host.md)      | The rag app runs on the ai VM and shares the notebook's host      |
 | [0024](0024-ground-control-reads-the-ai-vm-through-a-docker-proxy.md) | Ground control reads the ai VM through a read-only Docker proxy |
 | [0025](0025-count-visits-with-a-self-hosted-umami.md)     | Visits are counted by a self-hosted Umami, through one tracker    |
+| [0026](0026-limit-every-admin-login-and-offer-two-factor.md) | Every public admin login limits attempts, and two-factor is optional |
