@@ -64,7 +64,7 @@ curl -sk --resolve $D:443:127.0.0.1 https://$D/api/health
 
 It fails during the handshake. `infra/origin-pull/origin-pull.sh probe` checks the Cloudflare side.
 
-The content security policy was checked in a browser against the production build: the showcase, the scene and the admin load with no blocked request. Cloudflare Web Analytics is on for the zone (seen on 2026-12-27) and injects its beacon, which the lab's policy blocks. Turn it off in Cloudflare: Umami replaces it (ADR-0025).
+The content security policy was checked in a browser against the production build: the showcase, the scene and the admin load with no blocked request. Cloudflare Web Analytics was turned off on 2026-12-27, since Umami replaces it (ADR-0025); its beacon would be blocked by the lab's policy.
 
 The analytics tracker is the lab's own script, so `script-src` stays `'self'`; only `connect-src` gained an entry (ADR-0025). A browser against production sends visits with no blocked request from the tracker, and `/admin` sends none.
 
