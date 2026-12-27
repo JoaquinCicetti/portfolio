@@ -32,6 +32,7 @@ Nothing counted visits: not on the lab, not on the projects, not on find-joaqui'
 - The lotech simulator is not counted. It brings its own content security policy, and changing it means merging into `app/`, which publishes a Windows release. The rest of the lotech site is.
 - The static host's image now compiles Caddy, so its deploys take longer.
 - A returning visitor may keep a cached page without the tag until that site is published again: the page's `ETag` comes from the file, which did not change.
+- Since 2026-12-27 esphome-lab is one of the static sites, so Caddy adds its tag too. Its old GitHub Pages address redirects.
 - The tracker must stay a single file. If it shared a module with the app, the bundler would split it and other sites could not load the piece.
 - Visits are not covered by the nightly backup (ADR-0009).
 - The statistics have a public login page, protected by a generated password.
