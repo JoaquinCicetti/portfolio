@@ -146,7 +146,11 @@ After `tofu apply` (it opens the app's port to the lab subnet) and with the tunn
 ```sh
 infra/coolify/rag.sh
 ```
-It pulls the chat model, creates a Qdrant and the `rag` app on the `ai` VM, and makes the lab's proxy send `rag.<domain>` to it, except `/docs`, which stays with the static host (ADR-0023). The script generates `RAG_ADMIN_PASSWORD` in `.env.coolify`; the app's admin panel asks for it before it ingests links. The app keeps its settings, such as the models offered to visitors, in a persistent volume at `/data`. The app embeds on OpenRouter's free NVIDIA model, so add `OPENROUTER_API_KEY=` to `.env.coolify` before running it; the script stops without it. The same key lets visitors ask free OpenRouter models, picked in the admin panel. Run the script again to redeploy after the rag repository changes.
+It pulls the chat model, creates a Qdrant and the `rag` app on the `ai` VM, and makes the lab's proxy send `rag.<domain>` to it, except `/docs`, which stays with the static host (ADR-0023). The script generates `RAG_ADMIN_PASSWORD` in `.env.coolify`; the app's admin panel asks for it before it ingests links. The app keeps its settings, such as the models offered to visitors, in a persistent volume at `/data`. The app embeds on OpenRouter's free NVIDIA model, so add `OPENROUTER_API_KEY=` to `.env.coolify` before running it; the script stops without it. The same key lets visitors ask free OpenRouter models, picked in the admin panel. To redeploy after the rag repository changes, with the tunnel open:
+```sh
+bash -c 'source infra/coolify/lib.sh; read_env; deploy "$(find_app rag)"'
+```
+Run `rag.sh` again only to change its settings, and check first that `RAG_ADMIN_PASSWORD` is in `.env.coolify`: if it is missing, the script generates a new one and replaces the live password.
 
 ## 11. ai server load
 

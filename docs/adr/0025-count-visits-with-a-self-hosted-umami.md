@@ -1,6 +1,6 @@
 # 0025. Visits are counted by a self-hosted Umami, through one tracker
 
-Status: proposed (2026-12-26). Not applied yet.
+Status: accepted (2026-12-27).
 
 ## Context
 
@@ -26,7 +26,7 @@ Nothing counted visits: not on the lab, not on the projects, not on find-joaqui'
 
 ## Consequences
 
-- One more app and database to keep running and up to date. Umami publishes no memory figure; third-party guides report 200 MB idle and up to 500 MB under traffic. Measure it on the VM.
+- One more app and database to keep running and up to date. Just after starting, Umami used about 195 MB on the VM and its Postgres about 60 MB. Measure it again under traffic.
 - No cookies. Umami tells visitors apart by a hash of address and browser that changes every month.
 - Admin pages are not counted: the lab's `/admin` and the rag app's have no tag, and find-joaqui does not load the tracker in admin mode.
 - The lotech simulator is not counted. It brings its own content security policy, and changing it means merging into `app/`, which publishes a Windows release. The rest of the lotech site is.
