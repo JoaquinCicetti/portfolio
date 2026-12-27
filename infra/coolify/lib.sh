@@ -13,9 +13,10 @@ ensure_trailing_newline() {
 
 ensure_secret() {
   local name="$1"
+  local bytes="${2:-24}"
   if ! grep -q "^$name=" "$ENV_FILE"; then
     ensure_trailing_newline
-    echo "$name=$(openssl rand -hex 24)" >> "$ENV_FILE"
+    echo "$name=$(openssl rand -hex "$bytes")" >> "$ENV_FILE"
   fi
 }
 
