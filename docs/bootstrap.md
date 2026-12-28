@@ -63,7 +63,7 @@ infra/coolify/bootstrap.sh
 ```
 The script is idempotent. It creates the `lab` project, the `static-host` and `lab` apps, their volumes and the `/data/lab/sites` bind mount, and the lab's environment. It generates `ADMIN_PASSWORD` and `DEPLOY_TOKEN` into `.env.coolify` the first time, then deploys both apps.
 
-After that, pushes to `main` deploy through `.github/workflows/deploy.yml`. Each target has its own token (ADR-0019), and each repo that deploys stores the token of its target as a secret:
+After that, pushes to `main` deploy through `.github/workflows/deploy.yml`. The run waits for Coolify and fails if the deployment fails (ADR-0027); the build log is in Coolify. Each target has its own token (ADR-0019), and each repo that deploys stores the token of its target as a secret:
 ```sh
 gh secret set LAB_DEPLOY_TOKEN -R <owner>/<repo> < <(infra/coolify/deploy-token.sh <name>)
 ```
