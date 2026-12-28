@@ -22,7 +22,7 @@ ensure_secret() {
 
 read_env() {
   local key value
-  while IFS='=' read -r key value; do
+  while IFS='=' read -r key value || [ -n "$key" ]; do
     if [ -n "$key" ]; then
       export "$key=$value"
     fi
