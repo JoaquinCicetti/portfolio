@@ -11,16 +11,11 @@ on:
 permissions:
   contents: read
 
-concurrency:
-  group: deploy
-  cancel-in-progress: false
-
 jobs:
   changes:
     runs-on: ubuntu-latest
     outputs:
-      lab: ${{ steps.filter.outputs.lab }}
-      static-host: ${{ steps.filter.outputs.static-host }}
+      apps: ${{ github.event_name == 'workflow_dispatch' && '["lab","static-host"]' || steps.filter.outputs.changes }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - uses: dorny/paths-filter@ceb8a2b8f2d89434be7ff52d3de7ec3738c5cc9d # v4.0.3
@@ -34,20 +29,19 @@ jobs:
 
   deploy:
     needs: changes
+    if: needs.changes.outputs.apps != '[]'
     runs-on: ubuntu-latest
+    timeout-minutes: 25
     strategy:
+      fail-fast: false
       matrix:
-        include:
-          - app: lab
-            token: LAB_DEPLOY_TOKEN
-          - app: static-host
-            token: STATIC_HOST_DEPLOY_TOKEN
+        app: ${{ fromJSON(needs.changes.outputs.apps) }}
+    concurrency:
+      group: deploy-${{ matrix.app }}
+      cancel-in-progress: false
     steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - name: Deploy ${{ matrix.app }}
-        if: needs.changes.outputs[matrix.app] == 'true' || github.event_name == 'workflow_dispatch'
         env:
-          DEPLOY_TOKEN: ${{ secrets[matrix.token] }}
-        run: |
-          curl --fail-with-body -X POST \
-            -H "Authorization: Bearer $DEPLOY_TOKEN" \
-            https://joaquincicetti.com.ar/api/deploy/${{ matrix.app }}
+          DEPLOY_TOKEN: ${{ matrix.app == 'lab' && secrets.LAB_DEPLOY_TOKEN || secrets.STATIC_HOST_DEPLOY_TOKEN }}
+        run: .github/scripts/deploy.sh ${{ matrix.app }}
