@@ -5,7 +5,7 @@ import { coolifyUuidFor } from '../deploy-targets.ts'
 
 export function deployRoutes(coolify: Coolify) {
   const app = new Hono()
-  app.use('/:id', requireDeployTokenFor('id'))
+  app.use('/:id/*', requireDeployTokenFor('id'))
 
   app.post('/:id', async (c) => {
     const uuid = coolifyUuidFor(c.req.param('id'))
@@ -14,6 +14,11 @@ export function deployRoutes(coolify: Coolify) {
     }
     const deployment = await coolify.deploy(uuid)
     return c.json({ deployment })
+  })
+
+  app.get('/:id/:deployment', async (c) => {
+    const { status } = await coolify.deployment(c.req.param('deployment'))
+    return c.json({ status })
   })
 
   return app
